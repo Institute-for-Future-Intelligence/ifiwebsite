@@ -194,7 +194,7 @@
                 <div class="v2-col-main">
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
 
-                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated November 27, 2026</span></p>
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated November 29, 2026</span></p>
 
                     <p>At 1:28 in the morning on March 26, 2024, the container ship <em>Dali</em> lost power as it left the Port of Baltimore and struck a pier of the Francis Scott Key Bridge. The main spans fell into the Patapsco River within seconds. Six men repairing the roadway were killed.</p>
 
@@ -211,7 +211,7 @@
                             <span class="v2-embed-play" aria-hidden="true"></span>
                             <span class="v2-embed-hint">Click to load the live model</span>
                         </button>
-                        <figcaption><strong>The Francis Scott Key Bridge, 1977&ndash;2024, on its real site.</strong> The model came out of thirteen turns: eight to build it, one to make it look like the real bridge, and four to test it. The conversation is saved in the file, and the AI Assistant panel opens with it so you can scroll back through it. Drag to orbit, scroll to zoom, or <a href="javascript:openFullscreen('aladdin-key-old-frame');">view it full screen</a>.</figcaption>
+                        <figcaption><strong>The Francis Scott Key Bridge, 1977&ndash;2024, on its real site.</strong> The model came out of fourteen turns: eight to build it, one to make it look like the real bridge, four to test it, and one added later to bend an approach onto the real road. The conversation is saved in the file, and the AI Assistant panel opens with it so you can scroll back through it. Drag to orbit, scroll to zoom, or <a href="javascript:openFullscreen('aladdin-key-old-frame');">view it full screen</a>.</figcaption>
                     </figure>
 
                     <div class="v2-model-link">
@@ -334,7 +334,7 @@
                             <span class="v2-embed-play" aria-hidden="true"></span>
                             <span class="v2-embed-hint">Click to load the live model</span>
                         </button>
-                        <figcaption><strong>The replacement:</strong> a cable&#8209;stayed bridge on two A&#8209;shaped pylons, each standing on a rock island. Fourteen turns: five stages, five to add and correct the pier protection, and four to test it. <a href="javascript:openFullscreen('aladdin-key-new-frame');">View it full screen</a>.</figcaption>
+                        <figcaption><strong>The replacement:</strong> a cable&#8209;stayed bridge on two A&#8209;shaped pylons, each standing on a rock island. Fifteen turns: five stages, five to add and correct the pier protection, four to test it, and one added later to finish its look. <a href="javascript:openFullscreen('aladdin-key-new-frame');">View it full screen</a>.</figcaption>
                     </figure>
 
                     <div class="v2-model-link">
@@ -425,7 +425,9 @@
                         <figcaption><strong>The replacement from the side.</strong> The channel between the pylons is 141&nbsp;m wider than the old main span, and the published clearance is 14&nbsp;m more than the old bridge&rsquo;s.</figcaption>
                     </figure>
 
-                    <p>The last turn of the second chat asked what would be different if a ship lost power in the channel today. The assistant&rsquo;s answer was more careful than the question. It pointed out that the old bridge already had four dolphins, and that the <em>Dali</em> missed all of them and struck the pier. Protection only helps if it stands in the ship&rsquo;s path and can take the impact. And it would not claim that the islands and dolphins in the model would stop a ship, because nothing in the session tested that.</p>
+                    <p>The last test turn of the second chat asked what would be different if a ship lost power in the channel today. The assistant&rsquo;s answer was more careful than the question. It pointed out that the old bridge already had four dolphins, and that the <em>Dali</em> missed all of them and struck the pier. Protection only helps if it stands in the ship&rsquo;s path and can take the impact. And it would not claim that the islands and dolphins in the model would stop a ship, because nothing in the session tested that.</p>
+
+                    <p>One more turn was added to each chat later. When the chats were recorded, Aladdin could draw an approach only dead straight, and it drew one stay for every point where the analysis hangs the deck. Once that changed, the assistant was asked to fit the approaches to the mapped road. It followed the highway on OpenStreetMap and turned the southwest approach about 27&deg; on the old bridge and about 21&deg; on the replacement, leaving the northeast one straight. On the replacement it also drew the stays 12&nbsp;m apart. Both changes affect only how the bridges look, and the assistant said so: the structural check came back the same.</p>
 
                     <div class="v2-callout">
                         <p><strong>Method.</strong> Aladdin models each bridge as a 3D <a href="aladdin-bridge-design.html">finite&#8209;element frame</a> and sizes the truss members and cables to the forces they carry. The static check applies the bridge&rsquo;s own weight and traffic; the wind check adds a steady sideways drag; the seismic check combines the natural modes with a Eurocode&nbsp;8 design spectrum.</p>
@@ -440,12 +442,14 @@
                         <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Ask why.</strong> &ldquo;Why does the truss rise highest over the channel?&rdquo; &ldquo;Why does the new bridge need back spans?&rdquo; The answers are in the model, and the assistant can point to them.</div></li>
                         <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Change one thing.</strong> Make the pylons shorter, the deck wider or the main span longer, then run the check again and see which number moves.</div></li>
                         <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Propose your own.</strong> Would a suspension bridge work here? An arch? Start a new chat at the same crossing and compare.</div></li>
+                        <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Ask what could bring it down.</strong> A check only tests the loads it is given. Ask the assistant which loads were left out, and which single support the bridge could not afford to lose.</div></li>
+                        <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Finish the picture.</strong> Ask the assistant to fit the approaches to the mapped road or to space the stays more closely. It should change only how the bridge looks; run the check again to confirm.</div></li>
                         <li><span class="v2-feature-icon">&#10003;</span><div class="v2-feature-body"><strong>Check the answer.</strong> Look at a photo, the top view and the numbers yourself. Every correction in these two chats came from doing that.</div></li>
                     </ul>
 
                     <h2>Conclusion</h2>
 
-                    <p>It is a remarkable thing that a student can now do this. A question about the news became a structural model of a real bridge on its real site, an explanation of why it collapsed and a credible replacement, in twenty&#8209;seven plain&#8209;language turns. The technical know&#8209;how that used to stand between a curious person and a finite&#8209;element model is now something you can ask for.</p>
+                    <p>It is a remarkable thing that a student can now do this. A question about the news became a structural model of a real bridge on its real site, an explanation of why it collapsed and a credible replacement, in under thirty plain&#8209;language turns. The technical know&#8209;how that used to stand between a curious person and a finite&#8209;element model is now something you can ask for.</p>
 
                     <p>The two chats also show what the student still has to bring. The assistant picked the wrong truss, announced a bridge it had not built, put it 800&nbsp;m from the channel and passed a clearance check that the layout failed. Each of those was caught by a short, skeptical remark from someone who had looked. AI can build the bridge. Asking whether it is the right bridge, in the right place, safe against the right thing, is still the designer&rsquo;s job. That is a good habit to teach, and the Key Bridge is a sobering reason to teach it.</p>
 
