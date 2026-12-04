@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validating Aladdin's Bridge Simulation — Institute for Future Intelligence</title>
+    <meta name="description" content="Checking Aladdin's structural finite element engine against exact textbook solutions, and its named example bridges against vibration frequencies measured on the Golden Gate Bridge, the Millau Viaduct, and the Sydney Harbour Bridge.">
+
+    <style>
+        @import url("css/system.base.css");
+        @import url("css/jquery.ui.core.min.css");
+        @import url("css/jquery.ui.theme.min.css");
+        @import url("css/jquery.ui.menu.min.css");
+        @import url("css/ifi_theme.css");
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/first.css">
+    <link rel="stylesheet" type="text/css" href="css/v2-theme.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0RXQKFDN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B0RXQKFDN0');
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/collapse.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/jquery.smartmenus.js"></script>
+    <script src="js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+      function openFullscreen(id) {
+        var elem = document.getElementById(id);
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+    </script>
+
+    <style>
+        .v2-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+        .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
+        .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
+        .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
+        .v2-backlink:hover { color: var(--accent-dark); text-decoration: underline; }
+        .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
+        .v2-byline a { color: var(--accent); }
+        .v2-byline strong { color: var(--text); font-weight: 600; }
+        .v2-model-link { background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06)); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.75rem; padding: 1rem 1.5rem; margin: 1rem 0 2rem; text-align: center; }
+        .v2-model-link a { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+        .v2-model-link a:hover { color: var(--accent); text-decoration: underline; }
+        .v2-model-link a::before { content: '\25B6'; font-size: 0.8rem; color: var(--accent); }
+
+        /* — comparison chart and tables (same vocabulary as the BESTEST article) — */
+        .bt-chartcard { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 0.75rem; padding: 1.1rem 1.2rem 0.7rem; margin: 1rem 0 0.5rem; }
+        .bt-chartcard h3 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+        .bt-chartcard .bt-sub { margin: 0.15rem 0 0.5rem; font-size: 1.05rem; color: var(--text-muted); }
+        .bt-chartbox { overflow-x: auto; }
+        .bt-chartbox svg { display: block; min-width: 760px; width: 100%; height: auto; }
+        .bt-chartbox svg text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+        .bt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: center; font-size: 1.02rem; margin: 0.75rem 0 0.25rem; }
+        .bt-chip { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--text-muted); }
+        .bt-chip .bt-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+        .bt-chip .bt-bandswatch { width: 13px; height: 13px; border-radius: 3px; background: rgba(34, 139, 84, 0.10); border: 1px solid rgba(34, 139, 84, 0.3); }
+        .bt-tablebox { overflow-x: auto; margin: 1.25rem 0 0.5rem; }
+        table.bt-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+        table.bt-table caption { caption-side: bottom; text-align: left; font-size: 0.95rem; color: var(--text-muted); padding-top: 0.5rem; }
+        table.bt-table th, table.bt-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid rgba(15, 23, 42, 0.1); text-align: right; white-space: nowrap; }
+        table.bt-table th { font-weight: 650; border-bottom: 2px solid rgba(15, 23, 42, 0.25); }
+        table.bt-table th:first-child, table.bt-table td:first-child, table.bt-table td.bt-desc { text-align: left; }
+        table.bt-table td.bt-desc { white-space: normal; color: var(--text-muted); }
+        table.bt-table td.bt-in { background: rgba(34, 139, 84, 0.08); color: #1d6b43; font-weight: 600; }
+        table.bt-table td.bt-out { font-weight: 600; }
+        table.bt-table tr.bt-subhead th { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid rgba(15, 23, 42, 0.25); padding-top: 1rem; text-align: left; }
+    </style>
+</head>
+
+<body class="html not-logged-in node-type-page page-v2">
+<script src="js/include.js"></script>
+<div id="wrapper">
+    <script>includeHeader();</script>
+    <main class="v2">
+        <header class="v2-hero" data-wordmark="VALIDATION">
+            <div class="v2-hero-inner">
+                <span class="v2-eyebrow">Aladdin</span>
+                <h1>Validating Aladdin&rsquo;s Bridge Simulation</h1>
+                <p class="v2-tagline">
+                    Checking the structural engine against exact solutions from the textbook, and the example bridges against vibrations measured on the real ones
+                </p>
+            </div>
+        </header>
+        <section class="v2-section is-wide" data-reveal>
+            <div class="v2-grid">
+                <div class="v2-col-main">
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">December 3, 2026</span></p>
+
+                    <p>Ask Aladdin about the Golden Gate Bridge and it will tell you that the deck heaves up and down about once every nine seconds, and twists about once every four and a half. Those numbers matter: they decide whether a gusty afternoon sets the deck dancing, how hard an earthquake can shake it, and at what wind speed it could tear itself apart the way the Tacoma Narrows Bridge did in 1940. But a number on a screen is only a claim. How do you know the software that produced it can be trusted? This article describes how we checked &mdash; and, just as importantly, what we found when the answer was <em>not quite</em>.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Golden%20Gate%20Bridge" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="The Golden Gate Bridge in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The Golden Gate Bridge in Aladdin. The structural analysis behind it is a full three-dimensional finite element model of the deck, towers, main cables, and suspenders. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <div class="v2-model-link">
+                        <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org/?client=web&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Golden%20Gate%20Bridge">View and edit this model in Aladdin</a>
+                    </div>
+
+                    <h2>Two different questions</h2>
+
+                    <p>Engineers who build simulation software distinguish two questions that are easy to blur together. The first is <strong>verification</strong>: <em>are we solving the equations right?</em> A finite element program turns a structure into thousands of coupled equations and solves them; a sign error in a stiffness matrix, a wrong coordinate rotation, or a mishandled support condition would produce confident, beautifully rendered nonsense. The second is <strong>validation</strong>: <em>are we solving the right equations &mdash; for the right structure?</em> Even a flawless solver gives the wrong answer if the bridge it is handed is not the bridge that stands in the water: the wrong mass, the wrong stiffness, a deck that twists too easily because a detail was simplified away.</p>
+
+                    <p>Each question needs a different referee. For verification, the referee is mathematics: problems whose exact answers are known in closed form, worked out by hand long before computers existed. For validation, the referee is the physical world: measurements taken on real bridges. We put Aladdin in front of both.</p>
+
+                    <h2>Part one: structures with exact answers</h2>
+
+                    <p>Aladdin's bridge engine is a three-dimensional frame finite element program: every girder, tower leg, cable, and suspender is a beam element with six degrees of freedom at each end, assembled into one stiffness matrix and one mass matrix. Earlier, each building block had been tested on its own &mdash; a single cantilever bending and twisting under loads at its tip, a single beam vibrating at its textbook frequency, an earthquake integrator conserving the energy of an undamped oscillator, and a flat-plate flutter solver reproducing the published estimate for Denmark's Great Belt Bridge. Those tests check the parts. A bridge is the assembly, and assembly is where subtle errors hide: in the way members meet at a joint, in the three-dimensional rotation of a sloping cable, in a support that is fixed in one direction and free in another, in a slender cable working next to a stiff girder.</p>
+
+                    <p>So we added a set of <em>whole-structure</em> benchmarks, each a classic of structural analysis with an exact answer. Some are <em>statically indeterminate</em> &mdash; structures with more supports than equilibrium alone can resolve, so the answer depends on how every member deforms, which is precisely what the solver has to get right. A beam continuous over two and three spans, checked against Clapeyron's three-moment equation. A beam clamped at both ends. A portal frame pushed sideways, checked against the classic closed-form result for its sway stiffness at three very different ratios of beam to column stiffness. A six-panel Pratt truss, checked against the method of sections and against a separately written pin-jointed truss solver. And a miniature cable-stayed bridge: a two-span deck hung at its middle from a pair of stay cables, which the compatibility method reduces to a beam on a spring of known stiffness. On the dynamic side, the natural frequencies of a fixed-fixed beam, of two continuous spans, of the portal frame, and of a twisting shaft, checked against the standard tables in Blevins' <em>Formulas for Natural Frequency and Mode Shape</em>.</p>
+
+                    <div class="bt-tablebox">
+                        <table class="bt-table">
+                            <caption>Exact references from classical structural analysis (three-moment equation, slope deflection, method of sections, compatibility method) and Blevins (1979). Where the textbook idealization matches the model exactly, agreement reaches the limit of computer arithmetic (the continuous and clamped beams) or nearly so (the stayed deck, whose cables carry a token bending stiffness the textbook model leaves out). The portal frame and the truss differ in the fifth to sixth digit because the textbook solutions idealize them slightly differently from a real frame: the portal formula ignores the columns' axial shortening, and the method of sections assumes frictionless pins where Aladdin's joints are rigid. Frequencies converge as the mesh is refined and agree to within 0.05%. The portal-frame frequency reference is itself an approximation (a single-degree-of-freedom oscillator carrying the classic 13/35 share of the column mass), which accounts for its 0.27%.</caption>
+                            <thead>
+                            <tr><th>Benchmark</th><th style="text-align:left">Quantity</th><th>Exact</th><th>Aladdin</th><th>Relative error</th></tr>
+                            </thead>
+                            <tbody>
+<tr class="bt-subhead"><th colspan="5">Statics</th></tr>
+<tr><td><strong>Two continuous spans</strong></td><td class="bt-desc">middle reaction, 10wL/8</td><td>1,500.000 kN</td><td class="bt-in">1,500.000 kN</td><td>9 &times; 10<sup>&minus;15</sup></td></tr>
+<tr><td></td><td class="bt-desc">moment over the middle support, wL&sup2;/8</td><td>4,500.000 kN&middot;m</td><td class="bt-in">4,500.000 kN&middot;m</td><td>9 &times; 10<sup>&minus;15</sup></td></tr>
+<tr><td></td><td class="bt-desc">mid-span deflection, wL&#8308;/192EI</td><td>889.893 mm</td><td class="bt-in">889.893 mm</td><td>3 &times; 10<sup>&minus;16</sup></td></tr>
+<tr><td><strong>Three unequal spans</strong></td><td class="bt-desc">interior support moment (three-moment equation)</td><td>1,682.692 kN&middot;m</td><td class="bt-in">1,682.692 kN&middot;m</td><td>1 &times; 10<sup>&minus;14</sup></td></tr>
+<tr><td><strong>Fixed-fixed beam</strong></td><td class="bt-desc">end moment, wL&sup2;/12</td><td>1,440.000 kN&middot;m</td><td class="bt-in">1,440.000 kN&middot;m</td><td>3 &times; 10<sup>&minus;15</sup></td></tr>
+<tr><td></td><td class="bt-desc">mid-span deflection, wL&#8308;/384EI</td><td>162.000 mm</td><td class="bt-in">162.000 mm</td><td>2 &times; 10<sup>&minus;15</sup></td></tr>
+<tr><td><strong>Portal frame</strong></td><td class="bt-desc">sway under a lateral load, stiff beam (k = 10)</td><td>24.6774 mm</td><td class="bt-in">24.6793 mm</td><td>8 &times; 10<sup>&minus;5</sup></td></tr>
+<tr><td></td><td class="bt-desc">sway, flexible beam (k = 0.1)</td><td>74.4231 mm</td><td class="bt-in">74.4246 mm</td><td>2 &times; 10<sup>&minus;5</sup></td></tr>
+<tr><td><strong>Pratt truss</strong></td><td class="bt-desc">bottom chord force, method of sections</td><td>800.000 kN</td><td class="bt-in">799.999 kN</td><td>1 &times; 10<sup>&minus;6</sup></td></tr>
+<tr><td></td><td class="bt-desc">top chord force at mid-span</td><td>&minus;900.000 kN</td><td class="bt-in">&minus;899.999 kN</td><td>2 &times; 10<sup>&minus;6</sup></td></tr>
+<tr><td></td><td class="bt-desc">mid-span deflection, independent pin-jointed solver</td><td>59.6599 mm</td><td class="bt-in">59.6598 mm</td><td>3 &times; 10<sup>&minus;6</sup></td></tr>
+<tr><td><strong>Deck hung from a stay pair</strong></td><td class="bt-desc">deck deflection at the stays</td><td>93.6981 mm</td><td class="bt-in">93.6981 mm</td><td>2 &times; 10<sup>&minus;11</sup></td></tr>
+<tr><td></td><td class="bt-desc">stay cable tension</td><td>2,402.779 kN</td><td class="bt-in">2,402.779 kN</td><td>2 &times; 10<sup>&minus;11</sup></td></tr>
+<tr class="bt-subhead"><th colspan="5">Natural frequencies</th></tr>
+<tr><td><strong>Fixed-fixed beam</strong></td><td class="bt-desc">first and second bending modes (&lambda; = 4.7300, 7.8532)</td><td>6.24076 / 17.2029 Hz</td><td class="bt-in">6.24079 / 17.2036 Hz</td><td>6 &times; 10<sup>&minus;6</sup> / 4 &times; 10<sup>&minus;5</sup></td></tr>
+<tr><td><strong>Two continuous spans</strong></td><td class="bt-desc">antisymmetric and symmetric modes (&lambda; = &pi;, 3.9266)</td><td>0.991083 / 1.548259 Hz</td><td class="bt-in">0.991084 / 1.548265 Hz</td><td>1 &times; 10<sup>&minus;6</sup> / 4 &times; 10<sup>&minus;6</sup></td></tr>
+<tr><td><strong>Twisting shaft</strong></td><td class="bt-desc">fixed-free torsion, (1/4L)&middot;&radic;(GJ/&rho;I<sub>p</sub>)</td><td>99.323 Hz</td><td class="bt-in">99.363 Hz</td><td>4 &times; 10<sup>&minus;4</sup></td></tr>
+<tr><td><strong>Portal frame</strong></td><td class="bt-desc">sway mode with a heavy beam (single-degree-of-freedom estimate)</td><td>0.6596 Hz</td><td class="bt-in">0.6613 Hz</td><td>2.7 &times; 10<sup>&minus;3</sup></td></tr>
+</tbody>
+                        </table>
+                    </div>
+
+                    <p>Every one of them passes. Where the textbook and the model describe exactly the same idealized structure &mdash; the continuous and clamped beams, the stayed deck &mdash; the answers agree to eleven significant digits or better &mdash; the beams to the fourteenth or fifteenth, the limit of computer arithmetic, and the stayed deck to the eleventh, where the token bending stiffness of its cables shows. That is what theory predicts, because the beam elements Aladdin uses reproduce the exact solution at the joints for these loads; anything less would have meant a bug. The portal frame and the truss agree to five or six digits, and the small remainder is physics rather than error: the textbook formulas leave out the columns' axial shortening and assume frictionless pins, while Aladdin's members stretch and its joints are welded rigid. The vibration frequencies agree to within a few parts in a hundred thousand for bending and four parts in ten thousand for twisting, the small, expected price of describing a continuous beam with a finite number of elements. There is a small confession, too: on the very first run, two of the benchmarks failed. In both cases the mistake was in the benchmark, not the solver &mdash; one chord force taken about the wrong joint, one sign convention for tension read backwards. That is worth saying because it is the normal texture of this work: a benchmark is code too, and it earns trust only when the two sides have been reconciled honestly.</p>
+
+                    <p>All of these benchmarks are now part of Aladdin's test suite, run alongside thousands of other tests whenever the engine changes. If a future edit breaks the assembly of a cable, or the rotation of a sloping member, they will fail before any student ever sees the result.</p>
+
+                    <h2>Part two: bridges that were actually measured</h2>
+
+                    <p>Verification shows that Aladdin solves its equations correctly. It says nothing about whether Aladdin's <em>model of the Golden Gate Bridge</em> is the Golden Gate Bridge. For that, we need measurements &mdash; and for large bridges, the measurement that matters most is the set of natural frequencies, because those govern how a bridge answers wind, traffic, and earthquakes. You might expect such numbers to require shaking a bridge with a giant machine. In fact, a bridge is shaken all the time, by wind, waves, and traffic; sensitive accelerometers left on the deck record this <em>ambient vibration</em>, and the natural frequencies stand out in the recordings as sharp peaks.</p>
+
+                    <p>We searched the published literature for measured frequencies of the named bridges that ship with Aladdin. Three had them. The Golden Gate Bridge was instrumented in 2006 with a network of some sixty wireless sensor nodes &mdash; at the time the largest wireless network ever built for structural monitoring &mdash; which identified its vertical and torsional modes with great precision (<a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1061/(ASCE)ST.1943-541X.0000033">Pakzad and Fenves, 2009</a>); its first lateral mode comes from the classic ambient tests of Abdel-Ghaffar and Scanlan in the 1980s, as quoted by <a target="_blank" rel="noopener noreferrer" href="https://www.usgs.gov/publications/golden-gate-bridge-response-a-study-low-amplitude-data-three-earthquakes">&Ccedil;elebi (2012)</a>. The Millau Viaduct in France was measured by the French building research center CSTB before it opened in 2004 (<a target="_blank" rel="noopener noreferrer" href="https://iabse.org/resources/Documents/Publications/The%20Millau%20Viaduct%20Ten%20Years%20of%20Structural%20Monitoring.pdf">Cachot et al., 2015</a>). And the Sydney Harbour Bridge carried MEMS accelerometers on its road deck in 2011&ndash;2012 (<a target="_blank" rel="noopener noreferrer" href="http://aees.org.au/wp-content/uploads/2013/11/24-PHILLIPS.pdf">Phillips, McCue and Samali, 2012</a>). For the other named bridges in Aladdin &mdash; the Zakim, the Forth, the Europabr&uuml;cke, the Francis Scott Key, the S&uuml;dbr&uuml;cke Mainz, and the brand-new Huajiang Grand Canyon Bridge &mdash; we found no published global frequencies, and we did not pretend otherwise.</p>
+
+                    <p>This is a harder test than part one, and it should be. Aladdin's named bridges are not engineering replicas: each is generated from a handful of design parameters &mdash; span, width, deck elevation, girder depth, tower height &mdash; that a student can adjust with sliders. Every real bridge has thousands of details that such a model leaves out. The question is how close a parametric model can get, and where it falls short.</p>
+
+                    <div class="bt-legend">
+                        <span class="bt-chip"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#ffffff" stroke="#2f6fc4" stroke-width="2"/></svg>Aladdin before this study</span>
+                        <span class="bt-chip"><span class="bt-dot" style="background:#d97706"></span>Aladdin now</span>
+                        <span class="bt-chip"><span class="bt-bandswatch"></span>within &plusmn;10% of measured</span>
+                    </div>
+                    <div class="bt-chartcard">
+                        <h3>Model frequency &divide; measured frequency</h3>
+                        <p class="bt-sub">1.0 = a perfect match &middot; logarithmic scale, so 2&times; too high and 2&times; too low sit equally far from the center line &middot; hover a dot for its values</p>
+                        <div class="bt-chartbox"><div id="fvChart"></div></div>
+                    </div>
+
+                    <div class="bt-tablebox">
+                        <table class="bt-table">
+                            <caption>Measured: Golden Gate vertical and torsional modes from the wireless sensor network (Pakzad &amp; Fenves 2009, as tabulated by <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2010.07026">Matarazzo et al.</a>), first lateral mode from Abdel-Ghaffar &amp; Scanlan's ambient tests as quoted by &Ccedil;elebi (2012); Millau from CSTB's 2004 ambient tests (Cachot et al. 2015, Table 1); Sydney Harbour from deck accelerometers (Phillips et al. 2012, 2013). &ldquo;Before&rdquo; is the Golden Gate example as it stood when this study began; green cells are within 10% of the measurement.</caption>
+                            <thead>
+                            <tr><th>Bridge</th><th style="text-align:left">Mode</th><th>Measured</th><th>Before</th><th>Aladdin now</th><th>Difference</th></tr>
+                            </thead>
+                            <tbody>
+<tr><td><strong>Golden Gate</strong></td><td class="bt-desc">1st lateral</td><td>0.055 Hz</td><td>0.096 Hz</td><td class="bt-out">0.069 Hz</td><td>+25%</td></tr>
+<tr><td></td><td class="bt-desc">1st vertical, antisymmetric</td><td>0.106 Hz</td><td>0.120 Hz</td><td class="bt-in">0.109 Hz</td><td>+3%</td></tr>
+<tr><td></td><td class="bt-desc">1st vertical, symmetric</td><td>0.132 Hz</td><td>0.150 Hz</td><td class="bt-in">0.140 Hz</td><td>+6%</td></tr>
+<tr><td></td><td class="bt-desc">1st torsional, antisymmetric</td><td>0.230 Hz</td><td>0.155 Hz</td><td class="bt-in">0.219 Hz</td><td>&minus;5%</td></tr>
+<tr><td></td><td class="bt-desc">1st torsional, symmetric</td><td>0.339 Hz</td><td>0.188 Hz</td><td class="bt-out">0.246 Hz</td><td>&minus;27%</td></tr>
+<tr><td><strong>Millau</strong></td><td class="bt-desc">1st vertical</td><td>0.256 Hz</td><td>&mdash;</td><td class="bt-out">0.192 Hz</td><td>&minus;25%</td></tr>
+<tr><td></td><td class="bt-desc">2nd vertical</td><td>0.293 Hz</td><td>&mdash;</td><td class="bt-out">0.246 Hz</td><td>&minus;16%</td></tr>
+<tr><td></td><td class="bt-desc">3rd vertical</td><td>0.336 Hz</td><td>&mdash;</td><td class="bt-out">0.292 Hz</td><td>&minus;13%</td></tr>
+<tr><td></td><td class="bt-desc">4th vertical</td><td>0.385 Hz</td><td>&mdash;</td><td class="bt-in">0.373 Hz</td><td>&minus;3%</td></tr>
+<tr><td><strong>Sydney Harbour</strong></td><td class="bt-desc">1st lateral (deck)</td><td>0.28 Hz</td><td>&mdash;</td><td class="bt-out">0.405 Hz</td><td>+45%</td></tr>
+<tr><td></td><td class="bt-desc">1st vertical (deck)</td><td>0.92 Hz</td><td>&mdash;</td><td class="bt-out">0.732 Hz</td><td>&minus;20%</td></tr>
+</tbody>
+                        </table>
+                    </div>
+
+                    <h2>What the test taught us</h2>
+
+                    <p>The first comparison was sobering. Aladdin's Golden Gate got the vertical modes roughly right, about 13% high, but it swayed sideways 75% too fast and twisted 33&ndash;44% too slowly. A solver that passes every exact benchmark cannot produce errors like these on its own, so the cause had to be in the model of the bridge. When we weighed the model, the cause was plain: <strong>the deck and its cables weighed roughly four times what the real ones do</strong>, and the deck was the wrong <em>shape</em> of structure.</p>
+
+                    <p>The Golden Gate's deck is stiffened by two open lattice trusses, 7.6 meters deep. Aladdin's example had modeled them &mdash; and drawn them &mdash; as solid steel plate girders of the same depth, and its analysis treated even a deck drawn as a truss the same way, with flanges sized in proportion to the depth. At 7.6 meters, that means flanges 30 centimeters thick and nearly three square meters of steel in each girder &mdash; a structure no engineer would build, and many times the steel of a real truss, which puts nearly all of its metal into two thin chords far apart. A heavier deck pulled the autosized main cables up to three and a half times their real cross-section. And a pair of plate girders is an <em>open</em> section, which twists as easily as an unfolded cardboard box. The real truss deck is closed: the roadway on top, the trusses on the sides, and the lateral bracing added along the bottom in 1953&ndash;54 &mdash; after a 1951 windstorm set the deck swinging and twisting, a decade after the Tacoma Narrows collapse &mdash; turn it into a hollow tube that resists twisting enormously better.</p>
+
+                    <p>So Aladdin now analyzes a truss-stiffened deck as a truss. Its bending stiffness comes from the pair of chords, its mass from the chords plus their web members, and its resistance to twisting from the classic Bredt formula for a closed thin-walled tube, in which each side of the box &mdash; the roadway slab, the two truss webs, the bracing underneath &mdash; is converted into an equivalent thin plate using the standard Kollbrunner&ndash;Basler formula for braced panels. One number had to be chosen, the size of the chords relative to the truss depth, and we picked it once from the Golden Gate's measured modes, after checking that values on either side made things worse (smaller chords leave the deck too soft in torsion and work the trusses close to their limit; larger chords make it too stiff sideways). And one more bug surfaced along the way: a unit test of the new section showed that a deck with <em>no</em> roadway slab came out <em>stiffer</em> in torsion than one with a slab, because the code had quietly treated the missing lid as an infinitely stiff one. Without a lid the box is open, and now the code knows it.</p>
+
+                    <p>The result is in the chart above. The two vertical modes moved to within 3% and 6% of the measurements, the first torsional mode to within 5%, and the sideways error fell from 75% to 25%. Nothing in the solver changed; the bridge simply became more like the bridge.</p>
+
+                    <h2>Where Aladdin still bends</h2>
+
+                    <p>Validation is only useful if it is honest about what remains. Four gaps are still visible in the table, and the first is less clear-cut than it looks. The Golden Gate's lateral frequency is itself uncertain: the ambient tests found 0.055&nbsp;Hz, but recordings of small earthquakes give 0.061 to 0.089&nbsp;Hz and a <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2211.01363">smartphone-sensing study</a> found 0.080&nbsp;Hz; Aladdin's 0.069&nbsp;Hz lies inside that spread, but well above the value we chose as the reference. The Golden Gate's <em>symmetric</em> torsional mode remains 27% low. We suspect the model's mass distribution: it lumps the deck's mass at the two truss lines, which overstates how hard the deck is to spin, and that is the next thing to investigate. The Millau Viaduct's first vertical modes come out 13&ndash;25% low, converging to within 3% by the fourth mode &mdash; which suggests that the model's simplified piers, pylons, and stay layout leave its long, multi-span deck somewhat too flexible for the longest wavelengths. And the Sydney Harbour Bridge, a massive steel arch modeled from a few parameters, sways sideways 45% too fast and bounces vertically 20% too slowly.</p>
+
+                    <p>None of this is hidden in the software either. The field comparison is now part of Aladdin's test suite: every measured mode is recorded with the error it has today, and a test fails if any future change makes any of them worse. Improvements pass, and tighten the record. That turns validation from a one-time report into a ratchet that only turns one way.</p>
+
+                    <h2>Why this matters for a teaching tool</h2>
+
+                    <p>Professional bridge engineers use programs such as <a target="_blank" rel="noopener noreferrer" href="https://www.csiamerica.com/products/csibridge">CSiBridge</a> and SAP2000, which are commercial desktop applications, and researchers use <a target="_blank" rel="noopener noreferrer" href="https://opensees.berkeley.edu/">OpenSees</a>, an open-source framework driven by scripts. Aladdin is not meant to replace them, and its named bridges are concept-level models rather than engineering replicas. It is meant to let a student build a bridge in a browser tab, at no cost, and then watch it carry traffic, ring at its natural frequencies, ride out a recorded earthquake, face a rising wind, and finally collapse under a pushover load &mdash; with an AI assistant on hand to explain what they are seeing. That only works if what they are seeing is physics, not animation. The benchmarks in part one give strong evidence that the engine solves its equations correctly; the measurements in part two show how far a slider-built model can be trusted and where it can not. Both are things a student should be able to look up, and now they can.</p>
+
+                    <h2>Try it yourself</h2>
+
+                    <p>Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, choose <em>Examples &rarr; Bridge Design &rarr; Bridges &rarr; Golden Gate Bridge</em>, and open <em>Natural Modes</em> from the <em>Analysis</em> menu. The panel lists the bridge's lowest modes and animates each one in the 3D view: find the first vertical mode near 0.11&nbsp;Hz and the first torsional mode near 0.22&nbsp;Hz, and compare them with the measurements above. Then open the bridge's design dialog, switch <em>Deck stiffening</em> from <em>Open truss</em> to <em>Plate girder</em>, and run the analysis again, and you will see for yourself why the shape of a deck matters as much as its size.</p>
+
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>includeFooter();</script>
+</div>
+<script src="js/v2.js"></script>
+<script src="js/bootstrap.js"></script>
+
+<script>
+  (function () {
+    // Measured frequencies (Hz) and Aladdin's model frequencies; "before" only for the Golden Gate,
+    // whose deck model was corrected during this study.
+    var ROWS = [
+      { bridge: 'Golden Gate', mode: '1st lateral', measured: 0.055, before: 0.096, now: 0.069 },
+      { bridge: 'Golden Gate', mode: '1st vertical, antisym.', measured: 0.106, before: 0.120, now: 0.109 },
+      { bridge: 'Golden Gate', mode: '1st vertical, sym.', measured: 0.132, before: 0.150, now: 0.140 },
+      { bridge: 'Golden Gate', mode: '1st torsional, antisym.', measured: 0.230, before: 0.155, now: 0.219 },
+      { bridge: 'Golden Gate', mode: '1st torsional, sym.', measured: 0.339, before: 0.188, now: 0.246 },
+      { bridge: 'Millau', mode: '1st vertical', measured: 0.256, now: 0.192 },
+      { bridge: 'Millau', mode: '2nd vertical', measured: 0.293, now: 0.246 },
+      { bridge: 'Millau', mode: '3rd vertical', measured: 0.336, now: 0.292 },
+      { bridge: 'Millau', mode: '4th vertical', measured: 0.385, now: 0.373 },
+      { bridge: 'Sydney Harbour', mode: '1st lateral', measured: 0.28, now: 0.405 },
+      { bridge: 'Sydney Harbour', mode: '1st vertical', measured: 0.92, now: 0.732 }
+    ];
+    var NOW = '#d97706', BEFORE = '#2f6fc4', INK = '#23282e', MUTED = '#6b7480', GRID = '#edece6', BAND = 'rgba(34, 139, 84, 0.10)';
+    var W = 900, padL = 300, padR = 30, padT = 26, rowH = 30, groupGap = 18;
+    var lo = Math.log(0.5), hi = Math.log(2);
+    function x(r) { return padL + (W - padL - padR) * (Math.log(r) - lo) / (hi - lo); }
+    var groups = [];
+    ROWS.forEach(function (r) { if (!groups.length || groups[groups.length - 1] !== r.bridge) groups.push(r.bridge); });
+    var H = padT + ROWS.length * rowH + (groups.length - 1) * groupGap + 34;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Dot chart of model-to-measured frequency ratios for the Golden Gate, Millau and Sydney Harbour bridges">';
+    var bandTop = padT - 6, bandBottom = H - 34;
+    s += '<rect x="' + x(1 / 1.1) + '" y="' + bandTop + '" width="' + (x(1.1) - x(1 / 1.1)) + '" height="' + (bandBottom - bandTop) + '" fill="' + BAND + '"/>';
+    [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2].forEach(function (t) {
+      s += '<line x1="' + x(t) + '" y1="' + bandTop + '" x2="' + x(t) + '" y2="' + bandBottom + '" stroke="' + (t === 1 ? '#9aa3ad' : GRID) + '" stroke-width="' + (t === 1 ? 1.5 : 1) + '"/>';
+      s += '<text x="' + x(t) + '" y="' + (H - 16) + '" font-size="11" fill="' + MUTED + '" text-anchor="middle">' + (t === 1 ? '1.0' : t + '×') + '</text>';
+    });
+    s += '<text x="' + x(0.5) + '" y="' + (H - 2) + '" font-size="10.5" fill="' + MUTED + '">← model too low</text>';
+    s += '<text x="' + x(2) + '" y="' + (H - 2) + '" font-size="10.5" fill="' + MUTED + '" text-anchor="end">model too high →</text>';
+    var y = padT, prev = null;
+    ROWS.forEach(function (r) {
+      if (prev !== null && prev !== r.bridge) y += groupGap;
+      var cy = y + rowH / 2;
+      if (prev !== r.bridge) s += '<text x="12" y="' + (cy + 4) + '" font-size="12.5" font-weight="700" fill="' + INK + '">' + r.bridge + '</text>';
+      s += '<text x="128" y="' + (cy + 4) + '" font-size="12" fill="' + MUTED + '">' + r.mode + '</text>';
+      var pct = function (v) { var p = Math.round((v / r.measured - 1) * 100); return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '%'; };
+      if (r.before) {
+        s += '<line x1="' + x(r.before / r.measured) + '" y1="' + cy + '" x2="' + x(r.now / r.measured) + '" y2="' + cy + '" stroke="#b8c2cd" stroke-width="2"/>';
+        s += '<circle cx="' + x(r.before / r.measured) + '" cy="' + cy + '" r="5.5" fill="#ffffff" stroke="' + BEFORE + '" stroke-width="2"><title>' + r.bridge + ', ' + r.mode + ' — before: ' + r.before.toFixed(3) + ' Hz vs measured ' + r.measured.toFixed(3) + ' Hz (' + pct(r.before) + ')</title></circle>';
+      }
+      s += '<circle cx="' + x(r.now / r.measured) + '" cy="' + cy + '" r="6" fill="' + NOW + '" stroke="#ffffff" stroke-width="2"><title>' + r.bridge + ', ' + r.mode + ' — Aladdin: ' + r.now.toFixed(3) + ' Hz vs measured ' + r.measured.toFixed(3) + ' Hz (' + pct(r.now) + ')</title></circle>';
+      // label on the side away from the "before" dot (they sit close on the vertical modes)
+      var right = r.before ? r.before < r.now : r.now / r.measured >= 1;
+      s += '<text x="' + (x(r.now / r.measured) + (right ? 11 : -11)) + '" y="' + (cy + 4) + '" font-size="11" font-weight="600" fill="' + INK + '" text-anchor="' + (right ? 'start' : 'end') + '">' + pct(r.now) + '</text>';
+      y += rowH;
+      prev = r.bridge;
+    });
+    s += '</svg>';
+    document.getElementById('fvChart').innerHTML = s;
+  })();
+</script>
+</body>
+</html>
