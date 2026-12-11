@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analyzing Thermal Images and Videos in Infrared Explorer — Institute for Future Intelligence</title>
+    <title>What Can a Thermal Video Tell You? Analysis Tools in Infrared Explorer — Institute for Future Intelligence</title>
     <meta name="description" content="The analysis tools of Infrared Explorer, shown on three experiments: the thermal equilibration of ice and water (thermometers and T(t), a reference thermometer held steady, the curve fit, the thermoruler, heat flow arrows, the locked color scale), a pan heating on a stove (the thermoprotractor, isotherms and the 3D surface), and gray strips in sunlight (the Colour vs temperature graph).">
 
     <style>
@@ -53,6 +53,7 @@
     </script>
 
     <style>
+        .v2-col-main { min-width: 0; }
         .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
         .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
         .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
@@ -60,40 +61,114 @@
         .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
         .v2-byline a { color: var(--accent); }
         .v2-byline strong { color: var(--text); font-weight: 600; }
-        /* A screenshot of the whole window: narrower than the column and centered, so that the picture
-           fits in view together with the text around it. Embedded windows keep the full width. */
-        .v2-col-main .v2-screenshot { max-width: 960px; margin-left: auto; margin-right: auto; }
-        /* A picture made of two rows (pictures over charts): not the full width, so it fits a screen. */
-        .v2-col-main .v2-screenshot.is-medium { max-width: 800px; margin-left: auto; margin-right: auto; }
-        /* A paragraph and the picture it discusses, side by side: text at the left, centered against the picture. */
-        .v2-col-main .v2-aside-row { display: flex; align-items: center; gap: 2rem; margin: 0 0 2.5rem; }
-        .v2-col-main .v2-aside-row > p { flex: 1 1 0; min-width: 0; margin: 0; }
-        .v2-col-main .v2-screenshot video { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
-        .v2-col-main .v2-aside-row > .v2-screenshot { flex: 0 0 45%; min-width: 0; margin: 0; }
+
+        /* The questions of the article, as a panel of cards: each one links to the tool that answers it. */
+        .v2-ask-panel { position: relative; overflow: hidden; margin: 2.2rem 0 1rem; padding: 2rem 1.8rem 1.9rem; border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 1.25rem; background: radial-gradient(120% 90% at 0% 0%, rgba(99, 102, 241, 0.13), transparent 60%), radial-gradient(90% 80% at 100% 100%, rgba(14, 165, 233, 0.11), transparent 60%), var(--surface-raised); box-shadow: 0 30px 60px -38px rgba(30, 30, 90, 0.6), 0 2px 8px rgba(15, 23, 42, 0.05); }
+        .v2-ask-panel::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, #6366f1, #0ea5e9 55%, #f97316); }
+        .v2-ask-panel .v2-ask-title { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: var(--text); }
+        .v2-ask-panel .v2-ask-sub { margin: 0.35rem 0 1.4rem; font-size: 1.3rem; line-height: 1.45; color: var(--text-muted); }
+        .v2-ask-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+        .v2-ask-grid li { margin: 0; padding: 0; }
+        .v2-ask-grid a { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1.1rem 1.2rem 1.15rem; border: 1px solid rgba(99, 102, 241, 0.15); border-radius: 0.95rem; background: #fff; box-shadow: 0 10px 24px -22px rgba(30, 30, 90, 0.7); color: inherit; text-decoration: none; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+        .v2-ask-grid a:hover, .v2-ask-grid a:focus-visible { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.45); box-shadow: 0 18px 30px -22px rgba(30, 30, 90, 0.75); text-decoration: none; }
+        .v2-ask-head { display: flex; align-items: center; gap: 0.7rem; }
+        .v2-ask-icon { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 0.8rem; font-size: 1.35rem; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); box-shadow: 0 8px 16px -10px rgba(79, 70, 229, 0.9); }
+        .v2-ask-tag { margin-left: auto; padding: 0.2rem 0.65rem; border-radius: 999px; font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent-dark); background: rgba(99, 102, 241, 0.1); white-space: nowrap; }
+        .v2-ask-q { font-family: var(--font-display); font-size: 1.38rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+        .v2-ask-tool { margin-top: auto; padding-top: 0.2rem; font-size: 1.12rem; line-height: 1.4; color: var(--text-muted); }
+        .v2-ask-tool::after { content: ' \2192'; color: var(--accent); }
+        @media (max-width: 1000px) { .v2-ask-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .v2-ask-grid { grid-template-columns: 1fr; } .v2-ask-panel { padding: 1.7rem 1.2rem 1.4rem; } }
+
+        /* An experiment: a rule to part it from the one before, and its number in a pill over the heading. */
+        .v2-col-main h2.v2-exp { margin: 4.5rem 0 1.2rem; padding-top: 2.8rem; border-top: 1px solid var(--border); clear: both; scroll-margin-top: 8rem; }
+        .v2-exp-num { display: block; width: -moz-fit-content; width: fit-content; margin: 0 0 1rem; padding: 0.4rem 1.1rem; border-radius: 999px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); }
+
+        /* A tool, inside the section of its experiment: its icon, its name, and the question it answers. */
+        .v2-tool { display: flex; align-items: center; gap: 1.2rem; margin: 3.6rem 0 1.5rem; clear: both; scroll-margin-top: 8rem; }
+        .v2-tool-icon { flex: none; width: 4.6rem; height: 4.6rem; display: grid; place-items: center; border-radius: 1.1rem; font-size: 2rem; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); box-shadow: 0 12px 22px -14px rgba(79, 70, 229, 0.9); }
+        .v2-col-main .v2-tool h3 { font-size: 1.9rem; margin: 0; }
+        .v2-col-main .v2-tool p.v2-question { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.35; font-weight: 600; color: var(--accent); margin: 0.25rem 0 0; }
+
+        /* Figures. A screenshot of the whole window is narrower than the column and centered, so that it
+           fits in view together with the text around it; a picture made of two rows is narrower still.
+           An embedded window is as wide as a screenshot, and no taller than most of the screen, so that
+           it is in view whole. Infrared Explorer is an app with a larger type than this page, and squeezed
+           into such a window its toolbar and labels crowd each other; so the window is laid out a third
+           larger than its frame and scaled down to fit, which gives the app room and brings its type to
+           the size of the text around it. Captions are set as a note under the picture. */
+        .v2-col-main figure.v2-screenshot { max-width: 960px; margin: 1.8rem auto 2.3rem; }
+        .v2-col-main figure.v2-screenshot.is-medium { max-width: 800px; }
+        .v2-col-main figure.v2-screenshot img,
+        .v2-col-main figure.v2-screenshot video { display: block; width: 100%; height: auto; border-radius: 0.7rem 0.7rem 0 0; }
+        .v2-col-main figure.v2-embed { max-width: 960px; margin: 1.8rem auto 2.3rem; padding: 0; background: none; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(99, 102, 241, 0.10); border-radius: 0.7rem; }
+        .v2-embed-frame { position: relative; overflow: hidden; height: clamp(480px, 72vh, 570px); border-radius: 0.7rem 0.7rem 0 0; border: 1px solid rgba(99, 102, 241, 0.16); border-bottom: none; background: #f5f6f8; }
+        .v2-col-main figure.v2-embed .v2-embed-frame iframe { position: absolute; left: 0; top: 0; width: 133.3334%; height: 133.3334%; border: 0; border-radius: 0; transform: scale(0.75); transform-origin: 0 0; }
+        /* On a phone the window stacks its picture over its graph: it needs the height, and its type at full size. */
         @media (max-width: 760px) {
-            .v2-col-main .v2-aside-row { flex-direction: column; align-items: stretch; gap: 1.5rem; }
-            .v2-col-main .v2-aside-row > .v2-screenshot { flex: none; }
+            .v2-embed-frame { height: 640px; }
+            .v2-col-main figure.v2-embed .v2-embed-frame iframe { width: 100%; height: 100%; transform: none; }
         }
+        .v2-col-main figure.v2-screenshot figcaption,
+        .v2-col-main figure.v2-embed figcaption { margin: 0; padding: 1.05rem 1.3rem 1.15rem; font-size: 1.22rem; line-height: 1.55; color: var(--text-muted); background: linear-gradient(160deg, rgba(99, 102, 241, 0.07), rgba(14, 165, 233, 0.04)); border: 1px solid rgba(99, 102, 241, 0.16); border-top: none; border-radius: 0 0 0.7rem 0.7rem; border-left: 4px solid var(--accent); text-align: left; }
+        .v2-col-main figure.v2-screenshot figcaption strong,
+        .v2-col-main figure.v2-embed figcaption strong { color: var(--text); }
+        .v2-col-main figure.v2-screenshot figcaption a,
+        .v2-col-main figure.v2-embed figcaption a { color: var(--accent); }
+
         /* Small pictures of menus stacked in a column, in one row with the large picture they belong to.
            The column is 22% wide, which makes the two small cards together about as tall as the large one;
            the cards then stretch so that both sides end on the same line. */
-        .v2-col-main .v2-figure-row { display: flex; align-items: stretch; gap: 1.5rem; max-width: 960px; margin: 2rem auto 2.5rem; }
-        .v2-col-main .v2-figure-row .v2-screenshot { margin: 0; }
-        .v2-col-main .v2-figure-row > .v2-screenshot { flex: 1 1 0; min-width: 0; }
+        .v2-col-main .v2-figure-row { display: flex; align-items: stretch; gap: 1.5rem; max-width: 960px; margin: 1.8rem auto 2.3rem; }
+        .v2-col-main .v2-figure-row figure.v2-screenshot { margin: 0; max-width: none; }
+        .v2-col-main .v2-figure-row > figure.v2-screenshot { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+        .v2-col-main .v2-figure-row > figure.v2-screenshot figcaption { flex: 1 1 auto; }
         .v2-col-main .v2-figure-col { flex: 0 0 22%; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
-        .v2-col-main .v2-figure-col .v2-screenshot { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-        .v2-col-main .v2-screenshot.is-small { padding: 0.5rem; }
-        .v2-col-main .v2-screenshot.is-small figcaption { margin-top: 0.5rem; font-size: 0.9rem; }
+        .v2-col-main .v2-figure-col figure.v2-screenshot { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+        .v2-col-main figure.v2-screenshot.is-small { padding: 0.5rem; }
+        .v2-col-main figure.v2-screenshot.is-small figcaption { padding: 0.6rem 0.8rem; font-size: 1.1rem; border-left-width: 3px; }
         @media (max-width: 760px) {
             .v2-col-main .v2-figure-row { flex-direction: column; align-items: center; }
-            .v2-col-main .v2-figure-row > .v2-screenshot { flex: none; width: 100%; }
+            .v2-col-main .v2-figure-row > figure.v2-screenshot { flex: none; width: 100%; }
             .v2-col-main .v2-figure-col { flex: none; flex-direction: row; justify-content: center; }
-            .v2-col-main .v2-figure-col .v2-screenshot { flex: 0 1 230px; }
+            .v2-col-main .v2-figure-col figure.v2-screenshot { flex: 0 1 230px; }
         }
-        /* What a tool is for, in one line under its heading. */
-        .v2-col-main p.v2-question { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--accent); margin: -0.25rem 0 1rem; }
-        /* A tool, inside the section of its experiment. */
-        .v2-col-main h3 { font-size: 1.8rem; margin: 2.75rem 0 0.6rem; }
+
+        /* Points in a row, as numbered cards. */
+        .v2-features { list-style: none; margin: 1.6rem 0 1.9rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.9rem 1rem; }
+        .v2-features li { display: flex; gap: 0.95rem; align-items: flex-start; margin: 0; padding: 1.15rem 1.25rem; border: 1px solid rgba(99, 102, 241, 0.16); border-radius: 0.95rem; background: linear-gradient(160deg, rgba(99, 102, 241, 0.055), rgba(14, 165, 233, 0.03)); }
+        .v2-feature-icon { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 0.7rem; color: #fff; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, #6366f1, #0ea5e9); box-shadow: 0 8px 18px -12px rgba(79, 70, 229, 0.9); }
+        .v2-feature-icon.is-symbol { font-family: Cambria, Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.6rem; font-weight: 400; }
+        .v2-feature-body { font-size: 1.3rem; line-height: 1.5; color: var(--text-muted); }
+        .v2-feature-body strong { color: var(--text); font-weight: 700; }
+
+        /* A point to take away. */
+        .v2-callout { margin: 1.5rem 0 1.9rem; padding: 1.35rem 1.6rem; border-left: 4px solid var(--accent); border-radius: 0 0.8rem 0.8rem 0; background: rgba(99, 102, 241, 0.07); }
+        .v2-col-main .v2-callout p { margin: 0; font-size: 1.4rem; line-height: 1.5; }
+
+        /* A formula on a line of its own. */
+        .v2-col-main p.v2-eq { max-width: 44rem; margin: 0.2rem auto 1.6rem; padding: 1.1rem 1.5rem 1.3rem; text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; line-height: 1.4; letter-spacing: 0.02em; color: var(--text); background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.16); border-radius: 0.9rem; }
+
+        /* A side box: one frame holding a paragraph at the left and the picture it discusses at the right.
+           The caption sits under the paragraph, level with the foot of the picture, so that the two
+           columns are the same height and the frame has no empty corner. */
+        .v2-col-main figure.v2-sidebox { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; grid-template-areas: "text pic" "cap pic"; gap: 1.3rem 2rem; margin: 2rem 0 2.4rem; padding: 1.9rem 1.8rem 1.8rem; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 1.1rem; background: linear-gradient(160deg, rgba(99, 102, 241, 0.07), rgba(14, 165, 233, 0.04)); }
+        .v2-sidebox::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #6366f1, #0ea5e9); }
+        .v2-sidebox-text { grid-area: text; }
+        .v2-col-main .v2-sidebox p { margin: 0; font-size: 1.42rem; line-height: 1.55; }
+        .v2-col-main .v2-sidebox p.v2-sidebox-title { margin: 0 0 0.7rem; font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+        .v2-sidebox-pic { grid-area: pic; align-self: center; padding: 0.75rem; background: #fff; border-radius: 0.75rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(99, 102, 241, 0.10); }
+        /* The picture is of the whole chart panel; only the graph and the fit under it are needed here. */
+        .v2-sidebox-pic img { display: block; width: 100%; height: auto; aspect-ratio: 1681 / 1032; object-fit: cover; object-position: 50% 100%; border-radius: 0.5rem; }
+        .v2-col-main .v2-sidebox figcaption { grid-area: cap; margin: 0; padding: 0.9rem 1.2rem 1rem; font-size: 1.22rem; line-height: 1.55; color: var(--text-muted); background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(99, 102, 241, 0.16); border-left: 4px solid var(--accent); border-radius: 0 0.7rem 0.7rem 0; text-align: left; }
+        .v2-col-main .v2-sidebox figcaption strong { color: var(--text); }
+        @media (max-width: 980px) { .v2-col-main figure.v2-sidebox { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "text" "pic" "cap"; } }
+
+        /* The link out, at the end. */
+        .v2-cta { margin: 1.2rem 0 2.4rem; padding: 1.3rem 1.5rem; text-align: center; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.9rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06)); }
+        .v2-cta a { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+        .v2-cta a:hover { color: var(--accent); text-decoration: underline; }
+        .v2-cta a::before { content: '\25B6'; font-size: 1rem; color: var(--accent); }
     </style>
 </head>
 
@@ -108,7 +183,7 @@
         <header class="v2-hero" data-wordmark="ANALYZE">
             <div class="v2-hero-inner">
                 <span class="v2-eyebrow">Infrared Explorer</span>
-                <h1>Analyzing thermal images and videos</h1>
+                <h1>What can a thermal video tell you?</h1>
                 <p class="v2-tagline">
                     Sensors you place on the picture and graphs of what they read:
                     how to get from &ldquo;it is colder here&rdquo; to how cold, how fast,
@@ -137,7 +212,54 @@
                         and in things from everyday life. Let&rsquo;s get started.
                     </p>
 
-                    <h2>Experiment 1: Thermal equilibration of ice and water</h2>
+                    <div class="v2-ask-panel">
+                        <p class="v2-ask-title">Eight questions to ask a thermal video</p>
+                        <p class="v2-ask-sub">Each is answered by one tool, in one of three experiments: ice melting in a dish of water, a pan heating on a stove, and gray strips in sunlight. Pick a card to jump to it.</p>
+                        <ul class="v2-ask-grid">
+                            <li><a href="#thermometers">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-line-chart"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
+                                <span class="v2-ask-q">How cold is it, and for how long?</span>
+                                <span class="v2-ask-tool">Thermometers and T(t)</span>
+                            </a></li>
+                            <li><a href="#curve-fit">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-sliders"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
+                                <span class="v2-ask-q">Is the wobble in the curves real, and what temperature will the dishes settle at?</span>
+                                <span class="v2-ask-tool">Steady reference and curve fit</span>
+                            </a></li>
+                            <li><a href="#thermoruler">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-arrows-h"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
+                                <span class="v2-ask-q">How far has the cold spread?</span>
+                                <span class="v2-ask-tool">Thermoruler and T(r)</span>
+                            </a></li>
+                            <li><a href="#heat-flow">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-location-arrow"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
+                                <span class="v2-ask-q">Which way is heat moving?</span>
+                                <span class="v2-ask-tool">Heat flow arrow</span>
+                            </a></li>
+                            <li><a href="#color-scale">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-lock"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
+                                <span class="v2-ask-q">Why does the ice hardly seem to melt on screen?</span>
+                                <span class="v2-ask-tool">Locked color scale</span>
+                            </a></li>
+                            <li><a href="#thermoprotractor">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-circle-o-notch"></i></span><span class="v2-ask-tag">2 &middot; Pan on a stove</span></span>
+                                <span class="v2-ask-q">Is the pan heated evenly?</span>
+                                <span class="v2-ask-tool">Thermoprotractor</span>
+                            </a></li>
+                            <li><a href="#isotherms">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-cube"></i></span><span class="v2-ask-tag">2 &middot; Pan on a stove</span></span>
+                                <span class="v2-ask-q">What shape is the heat?</span>
+                                <span class="v2-ask-tool">Isotherms and 3D surface</span>
+                            </a></li>
+                            <li><a href="#colour-vs-temperature">
+                                <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-adjust"></i></span><span class="v2-ask-tag">3 &middot; Gray strips</span></span>
+                                <span class="v2-ask-q">Does the color of a surface change how hot it gets?</span>
+                                <span class="v2-ask-tool">Colour vs temperature</span>
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <h2 class="v2-exp" id="experiment-1"><span class="v2-exp-num">Experiment 1</span>Thermal equilibration of ice and water</h2>
                     <p>
                         When something cold and something warm are left together, heat flows
                         from the warm one to the cold one until they are at the same
@@ -148,16 +270,23 @@
                         come to nearly the same temperature.
                     </p>
 
-                    <h3>Thermometers and the T(t) graph</h3>
-                    <p class="v2-question">How cold is it, and for how long?</p>
+                    <div class="v2-tool" id="thermometers">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-line-chart"></i></span>
+                        <div>
+                            <h3>Thermometers and the T(t) graph</h3>
+                            <p class="v2-question">How cold is it, and for how long?</p>
+                        </div>
+                    </div>
 
                     <figure class="v2-embed">
-                        <iframe src="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6?viewonly=true"
-                                id="ie-frame-equilibration" loading="lazy" allowfullscreen="true" title="The recording of ice and water in Infrared Explorer, with three thermometers and their T(t) graph"></iframe>
+                        <div class="v2-embed-frame">
+                            <iframe src="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6?viewonly=true"
+                                    id="ie-frame-equilibration" loading="lazy" allowfullscreen="true" title="The recording of ice and water in Infrared Explorer, with three thermometers and their T(t) graph"></iframe>
+                        </div>
                         <figcaption>
-                            <a href="javascript:openFullscreen('ie-frame-equilibration');">View fullscreen</a> &middot;
-                            <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6">Open in Infrared Explorer</a><br>
-                            Figure 1: The recording on the web, with three thermometers and their T(t) graph. Press Play, or move your pointer along the graph to read every curve at that moment.
+                            <strong>Figure 1.</strong> The recording on the web, with three thermometers and their T(t) graph. Press Play, or move your pointer along the graph to read every curve at that moment.
+                            You can also <a href="javascript:openFullscreen('ie-frame-equilibration');">view it full screen</a> or
+                            <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6">open it in Infrared Explorer</a>.
                         </figcaption>
                     </figure>
 
@@ -175,34 +304,31 @@
                         graph</strong> plots the readings against time. On it, the ice dish goes through
                         three stages:
                     </p>
-                    <ul class="v2-bullets">
-                        <li>
-                            In two minutes it jumps from about &minus;8&nbsp;&deg;C to just
-                            above zero, as the surface of the ice begins to melt. The camera
-                            now sees meltwater, so it reads a little above 0&nbsp;&deg;C.
-                        </li>
-                        <li>
-                            It stays there for twenty minutes. Melting ice takes in heat
-                            without getting warmer: this is latent heat.
-                        </li>
-                        <li>
-                            Then it climbs steadily, as the meltwater warms toward the water
-                            around it.
-                        </li>
+                    <ul class="v2-features">
+                        <li><span class="v2-feature-icon">1</span><div class="v2-feature-body"><strong>A jump.</strong> In two minutes it jumps from about &minus;8&nbsp;&deg;C to just above zero, as the surface of the ice begins to melt. The camera now sees meltwater, so it reads a little above 0&nbsp;&deg;C.</div></li>
+                        <li><span class="v2-feature-icon">2</span><div class="v2-feature-body"><strong>A plateau.</strong> It stays there for twenty minutes. Melting ice takes in heat without getting warmer: this is latent heat.</div></li>
+                        <li><span class="v2-feature-icon">3</span><div class="v2-feature-body"><strong>A climb.</strong> Then it climbs steadily, as the meltwater warms toward the water around it.</div></li>
                     </ul>
                     <p>
                         The water first cools by several degrees as it gives heat to the ice,
                         then slowly warms again. By the end the two dishes are within a degree
                         of each other.
                     </p>
-                    <p>
-                        But the curves are not smooth. All three wobble together, by about a
-                        degree every few minutes, and that includes the table, which has no
-                        reason to change.
-                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>But the curves are not smooth.</strong> All three wobble together, by about a
+                            degree every few minutes, and that includes the table, which has no
+                            reason to change.
+                        </p>
+                    </div>
 
-                    <h3>Hold a reference steady, then fit a curve</h3>
-                    <p class="v2-question">Is the wobble in the curves real, and what temperature will the dishes settle at?</p>
+                    <div class="v2-tool" id="curve-fit">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-sliders"></i></span>
+                        <div>
+                            <h3>Hold a reference steady, then fit a curve</h3>
+                            <p class="v2-question">Is the wobble in the curves real, and what temperature will the dishes settle at?</p>
+                        </div>
+                    </div>
                     <p>
                         The wobble comes from the camera, not from the dishes: every few
                         minutes the camera recalibrates itself, and each time its readings
@@ -225,16 +351,16 @@
                         <div class="v2-figure-col">
                             <figure class="v2-screenshot is-small">
                                 <img src="image/ie-analysis-equilibration-reference-menu.png" alt="The menu that opens from the Delta T button in the corner of the T(t) graph, next to the fx button. Under the heading Relative to are four choices, None, Ice dish, Water and Table, with Table selected. Below them are two checkboxes: Zero at start, grayed out, and Hold it steady, checked.">
-                                <figcaption>Figure 2: The &Delta;T menu.</figcaption>
+                                <figcaption><strong>Figure 2.</strong> The &Delta;T menu.</figcaption>
                             </figure>
                             <figure class="v2-screenshot is-small">
                                 <img src="image/ie-analysis-equilibration-fit-menu.png" alt="The menu that opens from the fx button in the corner of the T(t) graph. Under the heading Curve fit are seven choices: Off, Auto, Linear, Exponential, Two exponentials, Square root of time and Smooth trend. Auto is selected.">
-                                <figcaption>Figure 3: The <em>fx</em> menu.</figcaption>
+                                <figcaption><strong>Figure 3.</strong> The <em>fx</em> menu.</figcaption>
                             </figure>
                         </div>
                         <figure class="v2-screenshot">
                             <img src="image/ie-analysis-equilibration-fit.png" alt="The T(t) graph with the table thermometer as the reference, held steady: the table is a flat dashed green line at about 22 degrees, and the water and ice dish curves are smooth. The water falls from about 15.5 to 11 degrees in the first few minutes and then rises slowly to about 18; the ice dish jumps from about minus 10 to 1.5 degrees, stays near 2 for twenty minutes and then climbs to about 17.5. Dashed fitted curves cover the shaded window from 30 minutes to the end. Under the graph: Curve fit, Auto, the simplest law each curve supports. Ice dish, tagged exp: tau 1663 plus or minus 459 seconds (27.7 minutes), T infinity 20.1 degrees, heat, R squared 0.98. Water, tagged linear: plus 0.041 degrees per minute, R squared 0.72.">
-                            <figcaption>Figure 4: The same graph with the table held steady, and a curve fit in Auto over the shaded window. Under the graph are the model IE chose for each curve and its numbers.</figcaption>
+                            <figcaption><strong>Figure 4.</strong> The same graph with the table held steady, and a curve fit in Auto over the shaded window. Under the graph are the model IE chose for each curve and its numbers.</figcaption>
                         </figure>
                     </div>
 
@@ -249,7 +375,9 @@
                     <p>
                         For the ice dish in Figure 4, Auto chose the exponential, marked by
                         the tag &ldquo;exp&rdquo; beside its name:
-                        T = T<sub>&infin;</sub> + (T<sub>0</sub> &minus; T<sub>&infin;</sub>)&middot;e<sup>&minus;t/&tau;</sup>.
+                    </p>
+                    <p class="v2-eq"><i>T</i> = <i>T</i><sub>&infin;</sub> + (<i>T</i><sub>0</sub> &minus; <i>T</i><sub>&infin;</sub>) &middot; e<sup>&minus;<i>t</i>/<i>&tau;</i></sup></p>
+                    <p>
                         That is what physics expects. It is Newton&rsquo;s law of cooling, which
                         holds for warming too: the temperature changes at a rate proportional
                         to its gap from the surroundings, so fast at first and more slowly as
@@ -259,12 +387,16 @@
                         third. The window starts at 30 minutes, after the
                         melting plateau, because the law describes warming, not melting.
                     </p>
-                    <p>
-                        The fit gives T<sub>&infin;</sub> = 20&nbsp;&deg;C, a little below the
-                        table, and &tau; = 28 &plusmn; 8 minutes. R&sup2; = 0.98 says how
-                        closely the fitted curve follows the data: 1 would be a perfect match.
-                    </p>
-                    <div class="v2-aside-row">
+                    <div class="v2-callout">
+                        <p>
+                            <strong>The fit gives T<sub>&infin;</sub> = 20&nbsp;&deg;C</strong>, a little below the
+                            table, <strong>and &tau; = 28 &plusmn; 8 minutes.</strong> R&sup2; = 0.98 says how
+                            closely the fitted curve follows the data: 1 would be a perfect match.
+                        </p>
+                    </div>
+                    <figure class="v2-sidebox">
+                        <div class="v2-sidebox-text">
+                        <p class="v2-sidebox-title">What about the water?</p>
                         <p>
                             The water exchanges heat with two things at once: it loses heat to the
                             ice, quickly, and gains heat from the room, slowly. Each exchange
@@ -277,14 +409,20 @@
                             that the curve cannot be told from a straight line, so there Auto
                             chose a straight line, +0.04&nbsp;&deg;C per minute.
                         </p>
-                        <figure class="v2-screenshot">
+                        </div>
+                        <div class="v2-sidebox-pic">
                             <img src="image/ie-analysis-equilibration-water-fit.png" alt="The T(t) graph with only the water curve, and the table as a flat dashed green line at about 22 degrees. The water falls from about 15.5 to 11.5 degrees in the first few minutes and then rises, quickly at first and then more slowly, to about 18 degrees. A dashed fitted curve follows it over the whole recording. Under the graph: Curve fit, Two exponentials. Water: about plus 0.029 degrees per minute, two time constants not determined in this window, R squared 0.96.">
-                            <figcaption>Figure 5: The water alone, with the Two exponentials model fitted over the whole recording.</figcaption>
-                        </figure>
-                    </div>
+                        </div>
+                        <figcaption><strong>Figure 5.</strong> The water alone, with the Two exponentials model fitted over the whole recording.</figcaption>
+                    </figure>
 
-                    <h3>Thermoruler and the T(r) graph</h3>
-                    <p class="v2-question">How far has the cold spread?</p>
+                    <div class="v2-tool" id="thermoruler">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-arrows-h"></i></span>
+                        <div>
+                            <h3>Thermoruler and the T(r) graph</h3>
+                            <p class="v2-question">How far has the cold spread?</p>
+                        </div>
+                    </div>
                     <p>
                         To see how the temperature is spread out in one frame, for example how
                         far the cold of the ice reaches into the water, one point is not
@@ -318,7 +456,7 @@
 
                     <figure class="v2-screenshot">
                         <img src="image/ie-analysis-equilibration-thermoruler.png" alt="The analyzer at 10 minutes 5 seconds. A thermoruler, R1, runs from the ice dish to the right edge of the picture; its label reads 1.8 to 22.5, mean 14.3 degrees. Seven thermometers are placed along the same line, their labels crowded together. Left graph, T(x): the seven thermometers as seven points against image width, joined by straight lines, jumping from about 2 to 11 degrees between the second and third points. Right graph, T(r): the thermoruler's profile, flat at about 2 degrees, a sharp step to about 13, then a steady rise to about 22, with many faint traces of the profile at other times.">
-                        <figcaption>Figure 6: The same line measured two ways. Left: seven thermometers placed one by one, and their T(x) graph. Right: one thermoruler, and its T(r) graph with traces on.</figcaption>
+                        <figcaption><strong>Figure 6.</strong> The same line measured two ways. Left: seven thermometers placed one by one, and their T(x) graph. Right: one thermoruler, and its T(r) graph with traces on.</figcaption>
                     </figure>
 
                     <p>
@@ -330,17 +468,24 @@
                     </p>
 
                     <figure class="v2-embed">
-                        <iframe src="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv?viewonly=true"
-                                id="ie-frame-rulers" loading="lazy" allowfullscreen="true" title="The recording of a metal ruler and a wooden ruler in Infrared Explorer, with a thermoruler on each and their T(r) graph"></iframe>
+                        <div class="v2-embed-frame">
+                            <iframe src="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv?viewonly=true"
+                                    id="ie-frame-rulers" loading="lazy" allowfullscreen="true" title="The recording of a metal ruler and a wooden ruler in Infrared Explorer, with a thermoruler on each and their T(r) graph"></iframe>
+                        </div>
                         <figcaption>
-                            <a href="javascript:openFullscreen('ie-frame-rulers');">View fullscreen</a> &middot;
-                            <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv">Open in Infrared Explorer</a><br>
-                            Figure 7: Two thermorulers, on a metal ruler (R1) and a wooden ruler (R2), each warmed by a finger at its lower end. Drag the slider back to the start and press Play to watch the heat travel far up the metal but hardly up the wood.
+                            <strong>Figure 7.</strong> Two thermorulers, on a metal ruler (R1) and a wooden ruler (R2), each warmed by a finger at its lower end. Drag the slider back to the start and press Play to watch the heat travel far up the metal but hardly up the wood.
+                            You can also <a href="javascript:openFullscreen('ie-frame-rulers');">view it full screen</a> or
+                            <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv">open it in Infrared Explorer</a>.
                         </figcaption>
                     </figure>
 
-                    <h3>Heat flow arrow</h3>
-                    <p class="v2-question">Which way is heat moving?</p>
+                    <div class="v2-tool" id="heat-flow">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-location-arrow"></i></span>
+                        <div>
+                            <h3>Heat flow arrow</h3>
+                            <p class="v2-question">Which way is heat moving?</p>
+                        </div>
+                    </div>
                     <p>
                         Heat moves from warm to cold, faster where the temperature changes more
                         steeply, but a thermal picture does not show which way that is, and the
@@ -364,11 +509,16 @@
 
                     <figure class="v2-screenshot is-medium">
                         <img src="image/ie-analysis-heat-flow.png" alt="Two thermal pictures with heat flow arrows. Left: the ice dish, with an elliptical heat flow region over the whole larger dish; the arrows all point in toward the dark ice in the middle and are longest next to it. Right: a cup of hot water at the bottom, glowing yellow, and above it a sheet of paper with a rectangular heat flow region; a warm pink column rises up the middle of the paper, and the arrows point away from it to the left and right, longest just above the cup.">
-                        <figcaption>Figure 8: Left: ice in a dish of water; heat flows in toward the ice. Right: a sheet of paper above a cup of hot water; heat brought by the rising hot air spreads out from the middle of the paper.</figcaption>
+                        <figcaption><strong>Figure 8.</strong> Left: ice in a dish of water; heat flows in toward the ice. Right: a sheet of paper above a cup of hot water; heat brought by the rising hot air spreads out from the middle of the paper.</figcaption>
                     </figure>
 
-                    <h3>Automatic or locked color scale</h3>
-                    <p class="v2-question">Why does the ice hardly seem to melt on screen?</p>
+                    <div class="v2-tool" id="color-scale">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-lock"></i></span>
+                        <div>
+                            <h3>Automatic or locked color scale</h3>
+                            <p class="v2-question">Why does the ice hardly seem to melt on screen?</p>
+                        </div>
+                    </div>
                     <p>
                         Play the recording as it is, and for most of an hour the dark spot in
                         the middle hardly changes, although the ice is melting all that time.
@@ -393,13 +543,18 @@
                         <video autoplay loop muted playsinline controls preload="metadata" poster="image/ie-analysis-equilibration-scale-lock-poster.jpg" aria-label="Two thermal pictures of a small dish of ice in a larger dish of water, playing side by side from 0 to 90 minutes. Left, with the automatic scale: a dark spot stays in the middle throughout, and at the end the whole dish is dark purple; the range under the picture changes from about minus 5 to 25 degrees at the start to 18 to 23 degrees at the end. Right, with the scale locked at 0 to 24 degrees: the dark spot shrinks, drifts to one side and fades away by about 60 minutes, and at the end the whole picture is an even yellow.">
                             <source src="image/ie-analysis-equilibration-scale-lock.mp4" type="video/mp4">
                         </video>
-                        <figcaption>Figure 9: The 90 minutes of the recording in 14 seconds, with the automatic scale (left, with the range of each frame under it) and with the scale locked at 0 to 24&nbsp;&deg;C (right). Only the locked picture shows the ice melting away.</figcaption>
+                        <figcaption><strong>Figure 9.</strong> The 90 minutes of the recording in 14 seconds, with the automatic scale (left, with the range of each frame under it) and with the scale locked at 0 to 24&nbsp;&deg;C (right). Only the locked picture shows the ice melting away.</figcaption>
                     </figure>
 
-                    <h2>Experiment 2: A pan heating on a stove</h2>
+                    <h2 class="v2-exp" id="experiment-2"><span class="v2-exp-num">Experiment 2</span>A pan heating on a stove</h2>
 
-                    <h3>Thermoprotractor and the T(&theta;) and T(&rho;) graphs</h3>
-                    <p class="v2-question">Is the pan heated evenly?</p>
+                    <div class="v2-tool" id="thermoprotractor">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-circle-o-notch"></i></span>
+                        <div>
+                            <h3>Thermoprotractor and the T(&theta;) and T(&rho;) graphs</h3>
+                            <p class="v2-question">Is the pan heated evenly?</p>
+                        </div>
+                    </div>
                     <p>
                         A thermoruler answers for one direction only. A <strong>thermoprotractor</strong> reads
                         the temperature along an arc around a center, so it compares all
@@ -414,32 +569,23 @@
                         ring, counted from A, and the <strong>T(&rho;) graph</strong> plots the mean of each
                         ring against its radius. They answer two questions:
                     </p>
-                    <ul class="v2-bullets">
-                        <li>
-                            <strong>Around the circle, T(&theta;).</strong> The pan is not even
-                            from side to side. The ring at 60 percent of the radius
-                            runs from about 70&nbsp;&deg;C at its coolest to 93&nbsp;&deg;C at
-                            its hottest, and every ring is hottest over the same stretch,
-                            from about 200&deg; to 300&deg; on the graph. In the picture that
-                            is the left side of the pan, which shows white, the hottest color
-                            of the palette; the markers on the rings show where it begins.
-                        </li>
-                        <li>
-                            <strong>From the center out, T(&rho;).</strong> Nor is the pan
-                            hottest in the middle. The mean climbs from about 76&nbsp;&deg;C
-                            at the center to about 83&nbsp;&deg;C at 40 percent of the radius,
-                            then falls to 57&nbsp;&deg;C at the rim. The heat arrives in a
-                            ring partway out.
-                        </li>
+                    <ul class="v2-features is-two">
+                        <li><span class="v2-feature-icon is-symbol">&theta;</span><div class="v2-feature-body"><strong>Around the circle, T(&theta;).</strong> The pan is not even from side to side. The ring at 60 percent of the radius runs from about 70&nbsp;&deg;C at its coolest to 93&nbsp;&deg;C at its hottest, and every ring is hottest over the same stretch, from about 200&deg; to 300&deg; on the graph. In the picture that is the left side of the pan, which shows white, the hottest color of the palette; the markers on the rings show where it begins.</div></li>
+                        <li><span class="v2-feature-icon is-symbol">&rho;</span><div class="v2-feature-body"><strong>From the center out, T(&rho;).</strong> Nor is the pan hottest in the middle. The mean climbs from about 76&nbsp;&deg;C at the center to about 83&nbsp;&deg;C at 40 percent of the radius, then falls to 57&nbsp;&deg;C at the rim. The heat arrives in a ring partway out.</div></li>
                     </ul>
 
                     <figure class="v2-screenshot">
                         <img src="image/ie-analysis-pan-thermoprotractor.png" alt="The analyzer with a thermal picture of a round pan on a stove, seen from above, with a thermoprotractor closed into a full circle and five rings on it. Its label reads 49.7 to 92.8, mean 74.0 degrees. A white, hottest patch lies on the upper left of the pan. The T(theta) graph has five curves, one for each ring; all of them are highest between about 200 and 300 degrees. The pointer, at 202.7 degrees, reads 61.31 degrees on the outer ring, 79.43 at 80 percent, 90.17 at 60 percent, 86.54 at 40 percent and 78.28 at 20 percent, and a marker on each ring in the picture shows that angle, at the upper left. The T(rho) graph rises from about 76 degrees at the center to about 83 at 40 percent of the radius, then falls to 71 at 80 percent and 57 at the rim.">
-                        <figcaption>Figure 10: A thermoprotractor with five rings on a pan heating on a stove. Left graph: temperature against angle along each ring; the pointer is at 203&deg;, and the markers in the picture show that angle on each ring. Right graph: the mean of each ring against its radius.</figcaption>
+                        <figcaption><strong>Figure 10.</strong> A thermoprotractor with five rings on a pan heating on a stove. Left graph: temperature against angle along each ring; the pointer is at 203&deg;, and the markers in the picture show that angle on each ring. Right graph: the mean of each ring against its radius.</figcaption>
                     </figure>
 
-                    <h3>Isotherms and the 3D surface</h3>
-                    <p class="v2-question">What shape is the heat?</p>
+                    <div class="v2-tool" id="isotherms">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-cube"></i></span>
+                        <div>
+                            <h3>Isotherms and the 3D surface</h3>
+                            <p class="v2-question">What shape is the heat?</p>
+                        </div>
+                    </div>
                     <p>
                         Colors show that a place is hot, but not where its edge is or how
                         much it stands out. <strong>Isotherms</strong> draw lines of equal temperature over the
@@ -462,13 +608,18 @@
 
                     <figure class="v2-screenshot is-medium">
                         <img src="image/ie-analysis-pan-isotherms-3d.png" alt="Left: the thermal picture of the pan at 11 seconds with isotherms drawn on it, from 20.1 to 34.6 degrees. The red 34.6 degree line encloses a ring of white hot spots, strongest on the left, around a cooler center that has its own green line. Right: the 3D thermal surface of the same frame, a crater-shaped hill with a rim of rounded peaks around a hollow, on a flat cool plain, with contour lines on it.">
-                        <figcaption>Figure 11: The pan 11 seconds into the recording. Left: isotherms on the picture. Right: the same frame as a 3D surface. Both show a ring of hot spots around a cooler center.</figcaption>
+                        <figcaption><strong>Figure 11.</strong> The pan 11 seconds into the recording. Left: isotherms on the picture. Right: the same frame as a 3D surface. Both show a ring of hot spots around a cooler center.</figcaption>
                     </figure>
 
-                    <h2>Experiment 3: Gray strips in sunlight</h2>
+                    <h2 class="v2-exp" id="experiment-3"><span class="v2-exp-num">Experiment 3</span>Gray strips in sunlight</h2>
 
-                    <h3>Colour vs temperature</h3>
-                    <p class="v2-question">Does the color of a surface change how hot it gets?</p>
+                    <div class="v2-tool" id="colour-vs-temperature">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-adjust"></i></span>
+                        <div>
+                            <h3>Colour vs temperature</h3>
+                            <p class="v2-question">Does the color of a surface change how hot it gets?</p>
+                        </div>
+                    </div>
                     <p>
                         For each thermometer, the <strong>Colour vs temperature graph</strong> plots how light
                         the color under it is, taken from the visible-light picture saved with
@@ -486,10 +637,10 @@
 
                     <figure class="v2-screenshot is-medium">
                         <img src="image/ie-analysis-grayness-web-stacked.png" alt="Top left: the thermal picture of seven strips with a thermometer on each, reading from 37.04 degrees on the top strip to 18.70 on the bottom one. Top right: the visible-light picture of the same strips, from black at the top to light gray at the bottom. Bottom left: the T(t) graph of the seven thermometers. Bottom right: the Colour vs temperature graph, with seven points along a falling dashed line and the note r = -0.98, -53.7 degrees black to white.">
-                        <figcaption>Figure 12: Seven gray strips in sunlight. Top: the infrared view (left) and the visible-light view (right) of the same frame. Bottom: T(t) of the seven thermometers (left) and Colour vs temperature (right). The picture is put together from the website&rsquo;s player and its charts.</figcaption>
+                        <figcaption><strong>Figure 12.</strong> Seven gray strips in sunlight. Top: the infrared view (left) and the visible-light view (right) of the same frame. Bottom: T(t) of the seven thermometers (left) and Colour vs temperature (right). The picture is put together from the website&rsquo;s player and its charts.</figcaption>
                     </figure>
 
-                    <h2>Try it yourself</h2>
+                    <h2 class="v2-exp">Try it yourself</h2>
                     <p>
                         Every tool in this article is on the IE website,
                         <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">ie.intofuture.org</a>,
@@ -498,6 +649,9 @@
                         them an N(T) histogram of the temperatures in a frame, a Difference
                         view, and saving any graph as CSV or as an image.
                     </p>
+                    <div class="v2-cta">
+                        <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">Open Infrared Explorer</a>
+                    </div>
 
                     <a class="v2-backlink" href="ie.html">&larr; Back to Infrared Explorer</a>
                 </div>
