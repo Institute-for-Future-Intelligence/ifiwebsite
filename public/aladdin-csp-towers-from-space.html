@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nineteen Solar Power Towers, Rebuilt from Space — Institute for Future Intelligence</title>
+    <meta name="description" content="How Aladdin's AI assistant rebuilt nineteen of the world's solar power towers, about 478,000 heliostats, from satellite imagery, and how simulating them exposed overstated sunshine in a global weather dataset.">
+
+    <style>
+        @import url("css/system.base.css");
+        @import url("css/jquery.ui.core.min.css");
+        @import url("css/jquery.ui.theme.min.css");
+        @import url("css/jquery.ui.menu.min.css");
+        @import url("css/ifi_theme.css");
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/first.css">
+    <link rel="stylesheet" type="text/css" href="css/v2-theme.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0RXQKFDN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B0RXQKFDN0');
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/collapse.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/jquery.smartmenus.js"></script>
+    <script src="js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+      function openFullscreen(id) {
+        var elem = document.getElementById(id);
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+    </script>
+
+    <style>
+        .v2-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+        .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
+        .v2-col-main ul.v2-list { padding-left: 1.5rem; margin: 0 0 1.2rem; }
+        .v2-col-main ul.v2-list li { font-size: 1.5rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .v2-col-main ul.v2-list li strong { color: var(--text); }
+        .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
+        .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.3rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
+        .v2-backlink:hover { color: var(--accent-dark); text-decoration: underline; }
+        .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
+        .v2-byline a { color: var(--accent); }
+        .v2-byline strong { color: var(--text); font-weight: 600; }
+        .v2-model-link { background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06)); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.75rem; padding: 1rem 1.5rem; margin: 1rem 0 2rem; text-align: center; }
+        .v2-model-link a { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+        .v2-model-link a:hover { color: var(--accent); text-decoration: underline; }
+        .v2-model-link a::before { content: '\25B6'; font-size: 0.8rem; color: var(--accent); }
+
+        /* — comparison chart and tables (same vocabulary as the BESTEST and bridge articles) — */
+        .bt-chartcard { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 0.75rem; padding: 1.1rem 1.2rem 0.7rem; margin: 1rem 0 0.5rem; }
+        .bt-chartcard h3 { margin: 0; font-size: 1.6rem; font-weight: 650; }
+        .bt-chartcard .bt-sub { margin: 0.15rem 0 0.5rem; font-size: 1.3rem; color: var(--text-muted); }
+        .bt-chartbox { overflow-x: auto; }
+        .bt-chartbox svg { display: block; min-width: 760px; width: 100%; height: auto; }
+        .bt-chartbox svg text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+        .bt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: center; font-size: 1.25rem; margin: 0.75rem 0 0.25rem; }
+        .bt-chip { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--text-muted); }
+        .bt-chip .bt-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+        .bt-chip .bt-bandswatch { width: 13px; height: 13px; border-radius: 3px; background: rgba(34, 139, 84, 0.10); border: 1px solid rgba(34, 139, 84, 0.3); }
+        .bt-tablebox { overflow-x: auto; margin: 1.25rem 0 0.5rem; }
+        table.bt-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+        table.bt-table caption { caption-side: bottom; text-align: left; font-size: 1.2rem; color: var(--text-muted); padding-top: 0.5rem; }
+        table.bt-table th, table.bt-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid rgba(15, 23, 42, 0.1); text-align: right; white-space: nowrap; }
+        table.bt-table th { font-weight: 650; border-bottom: 2px solid rgba(15, 23, 42, 0.25); }
+        table.bt-table th:first-child, table.bt-table td:first-child, table.bt-table td.bt-desc { text-align: left; }
+        table.bt-table td.bt-desc { white-space: normal; color: var(--text-muted); }
+        table.bt-table td.bt-in { background: rgba(34, 139, 84, 0.08); color: #1d6b43; font-weight: 600; }
+        table.bt-table td.bt-out { font-weight: 600; }
+        table.bt-table tr.bt-subhead th { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid rgba(15, 23, 42, 0.25); padding-top: 1rem; text-align: left; }
+    </style>
+</head>
+
+<body class="html not-logged-in node-type-page page-v2">
+<script src="js/include.js"></script>
+<div id="wrapper">
+    <script>includeHeader();</script>
+    <main class="v2">
+        <header class="v2-hero" data-wordmark="CSP">
+            <div class="v2-hero-inner">
+                <span class="v2-eyebrow">Aladdin</span>
+                <h1>Nineteen Solar Power Towers, Rebuilt from Space</h1>
+                <p class="v2-tagline">
+                    How Aladdin&rsquo;s AI assistant reads a satellite photograph mirror by mirror, and what simulating the plants it builds taught us about the sunshine itself
+                </p>
+            </div>
+        </header>
+        <section class="v2-section is-wide" data-reveal>
+            <div class="v2-grid">
+                <div class="v2-col-main">
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 15, 2026</span></p>
+
+                    <p>A solar power tower is one of the most striking machines on Earth: thousands of mirrors, called heliostats, turning all day to bounce sunlight onto a receiver at the top of a tower that can be taller than a 60-story building. The concentrated light heats molten salt or makes steam, and the heat drives a turbine. With a tank of hot salt, the plant keeps producing electricity long after sunset. From orbit, a power tower looks like a giant sunflower: rings of tiny bright specks spreading out from one point.</p>
+
+                    <p>Over the past week, Aladdin&rsquo;s AI assistant rebuilt nineteen of these plants in Spain, the United States, Morocco, South Africa, Chile, Israel, the United Arab Emirates, and China from satellite imagery. Their models hold about 478,000 heliostats between them. Almost every mirror in each model stands where a mirror stands in the photograph (the exceptions, where the picture shows nothing usable, are explained below), and every plant was then simulated over a typical year of measured weather. This article describes how that works, what made it hard, and what we learned when we compared the results with what the plants were designed to produce.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Gemasolar" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="Gemasolar solar power tower in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>Gemasolar near Seville, Spain, as rebuilt by the AI assistant: 2,626 heliostats around a 140&nbsp;m tower, with 15 hours of molten-salt storage. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <h2>The model looks, the code measures</h2>
+
+                    <p>A language model can look at a satellite picture and tell you, correctly, that it shows a solar power tower with a round field. What it cannot do is count 50,000 mirrors, each a few pixels wide, and say exactly where each one stands. So the work is split. The assistant does what it is good at: it reads the picture, finds the foot of the tower, draws a rough outline around the field, and supplies what it knows about the plant, such as the published number of heliostats, the size of each mirror, the tower height, the turbine rating, and the hours of storage. Then a detector written in ordinary code takes over. It scans the photograph at the finest resolution available, finds every mirror-shaped spot inside and around that outline, and places a heliostat on each one.</p>
+
+                    <p>The assistant builds photovoltaic solar farms from satellite images the same way: the model marks, the code measures. It also means the result can be checked. If the detector reads 2,626 mirrors in a field that Gemasolar&rsquo;s owners say has 2,650, both numbers are on the table, and the difference is something you can look at.</p>
+
+                    <h2>What a satellite photo hides</h2>
+
+                    <p>Finding bright dots in a picture sounds easy. Plant after plant showed us another way it is not.</p>
+
+                    <ul class="v2-list">
+                        <li><strong>A mirror and its shadow.</strong> In the photograph, a heliostat and its shadow can read as two objects. At Gemasolar, 115 of the first 2,746 detections came in matching east&ndash;west pairs. Real heliostats need room to turn, so two detections closer than that are now merged into one.</li>
+                        <li><strong>A rough outline.</strong> The assistant draws its outline by eye, and three attempts on the same plant gave 2,118, 2,609, and 2,746 mirrors. So the detector trusts only the inside of the outline and looks past it on its own, adding a mirror there only if it links up with the field and looks like a single mirror rather than part of a larger shape. That keeps the field from reaching into the power block, a pond&rsquo;s rim, or the edge of an olive orchard.</li>
+                        <li><strong>Neighbours.</strong> PS10 and PS20 near Seville sit side by side, separated by a road no wider than the gap between their rows. When one field threatens to grow into the other, geometry separates them: each field&rsquo;s rows curve around its own tower, so a mirror past the outline is kept only if it lies on one of <em>this</em> tower&rsquo;s rings. At Ivanpah in California, where three fields lie next to one another, the assistant also had to be told where the boundary roads run.</li>
+                        <li><strong>The receiver&rsquo;s glare.</strong> The receiver glows so brightly in the photograph that it washes out the rings around it, and the tower&rsquo;s long shadow hides a strip of mirrors. At Dunhuang this left a bald patch that a user spotted in the 3D view. Where the picture is washed out but the rows around it are clear, the detector now continues the lattice from the neighbouring, well-read sectors of the same ring.</li>
+                        <li><strong>Desert shrubs.</strong> In Ivanpah&rsquo;s outer field, about one read in five was a creosote bush rather than a mirror. A shrub&rsquo;s dark patch is much smaller than a mirror&rsquo;s, and a test for that removed them.</li>
+                        <li><strong>An unfinished field.</strong> The only high-resolution imagery of Redstone in South Africa was taken during construction: one ring of mirrors is installed and the rest of the field is bare pedestals. Even the newest imagery we could find, a 2024 capture, still shows the construction stage. Here the detector reads the mirrors that exist and infers the rest, spreading them the way finished fields are spread and following the service roads it can see in the picture. The build reports how many mirrors were seen and how many were inferred, so nobody mistakes the result for a survey.</li>
+                        <li><strong>A soft picture.</strong> At Ashalim in Israel, the small mirrors and their shadows blur into one blob, and in places only every other blob reads. Sharper imagery helped only a little. Filling well-surrounded holes in the lattice closed most of the gap, but the model still has about 8% fewer mirrors than the real plant.</li>
+                    </ul>
+
+                    <p>Each fix was checked against the plants built before it, because a rule that rescues one field can spoil another. When a rule did that, we rejected it: a gap-filling test that helped Ashalim also put mirrors on bare sand at the edge of Noor Energy&nbsp;1, so it was not kept.</p>
+
+                    <h2>From mirrors to megawatt-hours</h2>
+
+                    <p>Once the field stands, Aladdin computes, hour by hour, how much sunlight each heliostat sends to the receiver. To keep a yearly run to minutes, it simulates four months spread across the year and extrapolates the annual total from them. It accounts for the angle between the sun and each mirror, mirrors shading and blocking one another, and the light lost in the air between a mirror and a receiver that may be more than a kilometre away. Large fields are computed on the graphics card.</p>
+
+                    <p>The heat then goes through a model of the plant itself. The receiver loses part of its heat and does not start in weak light. The hot tank holds as many hours of heat as the plant&rsquo;s storage allows and dumps the overflow. The turbine is capped at its rating, cannot run below a minimum load, and needs heat to start each morning. Mirrors are not perfectly clean, are stowed in strong wind, and the plant is not available every hour of the year. One more detail turned out to matter: the two oldest plants, PS10 and PS20, make saturated steam at lower temperature, so their turbines convert heat to electricity less efficiently than the molten-salt plants do. Using the same turbine efficiency for every plant put them 15&ndash;30% above their design figures.</p>
+
+                    <p>The weather comes from a typical meteorological year for each site, taken from satellite-based records where they exist, such as NREL&rsquo;s National Solar Radiation Database and the European Commission&rsquo;s PVGIS.</p>
+
+                    <h2>The sunshine was wrong, not the plants</h2>
+
+                    <p>When we compared the simulations with the plants&rsquo; design output, a pattern stood out. Outside China, most plants came in at 83&ndash;100% of their design figures; Gemasolar&rsquo;s 102&nbsp;GWh, for example, is close to the 107&nbsp;GWh predicted by NREL&rsquo;s System Advisor Model (SAM), a detailed engineering simulation. The two exceptions, Redstone and Ashalim, have reasons of their own, explained below. The Chinese plants came in at 112&ndash;130%. Their fields looked right in the overlays, so we looked at the weather instead.</p>
+
+                    <p>Western China lies outside the satellite records that PVGIS uses, so for those sites it falls back on ERA5, a global weather reanalysis. ERA5 is excellent for many purposes, but over high, dusty deserts it underestimates the haze and cloud that scatter direct sunlight. At Dunhuang it gives 2,599&nbsp;kWh/m&sup2; of direct sunlight a year; a typical year built from measurements at the site, published at the SolarPACES 2023 conference, gives 1,883. That is 38% too much sun, and a power tower, which uses only direct sunlight, turns nearly all of it into too much electricity.</p>
+
+                    <p>The fix is to scale ERA5&rsquo;s direct sunlight, month by month, to NASA&rsquo;s POWER climatology. Where both POWER and the satellite records exist, they agree within about 7%. At Dunhuang, POWER gives 2,018&nbsp;kWh/m&sup2;, much closer to the measured value. With the correction, the Chinese plants fall to 77&ndash;94% of their design figures, close to the plants elsewhere. (At Delingha, POWER may itself be about 10% low, so that plant is probably under-predicted now.) The correction applies to every Aladdin simulation that uses typical-year weather at a site where PVGIS falls back on ERA5, so solar panels and buildings in those regions benefit too.</p>
+
+                    <div class="bt-chartcard">
+                        <h3>Simulated yearly electricity as a share of design output</h3>
+                        <p class="bt-sub">Plants with a published design figure. Hover a dot for the numbers.</p>
+                        <div class="bt-chartbox" id="cspChart"></div>
+                        <div class="bt-legend">
+                            <span class="bt-chip"><span class="bt-dot" style="background:#d97706"></span>Aladdin now</span>
+                            <span class="bt-chip"><span class="bt-dot" style="background:#ffffff;border:2px solid #2f6fc4;width:9px;height:9px"></span>Before the weather correction (Chinese plants)</span>
+                            <span class="bt-chip"><span class="bt-bandswatch"></span>Within 20% of design</span>
+                        </div>
+                    </div>
+
+                    <h2>What the comparison does and doesn&rsquo;t tell us</h2>
+
+                    <p>A design figure is what a plant&rsquo;s builders expected it to produce. It is not a meter reading. Real power towers often fall well short of their design figures, for reasons no simulation of mirrors and sunshine would predict: Crescent Dunes in Nevada never produced more than 196&nbsp;GWh in a year against a design of 500, after a leak in its hot-salt tank, among other problems; Dunhuang produced about 200&nbsp;GWh in 2021 and 2022 against 352, because of turbine trouble; and Hami produced 103&nbsp;GWh in 2025 during overhauls. What Aladdin answers is a different question: how much should this field produce, in this weather, if the plant runs well? That is the question a student designing a plant needs answered.</p>
+
+                    <p>The two plants furthest below their design are the ones we can explain. Redstone&rsquo;s field is mostly inferred, and its design figure assumes more direct sunlight than the weather data contains. Ashalim&rsquo;s model is about 8% short of mirrors, it has no storage, and its turbine is capped at 121&nbsp;MW, so the extra light at noon is wasted. At the other end, PS10 and Khi Solar One come within 1% of their design figures.</p>
+
+                    <div class="bt-tablebox">
+                        <table class="bt-table">
+                            <caption>All nineteen plants. Heliostats are those in the Aladdin model; at Redstone most are inferred because the imagery shows the field under construction. Design output is from the developers or SolarPACES where published. A dash means no storage, or no published design figure.</caption>
+                            <thead>
+                                <tr><th>Plant</th><th style="text-align:left">Country</th><th>Heliostats</th><th>Turbine (MW)</th><th>Storage (h)</th><th>Simulated (GWh/yr)</th><th>Design (GWh/yr)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>PS10</td><td class="bt-desc">Spain</td><td>643</td><td>11</td><td>&lt;1</td><td class="bt-out">23.2</td><td>23.4</td></tr>
+                                <tr><td>PS20</td><td class="bt-desc">Spain</td><td>1,280</td><td>20</td><td>&lt;1</td><td class="bt-out">41.8</td><td>48</td></tr>
+                                <tr><td>Gemasolar</td><td class="bt-desc">Spain</td><td>2,626</td><td>19.9</td><td>15</td><td class="bt-out">102.3</td><td>110</td></tr>
+                                <tr><td>Crescent Dunes</td><td class="bt-desc">United States</td><td>10,376</td><td>110</td><td>10</td><td class="bt-out">433.4</td><td>500</td></tr>
+                                <tr><td>Ivanpah 1</td><td class="bt-desc">United States</td><td>53,476</td><td>126</td><td>&mdash;</td><td class="bt-out">218.6</td><td>&mdash;</td></tr>
+                                <tr><td>Ivanpah 2</td><td class="bt-desc">United States</td><td>60,468</td><td>133</td><td>&mdash;</td><td class="bt-out">266.8</td><td>&mdash;</td></tr>
+                                <tr><td>Ivanpah 3</td><td class="bt-desc">United States</td><td>60,708</td><td>133</td><td>&mdash;</td><td class="bt-out">268.8</td><td>&mdash;</td></tr>
+                                <tr><td>Noor III</td><td class="bt-desc">Morocco</td><td>7,335</td><td>150</td><td>7.5</td><td class="bt-out">414.8</td><td>500</td></tr>
+                                <tr><td>Khi Solar One</td><td class="bt-desc">South Africa</td><td>4,022</td><td>50</td><td>2</td><td class="bt-out">179.6</td><td>180</td></tr>
+                                <tr><td>Redstone</td><td class="bt-desc">South Africa</td><td>41,315</td><td>100</td><td>12</td><td class="bt-out">319.6</td><td>480</td></tr>
+                                <tr><td>Cerro Dominador</td><td class="bt-desc">Chile</td><td>10,641</td><td>110</td><td>17.5</td><td class="bt-out">693.5</td><td>&mdash;</td></tr>
+                                <tr><td>Ashalim</td><td class="bt-desc">Israel</td><td>46,364</td><td>121</td><td>&mdash;</td><td class="bt-out">240.0</td><td>320</td></tr>
+                                <tr><td>Noor Energy 1</td><td class="bt-desc">United Arab Emirates</td><td>68,607</td><td>100</td><td>15</td><td class="bt-out">442.6</td><td>&mdash;</td></tr>
+                                <tr><td>Shouhang Dunhuang</td><td class="bt-desc">China</td><td>11,759</td><td>100</td><td>11</td><td class="bt-out">324.8</td><td>351.6</td></tr>
+                                <tr><td>SUPCON Delingha</td><td class="bt-desc">China</td><td>27,135</td><td>50</td><td>7</td><td class="bt-out">113.1</td><td>146</td></tr>
+                                <tr><td>Luneng Haixi</td><td class="bt-desc">China</td><td>4,380</td><td>50</td><td>12</td><td class="bt-out">142.1</td><td>&mdash;</td></tr>
+                                <tr><td>CEEC Hami</td><td class="bt-desc">China</td><td>14,500</td><td>50</td><td>13</td><td class="bt-out">160.8</td><td>198.4</td></tr>
+                                <tr><td>PowerChina Gonghe</td><td class="bt-desc">China</td><td>26,474</td><td>50</td><td>6</td><td class="bt-out">105.9</td><td>&mdash;</td></tr>
+                                <tr><td>Jinta Zhongguang</td><td class="bt-desc">China</td><td>25,594</td><td>100</td><td>8</td><td class="bt-out">197.3</td><td>209</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Jinta%20Zhongguang" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame-2" width="100%" height="600px" title="Jinta Zhongguang solar power tower in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>Jinta Zhongguang in Gansu, China, the last plant built for this article: 25,594 heliostats of 30&nbsp;m&sup2; around a 247&nbsp;m tower, next to photovoltaic arrays. <a href="javascript:openFullscreen('aladdin-frame-2');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <h2>Why this matters for a teaching tool</h2>
+
+                    <p>A student who wants to understand why heliostat fields are shaped the way they are can now open a real one instead of an idealized one. Why is Gemasolar&rsquo;s field round while Delingha&rsquo;s is square? Why does a field at 40&deg; north, like Jinta&rsquo;s, reach further north of its tower than south? Why did Ivanpah choose 170,000 small mirrors while Luneng Haixi chose 4,400 large ones? Each of these questions can be explored by changing the model and running the simulation again. And the weather story is a lesson of its own: a simulation is only as good as the data fed into it, and even a well-respected global dataset can be badly wrong for a particular place.</p>
+
+                    <h2>Try it yourself</h2>
+
+                    <p>All nineteen plants are on the <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a> Models Map, published under the name <em>CSP</em>. To build one yourself, open the AI assistant and give it the plant&rsquo;s coordinates and what is known about it, for example: <em>&ldquo;Build the Gemasolar solar power tower from the satellite image. Its tower is at 37.5604&nbsp;N, 5.3317&nbsp;W. It has 2,650 heliostats of 120&nbsp;m&sup2;, a 140&nbsp;m tower, a 19.9&nbsp;MW turbine, and 15 hours of molten-salt storage. Then tell me its annual output.&rdquo;</em> Give the coordinates yourself: a language model&rsquo;s memory of where a plant is can be tens of kilometres off, and the tool will refuse to build a field it cannot see.</p>
+
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>includeFooter();</script>
+</div>
+<script src="js/v2.js"></script>
+<script src="js/bootstrap.js"></script>
+
+<script>
+  (function () {
+    // Simulated yearly electricity (GWh) vs design (GWh); "before" = before the ERA5 weather correction.
+    var ROWS = [
+      { plant: 'PS10', now: 23.2, design: 23.4 },
+      { plant: 'Khi Solar One', now: 179.6, design: 180 },
+      { plant: 'Jinta Zhongguang', now: 197.3, design: 209 },
+      { plant: 'Gemasolar', now: 102.3, design: 110 },
+      { plant: 'Shouhang Dunhuang', now: 324.8, design: 351.6, before: 456.1 },
+      { plant: 'PS20', now: 41.8, design: 48 },
+      { plant: 'Crescent Dunes', now: 433.4, design: 500 },
+      { plant: 'Noor III', now: 414.8, design: 500 },
+      { plant: 'CEEC Hami', now: 160.8, design: 198.4, before: 222.1 },
+      { plant: 'SUPCON Delingha', now: 113.1, design: 146, before: 186.3 },
+      { plant: 'Ashalim', now: 240.0, design: 320 },
+      { plant: 'Redstone', now: 319.6, design: 480 }
+    ];
+    var NOW = '#d97706', BEFORE = '#2f6fc4', INK = '#23282e', MUTED = '#6b7480', GRID = '#edece6', BAND = 'rgba(34, 139, 84, 0.10)';
+    var W = 900, padL = 170, padR = 40, padT = 18, rowH = 30, lo = 0.5, hi = 1.4;
+    function x(r) { return padL + (W - padL - padR) * (r - lo) / (hi - lo); }
+    var H = padT + ROWS.length * rowH + 40;
+    var bandTop = padT - 6, bandBottom = H - 34;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Dot chart of simulated to design output ratios for twelve solar power towers">';
+    s += '<rect x="' + x(0.8) + '" y="' + bandTop + '" width="' + (x(1.2) - x(0.8)) + '" height="' + (bandBottom - bandTop) + '" fill="' + BAND + '"/>';
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4].forEach(function (t) {
+      s += '<line x1="' + x(t) + '" y1="' + bandTop + '" x2="' + x(t) + '" y2="' + bandBottom + '" stroke="' + (t === 1 ? '#9aa3ad' : GRID) + '" stroke-width="' + (t === 1 ? 1.5 : 1) + '"/>';
+      s += '<text x="' + x(t) + '" y="' + (H - 16) + '" font-size="11" fill="' + MUTED + '" text-anchor="middle">' + Math.round(t * 100) + '%</text>';
+    });
+    s += '<text x="' + x(lo) + '" y="' + (H - 2) + '" font-size="10.5" fill="' + MUTED + '">&#8592; below design</text>';
+    s += '<text x="' + x(hi) + '" y="' + (H - 2) + '" font-size="10.5" fill="' + MUTED + '" text-anchor="end">above design &#8594;</text>';
+    var y = padT;
+    ROWS.forEach(function (r) {
+      var cy = y + rowH / 2, rn = r.now / r.design;
+      s += '<text x="12" y="' + (cy + 4) + '" font-size="12.5" fill="' + INK + '">' + r.plant + '</text>';
+      if (r.before) {
+        var rb = r.before / r.design;
+        s += '<line x1="' + x(rb) + '" y1="' + cy + '" x2="' + x(rn) + '" y2="' + cy + '" stroke="#b8c2cd" stroke-width="2"/>';
+        s += '<circle cx="' + x(rb) + '" cy="' + cy + '" r="5.5" fill="#ffffff" stroke="' + BEFORE + '" stroke-width="2"><title>' + r.plant + ' before the weather correction: ' + r.before.toFixed(1) + ' GWh/yr vs design ' + r.design + ' (' + Math.round(rb * 100) + '%)</title></circle>';
+      }
+      s += '<circle cx="' + x(rn) + '" cy="' + cy + '" r="6" fill="' + NOW + '" stroke="#ffffff" stroke-width="2"><title>' + r.plant + ': ' + r.now.toFixed(1) + ' GWh/yr vs design ' + r.design + ' (' + Math.round(rn * 100) + '%)</title></circle>';
+      var right = !r.before;
+      s += '<text x="' + (x(rn) + (right ? 11 : -11)) + '" y="' + (cy + 4) + '" font-size="11" font-weight="600" fill="' + INK + '" text-anchor="' + (right ? 'start' : 'end') + '">' + Math.round(rn * 100) + '%</text>';
+      y += rowH;
+    });
+    s += '</svg>';
+    document.getElementById('cspChart').innerHTML = s;
+  })();
+</script>
+</body>
+</html>
