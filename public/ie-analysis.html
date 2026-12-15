@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What Can a Thermal Video Tell You? Analysis Tools in Infrared Explorer — Institute for Future Intelligence</title>
-    <meta name="description" content="The analysis tools of Infrared Explorer, shown on three experiments: the thermal equilibration of ice and water (thermometers and T(t), a reference thermometer held steady, the curve fit, the thermoruler, heat flow arrows, the locked color scale), a pan heating on a stove (the thermoprotractor, isotherms and the 3D surface), and gray strips in sunlight (the Colour vs temperature graph).">
+    <meta name="description" content="The analysis tools of Infrared Explorer, shown on three experiments: the thermal equilibration of ice and water (thermometers and T(t), a reference thermometer held steady, the curve fit, the thermoruler, heat flow arrows, the locked color scale), a pan heating on a stove (the thermoprotractor, isotherms and the 3D surface), and gray strips in sunlight (the Color vs temperature graph).">
 
     <style>
         @import url("css/system.base.css");
@@ -183,9 +183,9 @@
         <header class="v2-hero" data-wordmark="ANALYZE">
             <div class="v2-hero-inner">
                 <span class="v2-eyebrow">Infrared Explorer</span>
-                <h1>What can a thermal video tell you?</h1>
+                <h1>What Can a Thermal Video Tell You?</h1>
                 <p class="v2-tagline">
-                    Sensors you place on the picture and graphs of what they read:
+                    Sensors you place on the picture, and graphs of what they read:
                     how to get from &ldquo;it is colder here&rdquo; to how cold, how fast,
                     how far, and in which direction
                 </p>
@@ -199,22 +199,25 @@
                     <p class="v2-byline">By <strong>Xiaotong Ding</strong> <a href="mailto:xiaotong@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 11, 2026</span></p>
 
                     <p>
-                        A thermal picture is easy to read at a glance: bright is warm, dark is
+                        A thermal video is easy to read at a glance: bright is warm, dark is
                         cold. Ask it anything more and it has no answer. How many degrees? How
                         fast is it cooling? How far does the cold reach, and which way is the
-                        heat going? The answers are in the picture, because a thermal camera
-                        measures a temperature at every pixel, but the colors do not show
-                        them.
+                        heat going? The answers are in the video, because a thermal camera
+                        measures a temperature at every pixel of every frame, but the colors
+                        do not show them.
                     </p>
                     <p>
                         In this article we use the analysis tools of Infrared Explorer (IE) to
-                        find those answers, one tool at a time, in thermodynamics experiments
-                        and in things from everyday life. Let&rsquo;s get started.
+                        find those answers, one tool at a time, in three experiments with
+                        everyday things. Three of the tools are sensors that you place on the
+                        picture: the thermometer, the thermoruler, and the thermoprotractor.
+                        Each takes a reading in every frame. The other tools work on those
+                        readings or draw the picture in another way.
                     </p>
 
                     <div class="v2-ask-panel">
                         <p class="v2-ask-title">Eight questions to ask a thermal video</p>
-                        <p class="v2-ask-sub">Each is answered by one tool, in one of three experiments: ice melting in a dish of water, a pan heating on a stove, and gray strips in sunlight. Pick a card to jump to it.</p>
+                        <p class="v2-ask-sub">Each is answered with one or two tools, in one of three experiments: ice melting in a dish of water, a pan heating on a stove, and gray strips in sunlight. Pick a card to jump to it.</p>
                         <ul class="v2-ask-grid">
                             <li><a href="#thermometers">
                                 <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-line-chart"></i></span><span class="v2-ask-tag">1 &middot; Ice and water</span></span>
@@ -251,10 +254,10 @@
                                 <span class="v2-ask-q">What shape is the heat?</span>
                                 <span class="v2-ask-tool">Isotherms and 3D surface</span>
                             </a></li>
-                            <li><a href="#colour-vs-temperature">
+                            <li><a href="#color-vs-temperature">
                                 <span class="v2-ask-head"><span class="v2-ask-icon" aria-hidden="true"><i class="fa fa-adjust"></i></span><span class="v2-ask-tag">3 &middot; Gray strips</span></span>
                                 <span class="v2-ask-q">Does the color of a surface change how hot it gets?</span>
-                                <span class="v2-ask-tool">Colour vs temperature</span>
+                                <span class="v2-ask-tool">Color vs temperature</span>
                             </a></li>
                         </ul>
                     </div>
@@ -264,8 +267,8 @@
                         When something cold and something warm are left together, heat flows
                         from the warm one to the cold one until they are at the same
                         temperature. This is thermal equilibration. Here the cold thing is a
-                        small dish of ice from the freezer, and the warm thing is the larger
-                        dish of water it stands in, on a table. The camera looks straight down
+                        small dish of ice from the freezer, and the warm thing is the water in
+                        a larger dish that the ice dish stands in. Both are on a table. The camera looks straight down
                         and records for about 90 minutes, while the ice melts and the two dishes
                         come to nearly the same temperature.
                     </p>
@@ -284,7 +287,7 @@
                                     id="ie-frame-equilibration" loading="lazy" allowfullscreen="true" title="The recording of ice and water in Infrared Explorer, with three thermometers and their T(t) graph"></iframe>
                         </div>
                         <figcaption>
-                            <strong>Figure 1.</strong> The recording on the web, with three thermometers and their T(t) graph. Press Play, or move your pointer along the graph to read every curve at that moment.
+                            <strong>Figure 1:</strong> The recording on the web, with three thermometers and their T(t) graph. Press Play, or move your pointer along the graph to read every curve at that moment.
                             You can also <a href="javascript:openFullscreen('ie-frame-equilibration');">view it full screen</a> or
                             <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6">open it in Infrared Explorer</a>.
                         </figcaption>
@@ -293,21 +296,21 @@
                     <p>
                         In this experiment I placed three <strong>thermometers</strong> (Figure 1). The one on the ice dish
                         reads the average over an ellipse that covers the dish, because the ice
-                        is not the same temperature all over and drifts as it melts. The one in
+                        is not the same temperature all over and moves around the dish as it melts. The one in
                         the water reads a single point just beside the ice dish, where the
                         water is cooled most. The one on the table reads the average over a
                         rectangle at the edge of the picture, far from both dishes, as a
                         reference that should not change.
                     </p>
                     <p>
-                        Each thermometer reads its temperature in every frame, and the <strong>T(t)
-                        graph</strong> plots the readings against time. On it, the ice dish goes through
+                        Each thermometer takes a reading in every frame, and the <strong>T(t)
+                        graph</strong> plots the readings against time. On the graph, the curve of the ice dish goes through
                         three stages:
                     </p>
                     <ul class="v2-features">
-                        <li><span class="v2-feature-icon">1</span><div class="v2-feature-body"><strong>A jump.</strong> In two minutes it jumps from about &minus;8&nbsp;&deg;C to just above zero, as the surface of the ice begins to melt. The camera now sees meltwater, so it reads a little above 0&nbsp;&deg;C.</div></li>
-                        <li><span class="v2-feature-icon">2</span><div class="v2-feature-body"><strong>A plateau.</strong> It stays there for twenty minutes. Melting ice takes in heat without getting warmer: this is latent heat.</div></li>
-                        <li><span class="v2-feature-icon">3</span><div class="v2-feature-body"><strong>A climb.</strong> Then it climbs steadily, as the meltwater warms toward the water around it.</div></li>
+                        <li><span class="v2-feature-icon">1</span><div class="v2-feature-body"><strong>A jump.</strong> In two minutes the reading jumps from about &minus;7&nbsp;&deg;C to a few degrees above zero, as the surface of the ice warms to its melting point. Melting ice stays at 0&nbsp;&deg;C; the thermometer reads a little more because it averages over the whole ellipse, not all of which is ice, and because the absolute reading of a thermal camera can be off by a few degrees.</div></li>
+                        <li><span class="v2-feature-icon">2</span><div class="v2-feature-body"><strong>A plateau.</strong> It stays there for twenty minutes. Melting ice takes in heat without getting warmer: the heat it takes in is called latent heat.</div></li>
+                        <li><span class="v2-feature-icon">3</span><div class="v2-feature-body"><strong>A climb.</strong> Then it climbs steadily: the ice shrinks, so more and more of the ellipse is meltwater, and the meltwater warms toward the water around the dish. The last of the ice is gone by about 55 minutes.</div></li>
                     </ul>
                     <p>
                         The water first cools by several degrees as it gives heat to the ice,
@@ -333,34 +336,35 @@
                         The wobble comes from the camera, not from the dishes: every few
                         minutes the camera recalibrates itself, and each time its readings
                         shift a little. The table hardly changes temperature in an hour and a
-                        half, so every up and down of its curve is the camera&rsquo;s, and can
-                        be taken out of the others.
+                        half, so every up and down in its curve comes from the camera, and can
+                        be taken out of the other curves.
                     </p>
                     <p>
                         This is done in the <strong>&Delta;T menu</strong> in the corner of the T(t) graph
                         (Figure 2):
-                        choose the table under &ldquo;Relative to&rdquo; and check &ldquo;Hold
-                        it steady.&rdquo; The table becomes a flat line at its average, and its
-                        ups and downs are taken out of the other two curves. In Figure 4 the
-                        wobble is gone, and what is left can be trusted: the plateau of the ice
-                        dish is flat, the water warms slowly but steadily after its first
-                        drop, and the two curves close in on each other.
+                        choose Table under &ldquo;Relative to&rdquo; and check &ldquo;Hold
+                        it steady.&rdquo; The table&rsquo;s curve becomes a flat line at its average, and the
+                        other two curves are corrected by the same amounts. In Figure 4 the
+                        wobble is almost gone (a dip or two of up to a degree remains), and what
+                        is left can be trusted: the plateau of the ice dish is nearly flat, the
+                        water warms slowly but steadily after its first drop, and the two
+                        curves close in on each other.
                     </p>
 
                     <div class="v2-figure-row">
                         <div class="v2-figure-col">
                             <figure class="v2-screenshot is-small">
                                 <img src="image/ie-analysis-equilibration-reference-menu.png" alt="The menu that opens from the Delta T button in the corner of the T(t) graph, next to the fx button. Under the heading Relative to are four choices, None, Ice dish, Water and Table, with Table selected. Below them are two checkboxes: Zero at start, grayed out, and Hold it steady, checked.">
-                                <figcaption><strong>Figure 2.</strong> The &Delta;T menu.</figcaption>
+                                <figcaption><strong>Figure 2:</strong> The &Delta;T menu.</figcaption>
                             </figure>
                             <figure class="v2-screenshot is-small">
                                 <img src="image/ie-analysis-equilibration-fit-menu.png" alt="The menu that opens from the fx button in the corner of the T(t) graph. Under the heading Curve fit are seven choices: Off, Auto, Linear, Exponential, Two exponentials, Square root of time and Smooth trend. Auto is selected.">
-                                <figcaption><strong>Figure 3.</strong> The <em>fx</em> menu.</figcaption>
+                                <figcaption><strong>Figure 3:</strong> The <em>fx</em> menu.</figcaption>
                             </figure>
                         </div>
                         <figure class="v2-screenshot">
-                            <img src="image/ie-analysis-equilibration-fit.png" alt="The T(t) graph with the table thermometer as the reference, held steady: the table is a flat dashed green line at about 22 degrees, and the water and ice dish curves are smooth. The water falls from about 15.5 to 11 degrees in the first few minutes and then rises slowly to about 18; the ice dish jumps from about minus 10 to 1.5 degrees, stays near 2 for twenty minutes and then climbs to about 17.5. Dashed fitted curves cover the shaded window from 30 minutes to the end. Under the graph: Curve fit, Auto, the simplest law each curve supports. Ice dish, tagged exp: tau 1663 plus or minus 459 seconds (27.7 minutes), T infinity 20.1 degrees, heat, R squared 0.98. Water, tagged linear: plus 0.041 degrees per minute, R squared 0.72.">
-                            <figcaption><strong>Figure 4.</strong> The same graph with the table held steady, and a curve fit in Auto over the shaded window. Under the graph are the model IE chose for each curve and its numbers.</figcaption>
+                            <img src="image/ie-analysis-equilibration-fit.png" alt="The T(t) graph with the table thermometer as the reference, held steady: the table is a flat dashed green line at about 22 degrees, and the water and ice dish curves are smooth. The water falls from about 15.5 to about 11.3 degrees in the first few minutes and then rises slowly to about 18; the ice dish jumps from about minus 10 to 1.5 degrees, stays near 2 for twenty minutes, and then climbs to about 17.5. Dashed fitted curves cover the shaded window from 30 minutes to the end. Under the graph: Curve fit, Auto, the simplest law each curve supports. Ice dish, tagged exp: tau 1663 plus or minus 459 seconds (27.7 minutes), T infinity 20.1 degrees, heat, R squared 0.98. Water, tagged linear: plus 0.041 degrees per minute, R squared 0.72.">
+                            <figcaption><strong>Figure 4:</strong> The same graph with the table held steady, and an Auto curve fit over the shaded window. Under the graph are the model IE chose for each curve and its numbers; <i>&tau;</i> is given in seconds (1663 &plusmn; 459&nbsp;s is 28 &plusmn; 8 minutes).</figcaption>
                         </figure>
                     </div>
 
@@ -369,31 +373,42 @@
                         formula and a few numbers. The <em>fx</em> menu next to &Delta;T
                         (Figure 3) lists the models, and you drag across the graph to select the
                         time window to fit. With Auto, IE tries the models on each curve and
-                        keeps the simplest one that fits about as well as the best, leaving out
-                        any model whose time constants it cannot pin down.
+                        keeps the simplest one that fits about as well as the best one. It
+                        leaves out any model whose numbers it cannot pin down.
                     </p>
                     <p>
-                        For the ice dish in Figure 4, Auto chose the exponential, marked by
+                        For the ice dish in Figure 4, Auto chose the Exponential model, marked by
                         the tag &ldquo;exp&rdquo; beside its name:
                     </p>
                     <p class="v2-eq"><i>T</i> = <i>T</i><sub>&infin;</sub> + (<i>T</i><sub>0</sub> &minus; <i>T</i><sub>&infin;</sub>) &middot; e<sup>&minus;<i>t</i>/<i>&tau;</i></sup></p>
                     <p>
-                        That is what physics expects. It is Newton&rsquo;s law of cooling, which
+                        That is the form physics expects. It is Newton&rsquo;s law of cooling, which
                         holds for warming too: the temperature changes at a rate proportional
-                        to its gap from the surroundings, so fast at first and more slowly as
-                        the gap closes. T<sub>0</sub> is the temperature at the start of the
-                        window, T<sub>&infin;</sub> is the temperature it is approaching, and
-                        the time constant &tau; is the time in which the gap shrinks to about a
-                        third. The window starts at 30 minutes, after the
-                        melting plateau, because the law describes warming, not melting.
+                        to the gap between it and the surroundings, so it changes fast at first
+                        and more slowly as the gap closes. <i>T</i><sub>0</sub> is the temperature at the start of the
+                        window, <i>T</i><sub>&infin;</sub> is the temperature the curve is approaching, and
+                        the time constant <i>&tau;</i> is the time in which the gap shrinks to about a
+                        third of what it was. The window starts at 30 minutes, after the
+                        plateau. The law describes warming, not melting, and some ice is still
+                        melting until about 55 minutes, so the fit describes the average of the
+                        dish and is not a clean test of the law.
                     </p>
                     <div class="v2-callout">
                         <p>
-                            <strong>The fit gives T<sub>&infin;</sub> = 20&nbsp;&deg;C</strong>, a little below the
-                            table, <strong>and &tau; = 28 &plusmn; 8 minutes.</strong> R&sup2; = 0.98 says how
-                            closely the fitted curve follows the data: 1 would be a perfect match.
+                            <strong>The fit gives <i>T</i><sub>&infin;</sub> = 20&nbsp;&deg;C</strong>, between the
+                            water around the dish (about 18&nbsp;&deg;C at the end) and the table
+                            (22&nbsp;&deg;C), <strong>and <i>&tau;</i> = 28 &plusmn; 8 minutes.</strong> R&sup2; tells how
+                            closely the fitted curve follows the data: 1 would be a perfect match,
+                            and here it is 0.98.
                         </p>
                     </div>
+                    <p>
+                        <i>T</i><sub>&infin;</sub> is an extrapolation: the recording ends before the dishes
+                        settle, and the water around the ice dish is itself still warming.
+                        Ending below the table is plausible, though. Water in an open dish is
+                        cooled by its own evaporation, as in
+                        <a href="ie-thermal-equilibrium.html">Visualizing Thermal Equilibration</a>.
+                    </p>
                     <figure class="v2-sidebox">
                         <div class="v2-sidebox-text">
                         <p class="v2-sidebox-title">What about the water?</p>
@@ -402,18 +417,20 @@
                             ice, quickly, and gains heat from the room, slowly. Each exchange
                             follows Newton&rsquo;s law at its own rate, so the water&rsquo;s curve
                             is, to a good approximation, a sum of two exponentials. It is only an
-                            approximation because for the first twenty minutes the ice is melting,
-                            not warming. Fitted over the whole recording, the Two exponentials
-                            model follows the curve closely (Figure 5, R&sup2; = 0.96). In the
-                            window of Figure 4 the quick part is over, and what remains is so slow
-                            that the curve cannot be told from a straight line, so there Auto
-                            chose a straight line, +0.04&nbsp;&deg;C per minute.
+                            approximation because for most of the first hour some of the ice is
+                            still melting, not warming. Fitted over the whole recording, the Two
+                            exponentials model follows the shape of the curve (Figure 5,
+                            R&sup2; = 0.96), but IE cannot pin down its two time constants and
+                            says so under the graph. In the window of Figure 4 the quick part is
+                            over, and what remains is so slow that the curve cannot be told from a
+                            straight line. Auto chose the Linear model there:
+                            +0.04&nbsp;&deg;C per minute.
                         </p>
                         </div>
                         <div class="v2-sidebox-pic">
-                            <img src="image/ie-analysis-equilibration-water-fit.png" alt="The T(t) graph with only the water curve, and the table as a flat dashed green line at about 22 degrees. The water falls from about 15.5 to 11.5 degrees in the first few minutes and then rises, quickly at first and then more slowly, to about 18 degrees. A dashed fitted curve follows it over the whole recording. Under the graph: Curve fit, Two exponentials. Water: about plus 0.029 degrees per minute, two time constants not determined in this window, R squared 0.96.">
+                            <img src="image/ie-analysis-equilibration-water-fit.png" alt="The T(t) graph with only the water curve, and the table as a flat dashed green line at about 22 degrees. The water falls from about 15.5 to about 11.3 degrees in the first few minutes and then rises, quickly at first and then more slowly, to about 18 degrees. A dashed fitted curve follows it over the whole recording. Under the graph: Curve fit, Two exponentials. Water: about plus 0.029 degrees per minute, two time constants not determined in this window, R squared 0.96.">
                         </div>
-                        <figcaption><strong>Figure 5.</strong> The water alone, with the Two exponentials model fitted over the whole recording.</figcaption>
+                        <figcaption><strong>Figure 5:</strong> The water alone, with the Two exponentials model fitted over the whole recording.</figcaption>
                     </figure>
 
                     <div class="v2-tool" id="thermoruler">
@@ -434,33 +451,35 @@
                         thermometer against its position across the width of the picture
                         (T(y) does the same against the height). In the left graph of Figure 6,
                         seven thermometers give seven points, joined by straight lines. Each
-                        one had to be placed by hand, and between two of them the curve jumps
+                        thermometer had to be placed by hand, and between two of them the curve jumps
                         by nine degrees without showing where or how.
                     </p>
                     <p>
                         A <strong>thermoruler</strong> gives the whole distribution at once. It
                         reads the temperature all along a line, and the <strong>T(r) graph</strong> plots it
-                        from one end of the line (A) to the other (B). In the right graph of
-                        Figure 6 the profile is flat inside the small dish, steps up sharply at
-                        its rim, and rises steadily through the water to the table. So the cold has
-                        spread through the water, but not evenly. The water beside the ice dish
+                        from one end of the line (A) to the other (B). This curve is the
+                        temperature profile along the line. Its horizontal axis is the fraction
+                        of the way from A to B: the thermoruler has no centimeters. In the right graph of
+                        Figure 6 the profile is flat inside the ice dish, steps up sharply at
+                        its rim, and rises steadily through the water to the table. So the water
+                        has been cooled all the way out, but not evenly. The water beside the ice dish
                         gives its heat to the ice directly, so it is coldest; water farther away
                         can only lose heat through the water in between, so it is warmer.
                     </p>
                     <p>
-                        The faint lines in the same graph are <strong>traces</strong>, the same profile in every sampled
-                        frame, turned on with the Traces button in the corner of the graph:
-                        they put the whole recording in one graph, and show the profile
-                        flattening as the dishes come to equilibrium.
+                        The faint lines in the same graph are <strong>traces</strong>: the same profile at
+                        other moments of the recording. Turn them on with the Traces button in
+                        the corner of the graph. They put the whole recording in one graph and
+                        show the profile flattening as the dishes come to equilibrium.
                     </p>
 
                     <figure class="v2-screenshot">
                         <img src="image/ie-analysis-equilibration-thermoruler.png" alt="The analyzer at 10 minutes 5 seconds. A thermoruler, R1, runs from the ice dish to the right edge of the picture; its label reads 1.8 to 22.5, mean 14.3 degrees. Seven thermometers are placed along the same line, their labels crowded together. Left graph, T(x): the seven thermometers as seven points against image width, joined by straight lines, jumping from about 2 to 11 degrees between the second and third points. Right graph, T(r): the thermoruler's profile, flat at about 2 degrees, a sharp step to about 13, then a steady rise to about 22, with many faint traces of the profile at other times.">
-                        <figcaption><strong>Figure 6.</strong> The same line measured two ways. Left: seven thermometers placed one by one, and their T(x) graph. Right: one thermoruler, and its T(r) graph with traces on.</figcaption>
+                        <figcaption><strong>Figure 6:</strong> The same line measured two ways. Left: seven thermometers placed one by one, and their T(x) graph. Right: one thermoruler, and its T(r) graph with traces on. For this figure the three thermometers of Figure 1 were moved onto the line and four more were added, so here &ldquo;Water&rdquo; and &ldquo;Table&rdquo; are only names.</figcaption>
                     </figure>
 
                     <p>
-                        Two thermorulers can also compare two lines. In Figure 7, from another
+                        With two thermorulers you can compare two lines. In Figure 7, from another
                         recording, a finger warms the lower end of a metal ruler and of a wooden
                         ruler. The metal ruler&rsquo;s curve falls gradually along its whole length,
                         while the wooden ruler&rsquo;s drops steeply just above the finger and is
@@ -473,7 +492,7 @@
                                     id="ie-frame-rulers" loading="lazy" allowfullscreen="true" title="The recording of a metal ruler and a wooden ruler in Infrared Explorer, with a thermoruler on each and their T(r) graph"></iframe>
                         </div>
                         <figcaption>
-                            <strong>Figure 7.</strong> Two thermorulers, on a metal ruler (R1) and a wooden ruler (R2), each warmed by a finger at its lower end. Drag the slider back to the start and press Play to watch the heat travel far up the metal but hardly up the wood.
+                            <strong>Figure 7:</strong> Two thermorulers, on a metal ruler (R1) and a wooden ruler (R2), each warmed by a finger at its lower end. Drag the slider back to the start and press Play to watch the heat travel far up the metal but hardly up the wood.
                             You can also <a href="javascript:openFullscreen('ie-frame-rulers');">view it full screen</a> or
                             <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv">open it in Infrared Explorer</a>.
                         </figcaption>
@@ -487,11 +506,14 @@
                         </div>
                     </div>
                     <p>
-                        Heat moves from warm to cold, faster where the temperature changes more
-                        steeply, but a thermal picture does not show which way that is, and the
-                        eye easily reads it the wrong way. The <strong>heat flow arrow</strong> shows it: over a
-                        region that you draw, it lays a grid of arrows, each pointing the way
-                        the heat moves and longer where it moves faster.
+                        Heat moves from warm to cold, and faster where the temperature changes
+                        more steeply. A thermal picture does not show that direction, and the
+                        eye easily reads it backward. The <strong>heat flow arrow</strong> shows it: over a
+                        region that you draw, it lays a grid of arrows, each pointing from
+                        warmer to colder and longer where the temperature changes more steeply.
+                        The arrows follow the temperature of the surface the camera sees, so
+                        they show heat conducted along that surface, not heat carried by
+                        moving air or water.
                     </p>
                     <p>
                         In the left picture of Figure 8, the dark ice looks as if it is
@@ -503,13 +525,13 @@
                         <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/e9Dem0bGh0QbZLkL8WxD">another recording</a>,
                         a cup of hot water with a
                         sheet of paper held above it. The rising hot air warms a column up the
-                        middle of the paper, and the arrows show the heat spreading from that
-                        column out to both sides, strongest just above the cup.
+                        middle of the paper, and the arrows point from that column out to both
+                        sides, longest just above the cup.
                     </p>
 
                     <figure class="v2-screenshot is-medium">
                         <img src="image/ie-analysis-heat-flow.png" alt="Two thermal pictures with heat flow arrows. Left: the ice dish, with an elliptical heat flow region over the whole larger dish; the arrows all point in toward the dark ice in the middle and are longest next to it. Right: a cup of hot water at the bottom, glowing yellow, and above it a sheet of paper with a rectangular heat flow region; a warm pink column rises up the middle of the paper, and the arrows point away from it to the left and right, longest just above the cup.">
-                        <figcaption><strong>Figure 8.</strong> Left: ice in a dish of water; heat flows in toward the ice. Right: a sheet of paper above a cup of hot water; heat brought by the rising hot air spreads out from the middle of the paper.</figcaption>
+                        <figcaption><strong>Figure 8:</strong> Left: ice in a dish of water; heat flows in toward the ice. Right: a sheet of paper above a cup of hot water; the paper is warmest up the middle, where the rising hot air meets it, and the arrows point out to both sides. The label under each region (H1 &Delta;1.8&nbsp;&deg;C, H1 &Delta;3.8&nbsp;&deg;C) is the overall fall in temperature from one side of the region to the other; it is small for the ice, which is cold in the middle and warm all around.</figcaption>
                     </figure>
 
                     <div class="v2-tool" id="color-scale">
@@ -520,9 +542,9 @@
                         </div>
                     </div>
                     <p>
-                        Play the recording as it is, and for most of an hour the dark spot in
+                        Play the recording of Figure 1 as it is, and for most of an hour the dark spot in
                         the middle hardly changes, although the ice is melting all that time.
-                        What hides it is the color scale. With the <strong>automatic</strong> scale,
+                        What hides the melting is the color scale. With the <strong>automatic</strong> scale,
                         the default, every frame is colored over its own range, from its
                         coldest pixel to its warmest, so the same color means a different
                         temperature in each frame. With a <strong>locked</strong> scale the range stays
@@ -530,23 +552,28 @@
                         the scale bar switches between the two.
                     </p>
                     <p>
-                        Figure 9 plays the whole recording both ways, side by side. On the left
-                        the cold spot hardly seems to change, and at the end the whole dish
-                        looks as dark as the ice did at the start. On the right the melt shows:
-                        the ice shrinks, drifts to one side and disappears, and the two dishes
-                        slowly become one color. The automatic scale still has its use: it
-                        shows the most detail within one frame, such as the rim of the small
-                        dish at the end.
+                        Figure 9 plays the whole recording both ways, side by side. On the left,
+                        with the automatic scale, the dark spot hardly seems to change, and at
+                        the end the whole dish is dark purple, nearly as dark as the ice was at
+                        the start, although it is at 18&nbsp;&deg;C. On the right, with the
+                        locked scale, the melting shows: the ice shrinks, drifts to one side,
+                        and disappears, and the two dishes slowly become one color. The
+                        automatic scale still has its use: it shows the most detail within one
+                        frame, such as the rim of the ice dish at the end.
                     </p>
 
                     <figure class="v2-screenshot is-medium">
-                        <video autoplay loop muted playsinline controls preload="metadata" poster="image/ie-analysis-equilibration-scale-lock-poster.jpg" aria-label="Two thermal pictures of a small dish of ice in a larger dish of water, playing side by side from 0 to 90 minutes. Left, with the automatic scale: a dark spot stays in the middle throughout, and at the end the whole dish is dark purple; the range under the picture changes from about minus 5 to 25 degrees at the start to 18 to 23 degrees at the end. Right, with the scale locked at 0 to 24 degrees: the dark spot shrinks, drifts to one side and fades away by about 60 minutes, and at the end the whole picture is an even yellow.">
+                        <video autoplay loop muted playsinline controls preload="metadata" poster="image/ie-analysis-equilibration-scale-lock-poster.jpg" aria-label="Two thermal pictures of a small dish of ice in a larger dish of water, playing side by side from 0 to 90 minutes. Left, with the automatic scale: a dark spot stays in the middle throughout, and at the end the whole dish is dark purple; the range under the picture changes from about minus 12 to 25 degrees at the start to 18 to 23 degrees at the end. Right, with the scale locked at 0 to 24 degrees: the dark spot shrinks, drifts to one side, and fades away by about 55 minutes, and at the end the whole picture is an even yellow.">
                             <source src="image/ie-analysis-equilibration-scale-lock.mp4" type="video/mp4">
                         </video>
-                        <figcaption><strong>Figure 9.</strong> The 90 minutes of the recording in 14 seconds, with the automatic scale (left, with the range of each frame under it) and with the scale locked at 0 to 24&nbsp;&deg;C (right). Only the locked picture shows the ice melting away.</figcaption>
+                        <figcaption><strong>Figure 9:</strong> The 90-minute recording in 14 seconds, with the automatic scale (left, with the range of each frame under it) and with the scale locked at 0 to 24&nbsp;&deg;C (right). Only the locked picture shows the ice melting away.</figcaption>
                     </figure>
 
                     <h2 class="v2-exp" id="experiment-2"><span class="v2-exp-num">Experiment 2</span>A pan heating on a stove</h2>
+                    <p>
+                        A pan is heated on a stove, and the camera looks straight down at it.
+                        The recording lasts 1 minute 43 seconds.
+                    </p>
 
                     <div class="v2-tool" id="thermoprotractor">
                         <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-circle-o-notch"></i></span>
@@ -556,27 +583,33 @@
                         </div>
                     </div>
                     <p>
-                        A thermoruler answers for one direction only. A <strong>thermoprotractor</strong> reads
+                        A thermoruler reads along one direction only. A <strong>thermoprotractor</strong> reads
                         the temperature along an arc around a center, so it compares all
-                        directions at the same distance, and with several rings it compares
-                        distances from the center too. It suits anything round.
+                        directions at the same distance. With several rings, which are arcs at
+                        different distances from the center, it compares distances too. It
+                        suits anything round.
                     </p>
                     <p>
                         Figure 10, from
                         <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/z9TpOarK0AJoZxI1Vo3Z">this recording</a>,
-                        has a thermoprotractor with five rings on the pan. The
+                        shows a thermoprotractor closed into a full circle, with five rings, on the pan. The
                         <strong>T(&theta;) graph</strong> plots the temperature against the angle along each
-                        ring, counted from A, and the <strong>T(&rho;) graph</strong> plots the mean of each
-                        ring against its radius. They answer two questions:
+                        ring. The angle is read on the scale around the protractor&rsquo;s rim: it
+                        starts at A, at the bottom of the pan in the picture, and runs
+                        counterclockwise. The <strong>T(&rho;) graph</strong> plots the mean temperature
+                        around the center against the distance from it, from the center (0) to
+                        the rim of the protractor (1), with a dot for each inner ring. Like a thermometer, the thermoprotractor takes
+                        a reading in every frame, so both graphs change as the recording plays.
+                        One minute in, they answer two questions:
                     </p>
                     <ul class="v2-features is-two">
-                        <li><span class="v2-feature-icon is-symbol">&theta;</span><div class="v2-feature-body"><strong>Around the circle, T(&theta;).</strong> The pan is not even from side to side. The ring at 60 percent of the radius runs from about 70&nbsp;&deg;C at its coolest to 93&nbsp;&deg;C at its hottest, and every ring is hottest over the same stretch, from about 200&deg; to 300&deg; on the graph. In the picture that is the left side of the pan, which shows white, the hottest color of the palette; the markers on the rings show where it begins.</div></li>
-                        <li><span class="v2-feature-icon is-symbol">&rho;</span><div class="v2-feature-body"><strong>From the center out, T(&rho;).</strong> Nor is the pan hottest in the middle. The mean climbs from about 76&nbsp;&deg;C at the center to about 83&nbsp;&deg;C at 40 percent of the radius, then falls to 57&nbsp;&deg;C at the rim. The heat arrives in a ring partway out.</div></li>
+                        <li><span class="v2-feature-icon is-symbol">&theta;</span><div class="v2-feature-body"><strong>Around the circle, T(&theta;).</strong> The pan is not heated evenly from side to side. The ring at 60 percent of the radius runs from about 75&nbsp;&deg;C at its coolest to nearly 94&nbsp;&deg;C at its hottest, and every ring is hottest over the same stretch, from about 200&deg; to 300&deg;. On the protractor&rsquo;s scale that stretch is the left side of the pan, which is white, the hottest color of the palette. The pointer line across the rings is at 248&deg;, in the middle of the stretch.</div></li>
+                        <li><span class="v2-feature-icon is-symbol">&rho;</span><div class="v2-feature-body"><strong>From the center out, T(&rho;).</strong> The pan is not hottest in the middle either. The mean climbs from about 77&nbsp;&deg;C at the center to about 85&nbsp;&deg;C a little over halfway out, then falls to about 66&nbsp;&deg;C at the rim. The heat arrives in a ring partway out.</div></li>
                     </ul>
 
                     <figure class="v2-screenshot">
-                        <img src="image/ie-analysis-pan-thermoprotractor.png" alt="The analyzer with a thermal picture of a round pan on a stove, seen from above, with a thermoprotractor closed into a full circle and five rings on it. Its label reads 49.7 to 92.8, mean 74.0 degrees. A white, hottest patch lies on the upper left of the pan. The T(theta) graph has five curves, one for each ring; all of them are highest between about 200 and 300 degrees. The pointer, at 202.7 degrees, reads 61.31 degrees on the outer ring, 79.43 at 80 percent, 90.17 at 60 percent, 86.54 at 40 percent and 78.28 at 20 percent, and a marker on each ring in the picture shows that angle, at the upper left. The T(rho) graph rises from about 76 degrees at the center to about 83 at 40 percent of the radius, then falls to 71 at 80 percent and 57 at the rim.">
-                        <figcaption><strong>Figure 10.</strong> A thermoprotractor with five rings on a pan heating on a stove. Left graph: temperature against angle along each ring; the pointer is at 203&deg;, and the markers in the picture show that angle on each ring. Right graph: the mean of each ring against its radius.</figcaption>
+                        <img src="image/ie-analysis-pan-thermoprotractor.png" alt="The analyzer with a thermal picture of a round pan on a stove, seen from above, with a thermoprotractor closed into a full circle and five rings on it. It looks like a protractor: a translucent disc with a scale in degrees around its rim, from 0 at the bottom counterclockwise through 90 on the right, 180 at the top and 270 on the left. Its label reads 57.6 to 93.7, mean 77.6 degrees. A white, hottest patch lies on the left side of the pan. The T(theta) graph has five curves, one for each ring; all of them are highest between about 200 and 300 degrees. The pointer, at 248.1 degrees, reads 75.68 degrees on the outer ring, 89.64 at 80 percent, 93.48 at 60 percent, 86.74 at 40 percent and 79.44 at 20 percent, and a line from the center to the rim in the picture, with a marker on each ring, shows that angle, at the upper left. The T(rho) graph is a smooth curve that rises from about 77 degrees at the center to about 85 a little over halfway out, then falls to 77 at 80 percent of the radius and 66 at the rim.">
+                        <figcaption><strong>Figure 10:</strong> A thermoprotractor with five rings on a pan heating on a stove, one minute into the recording. Left graph: temperature against angle along each ring; the pointer is at 248&deg;, and the line across the rings in the picture shows that angle. Right graph: the mean temperature around the center against the distance from it, with a dot at each inner ring.</figcaption>
                     </figure>
 
                     <div class="v2-tool" id="isotherms">
@@ -588,66 +621,72 @@
                     </div>
                     <p>
                         Colors show that a place is hot, but not where its edge is or how
-                        much it stands out. <strong>Isotherms</strong> draw lines of equal temperature over the
-                        picture, like the contour lines of a map. The <strong>3D surface</strong> goes a step
+                        much it stands out. <strong>Isotherms</strong> are lines of equal temperature drawn over the
+                        picture, like the contour lines on a map. The <strong>3D surface</strong> goes a step
                         further and builds the terrain itself: every pixel rises to a height
                         set by its temperature, so hot places become peaks and cold places
-                        valleys, in a landscape you can turn around and watch grow as the
+                        valleys, in a landscape you can rotate and watch grow as the
                         recording plays.
                     </p>
                     <p>
-                        Figure 11 is the pan 11 seconds
+                        Figure 11 shows the pan 11 seconds
                         into the recording, when it has only begun to warm. The red isotherm
                         does not enclose one hot spot in the middle. It encloses a ring of hot
                         spots around a cooler center. On the 3D surface the pan rises out of
                         the stove like a volcano: a rim of peaks around a crater. That is the shape of the
-                        burner under the pan, and it is why the thermoprotractor, a minute
+                        burner under the pan, and it is why the thermoprotractor, fifty seconds
                         later, finds the pan hottest partway out from the center. The ring is
                         already stronger on the left, the side that stays hotter.
                     </p>
 
                     <figure class="v2-screenshot is-medium">
                         <img src="image/ie-analysis-pan-isotherms-3d.png" alt="Left: the thermal picture of the pan at 11 seconds with isotherms drawn on it, from 20.1 to 34.6 degrees. The red 34.6 degree line encloses a ring of white hot spots, strongest on the left, around a cooler center that has its own green line. Right: the 3D thermal surface of the same frame, a crater-shaped hill with a rim of rounded peaks around a hollow, on a flat cool plain, with contour lines on it.">
-                        <figcaption><strong>Figure 11.</strong> The pan 11 seconds into the recording. Left: isotherms on the picture. Right: the same frame as a 3D surface. Both show a ring of hot spots around a cooler center.</figcaption>
+                        <figcaption><strong>Figure 11:</strong> The pan 11 seconds into the recording. Left: isotherms on the picture. Right: the same frame as a 3D surface. Both show a ring of hot spots around a cooler center.</figcaption>
                     </figure>
 
                     <h2 class="v2-exp" id="experiment-3"><span class="v2-exp-num">Experiment 3</span>Gray strips in sunlight</h2>
+                    <p>
+                        Seven strips, from black to light gray, lie side by side in sunlight,
+                        and the camera records them as they warm.
+                    </p>
 
-                    <div class="v2-tool" id="colour-vs-temperature">
+                    <div class="v2-tool" id="color-vs-temperature">
                         <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-adjust"></i></span>
                         <div>
-                            <h3>Colour vs temperature</h3>
+                            <h3>Color vs temperature</h3>
                             <p class="v2-question">Does the color of a surface change how hot it gets?</p>
                         </div>
                     </div>
                     <p>
-                        For each thermometer, the <strong>Colour vs temperature graph</strong> plots how light
-                        the color under it is, taken from the visible-light picture saved with
-                        every thermal frame, against the temperature it reads.
-                        Here a thermometer sits on each of the seven strips, which run from
-                        black to light gray.
+                        The <strong>Color vs temperature graph</strong> has one point for each
+                        thermometer: the temperature it reads, against how light the color
+                        under it is. The lightness comes from the visible-light picture that IE
+                        saves with every thermal frame. Here a thermometer sits on each strip.
                     </p>
                     <p>
                         In Figure 12, after about 35 seconds of warming, the seven points lie
-                        close to a straight line (r&nbsp;=&nbsp;&minus;0.98): the darker the
-                        strip, the hotter it gets. The reason is absorption: a dark surface
+                        close to a straight line (the correlation is r&nbsp;=&nbsp;&minus;0.98,
+                        where &minus;1 would be a perfect falling line): the darker the
+                        strip, the hotter it is. The reason is absorption: a dark surface
                         absorbs most of the sunlight that falls on it and turns it into heat,
                         while a light one reflects most of it.
                     </p>
 
                     <figure class="v2-screenshot is-medium">
-                        <img src="image/ie-analysis-grayness-web-stacked.png" alt="Top left: the thermal picture of seven strips with a thermometer on each, reading from 37.04 degrees on the top strip to 18.70 on the bottom one. Top right: the visible-light picture of the same strips, from black at the top to light gray at the bottom. Bottom left: the T(t) graph of the seven thermometers. Bottom right: the Colour vs temperature graph, with seven points along a falling dashed line and the note r = -0.98, -53.7 degrees black to white.">
-                        <figcaption><strong>Figure 12.</strong> Seven gray strips in sunlight. Top: the infrared view (left) and the visible-light view (right) of the same frame. Bottom: T(t) of the seven thermometers (left) and Colour vs temperature (right). The picture is put together from the website&rsquo;s player and its charts.</figcaption>
+                        <img src="image/ie-analysis-grayness-web-stacked.png" alt="Top left: the thermal picture of seven strips with a thermometer on each, reading from 37.04 degrees on the top strip to 18.70 on the bottom one. Top right: the visible-light picture of the same strips, from black at the top to light gray at the bottom. Bottom left: the T(t) graph of the seven thermometers. Bottom right: the Color vs temperature graph, with seven points along a falling dashed line and the note r = -0.98, -53.7 degrees black to white.">
+                        <figcaption><strong>Figure 12:</strong> Seven gray strips in sunlight. Top: the thermal picture (left) and the visible-light picture (right) of the same frame. Bottom: T(t) of the seven thermometers (left) and Color vs temperature (right). The figure is put together from the website&rsquo;s player and its graphs.</figcaption>
                     </figure>
 
                     <h2 class="v2-exp">Try it yourself</h2>
                     <p>
                         Every tool in this article is on the IE website,
                         <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">ie.intofuture.org</a>,
-                        and most are in the app as well. Open a recording of your own and ask
-                        it a question. There are more tools than the ones shown here, among
-                        them an N(T) histogram of the temperatures in a frame, a Difference
-                        view, and saving any graph as CSV or as an image.
+                        and most are in the IE app as well. Open one of the recordings above,
+                        or one of your own, and ask it a question. There are more tools than
+                        the ones shown here, among them an N(T) histogram of the temperatures
+                        in a frame, a Difference view that shows what has warmed or cooled
+                        since a chosen frame, and the export of any graph as CSV or as an
+                        image.
                     </p>
                     <div class="v2-cta">
                         <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">Open Infrared Explorer</a>
