@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nineteen Solar Power Towers, Rebuilt from Space — Institute for Future Intelligence</title>
-    <meta name="description" content="How Aladdin's AI assistant rebuilt nineteen of the world's solar power towers, about 478,000 heliostats, from satellite imagery, and how simulating them exposed overstated sunshine in a global weather dataset.">
+    <title>The World&rsquo;s Solar Power Towers at Your Fingertips — Institute for Future Intelligence</title>
+    <meta name="description" content="How Aladdin's AI assistant builds 3D models of solar power towers around the world from satellite images and simulates their yearly electricity output: how to use the feature, how it works, and how the results compare with real plants.">
 
     <style>
         @import url("css/system.base.css");
@@ -101,9 +101,9 @@
         <header class="v2-hero" data-wordmark="CSP">
             <div class="v2-hero-inner">
                 <span class="v2-eyebrow">Aladdin</span>
-                <h1>Nineteen Solar Power Towers, Rebuilt from Space</h1>
+                <h1>The World&rsquo;s Solar Power Towers at Your Fingertips</h1>
                 <p class="v2-tagline">
-                    How Aladdin&rsquo;s AI assistant reads a satellite photograph mirror by mirror, and what simulating the plants it builds taught us about the sunshine itself
+                    Give Aladdin&rsquo;s AI assistant a location, and a real power plant rises in 3D, from its soaring tower to its thousands of mirrors. Run it through a year of sunshine in minutes. Then redesign it with AI and see if you can beat the original.
                 </p>
             </div>
         </header>
@@ -116,22 +116,30 @@
 
                     <p>A solar power tower is one of the most striking machines on Earth: thousands of mirrors, called heliostats, turning all day to bounce sunlight onto a receiver at the top of a tower that can be taller than a 60-story building. The concentrated light heats molten salt or makes steam, and the heat drives a turbine. With a tank of hot salt, the plant keeps producing electricity long after sunset. From orbit, a power tower looks like a giant sunflower: rings of tiny specks spreading out from one point.</p>
 
-                    <p>Over the past week, Aladdin&rsquo;s AI assistant rebuilt nineteen of these plants in Spain, the United States, Morocco, South Africa, Chile, Israel, the United Arab Emirates, and China from satellite imagery. Their models hold about 478,000 heliostats between them. Almost every mirror in each model stands where a mirror stands in the photograph (the exceptions, where the picture shows nothing usable, are explained below), and every plant was then simulated over a typical year of measured weather. This article describes how that works, what made it hard, and what we learned when we compared the results with what the plants were designed to produce.</p>
+                    <p>Aladdin can now model these plants around the world, wherever the satellite imagery is clear enough. Give its AI assistant the location of a solar power tower and a few published facts about it, and Aladdin finds the tower and the mirrors in the satellite image, builds both in 3D, and simulates how much electricity it would produce over a typical year. You can then explore the model, change it, and simulate it again. This article shows how to use the feature, explains how it works, and describes how we tested it on real plants in eight countries.</p>
 
                     <figure class="v2-embed">
                         <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Gemasolar" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="Gemasolar solar power tower in Aladdin, interactive 3D model"></iframe>
-                        <figcaption>Gemasolar near Seville, Spain, as rebuilt by the AI assistant: 2,626 heliostats around a 140&nbsp;m tower, with 15 hours of molten-salt storage. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                        <figcaption>Gemasolar near Seville, Spain, built by the AI assistant from a satellite image: 2,626 heliostats around a 140&nbsp;m tower, with 15 hours of molten-salt storage. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
                     </figure>
 
-                    <h2>The model looks, the code measures</h2>
+                    <h2>How to use it</h2>
 
-                    <p>A language model can look at a satellite picture and tell you, correctly, that it shows a solar power tower with a round field. What it cannot do is count 50,000 mirrors, each a few pixels wide, and say exactly where each one stands. So the work is split. The assistant does what it is good at: it reads the picture, finds the foot of the tower, draws a rough outline around the field, and passes on what the request tells it about the plant, such as the published number of heliostats, the size of each mirror, the tower height, the turbine rating, and the hours of storage. Then a detector written in ordinary code takes over. It scans the photograph at high resolution, finds every mirror-shaped spot inside and around that outline, and places a heliostat on each one.</p>
+                    <p>Open the AI assistant in <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a> and give it the plant&rsquo;s coordinates and what is known about it, for example:</p>
+
+                    <p><em>&ldquo;Build the Gemasolar solar power tower from the satellite image. Its tower is at 37.5604&nbsp;N, 5.3317&nbsp;W. It has 2,650 heliostats of 120&nbsp;m&sup2;, a 140&nbsp;m tower, a 19.9&nbsp;MW turbine, and 15 hours of molten-salt storage. Then tell me its annual output.&rdquo;</em></p>
+
+                    <p>Give the coordinates yourself: a language model&rsquo;s memory of where a plant is can be tens of kilometres off, and the tool will refuse to build a field it cannot see.</p>
+
+                    <h2>How it works: the model looks, the code measures</h2>
+
+                    <p>A language model can look at a satellite picture and tell you, correctly, that it shows a solar power tower with a round field. What it cannot do is count 50,000 mirrors, each a few pixels wide, and say exactly where each one stands. So the work is split. The assistant does what it is good at: it reads the picture, finds the foot of the tower, draws a rough outline around the field, and passes on what the request tells it about the plant, such as the published number of heliostats, the size of each mirror, the tower height, the turbine rating, and the hours of storage. Then a detector written in ordinary code takes over. It scans the photograph at high resolution, finds every mirror-shaped spot inside and around that outline, and places a heliostat on each one. The tower goes up at the spot the assistant marked, at the height given in the request, and every heliostat is aimed at its receiver.</p>
 
                     <p>The assistant builds photovoltaic solar farms from satellite images the same way: the model marks, the code measures. It also means the result can be checked. If the finished field has 2,626 mirrors where Gemasolar&rsquo;s owners say there are 2,650, both numbers are on the table, and the difference is something you can look at.</p>
 
-                    <h2>What a satellite photo hides</h2>
+                    <h2>Handling difficult images</h2>
 
-                    <p>Finding bright dots in a picture sounds easy. Plant after plant showed us another way it is not.</p>
+                    <p>Finding mirrors in a picture sounds easy, but real satellite images are messy. These are the main problems we had to solve, with the plants where we met them.</p>
 
                     <ul class="v2-list">
                         <li><strong>A mirror and its shadow.</strong> In the photograph, a heliostat and its shadow can read as two objects. At Gemasolar, 115 of the first 2,746 detections came in matching east&ndash;west pairs. Real heliostats need room to turn, so two detections closer than that are now merged into one.</li>
@@ -151,15 +159,19 @@
 
                     <p>The heat then goes through a model of the plant itself. The receiver loses part of its heat and does not start in weak light. The hot tank holds as many hours of heat as the plant&rsquo;s storage allows and the rest is spilled. The turbine is capped at its rating, cannot run below a minimum load, and needs heat to start each morning. Mirrors are not perfectly clean, are stowed in strong wind, and the plant is not available every hour of the year. One more detail turned out to matter: the two oldest plants, PS10 and PS20, make saturated steam at lower temperature, so their turbines convert heat to electricity less efficiently than the molten-salt plants do. Using the same turbine efficiency for every plant put them 15&ndash;30% above their design figures.</p>
 
-                    <p>The weather comes from a typical meteorological year for each site, taken from satellite-based records where they exist, such as NREL&rsquo;s National Solar Radiation Database and the European Commission&rsquo;s PVGIS.</p>
+                    <p>The weather comes from a typical meteorological year for each site, taken from satellite-based records where they exist, such as NREL&rsquo;s National Solar Radiation Database in the Americas and the satellite data behind the European Commission&rsquo;s PVGIS in Europe, Africa, and the Middle East.</p>
 
-                    <h2>The sunshine was wrong, not the plants</h2>
+                    <h2>Testing it on real plants</h2>
 
-                    <p>When we compared the simulations with the plants&rsquo; design output, a pattern stood out. Outside China, most plants came in at 83&ndash;100% of their design figures; Gemasolar&rsquo;s 102&nbsp;GWh, for example, is close to the 107&nbsp;GWh predicted by NREL&rsquo;s System Advisor Model (SAM), a detailed engineering simulation. The two exceptions, Redstone and Ashalim, have reasons of their own, explained below. The Chinese plants came in at 112&ndash;130%. Their fields looked right in the overlays, so we looked at the weather instead.</p>
+                    <p>To test the feature, we used it to model nineteen plants in Spain, the United States, Morocco, South Africa, Chile, Israel, the United Arab Emirates, and China, with about 478,000 heliostats in all. About nine in ten of those mirrors stand where a mirror can be seen in the photograph; the rest fill in where the picture is unclear or, at one plant, where the field was still being built.</p>
+
+                    <p>We then compared the simulated output with the plants&rsquo; design output, where it has been published. Outside China, most plants came in at 83&ndash;100% of their design figures; Gemasolar&rsquo;s 102&nbsp;GWh, for example, is close to the 107&nbsp;GWh predicted by NREL&rsquo;s System Advisor Model (SAM), a detailed engineering simulation. The two exceptions, Redstone and Ashalim, have reasons of their own, explained below. The first three Chinese plants with design figures came in at 112&ndash;130%. Their fields looked right in the overlays, so we looked at the weather instead.</p>
+
+                    <h2>Better sunlight data</h2>
 
                     <p>Western China lies outside the satellite records that PVGIS uses, so for those sites it falls back on ERA5, a global weather reanalysis. ERA5 is excellent for many purposes, but over high, dusty deserts it underestimates the haze and cloud that scatter direct sunlight. At Dunhuang it gives 2,599&nbsp;kWh/m&sup2; of direct sunlight a year; a typical year built from measurements at the site, published at the SolarPACES 2023 conference, gives 1,883. That is 38% too much sun, and a power tower runs on direct sunlight alone, so its output is overstated at least as much.</p>
 
-                    <p>The fix is to scale ERA5&rsquo;s direct sunlight, month by month, to NASA&rsquo;s POWER climatology. Where both POWER and the satellite records exist, they agree within about 7%. At Dunhuang, POWER gives 2,018&nbsp;kWh/m&sup2;, much closer to the measured value. With the correction, the Chinese plants fall to 77&ndash;94% of their design figures, close to the plants elsewhere. (At Delingha, POWER may itself be about 10% low, so that plant is probably under-predicted now.) The correction applies to every Aladdin simulation that uses typical-year weather at a site where PVGIS falls back on ERA5, so solar panels and buildings in those regions benefit too.</p>
+                    <p>The fix is to scale ERA5&rsquo;s direct sunlight, month by month, to NASA&rsquo;s POWER climatology. At the sites we checked where both POWER and the satellite records exist, they agree within about 7%. At Dunhuang, POWER gives 2,018&nbsp;kWh/m&sup2;, much closer to the measured value. With the correction, the Chinese plants fall to 77&ndash;94% of their design figures, close to the plants elsewhere. (At Delingha, POWER may itself be about 10% low, so that plant is probably under-predicted now.) The correction applies to every Aladdin simulation that uses typical-year weather at a site where PVGIS falls back on ERA5, so solar panels and buildings in those regions benefit too.</p>
 
                     <div class="bt-chartcard">
                         <h3>Simulated yearly electricity as a share of design output</h3>
@@ -174,19 +186,19 @@
 
                     <h2>What the comparison does and doesn&rsquo;t tell us</h2>
 
-                    <p>A design figure is what a plant&rsquo;s builders expected it to produce. It is not a meter reading. Real power towers often fall well short of their design figures, for reasons no simulation of mirrors and sunshine would predict: Crescent Dunes in Nevada never produced more than 196&nbsp;GWh in a year against a design of 500, after a leak in its hot-salt tank, among other problems; Dunhuang produced about 200&nbsp;GWh in 2021 and 2022 against 352, because of turbine trouble; and Hami produced 103&nbsp;GWh in 2025 during overhauls. What Aladdin answers is a different question: how much should this field produce, in this weather, if the plant runs well? That is the question a student designing a plant needs answered.</p>
+                    <p>A design figure is what a plant&rsquo;s builders expected it to produce. It is not a meter reading. Real power towers often fall well short of their design figures, for reasons no simulation of mirrors and sunshine would predict: Crescent Dunes in Nevada never produced more than 196&nbsp;GWh in a year against a design of 500, after a leak in its hot-salt tank, among other problems, and Dunhuang produced about 200&nbsp;GWh in each of 2021 and 2022 against a design of 352, because of turbine trouble. What Aladdin answers is a different question: how much should this field produce, in this weather, if the plant runs well? That is the question a student designing a plant needs answered.</p>
 
-                    <p>The two plants furthest below their design are the ones we can explain. Redstone&rsquo;s field is mostly inferred, and its design figure assumes more direct sunlight than the weather data contains. Ashalim&rsquo;s model is about 8% short of mirrors, it has no storage, and its turbine is capped at 121&nbsp;MW, so the extra light at noon is wasted. At the other end, PS10 and Khi Solar One come within 1% of their design figures.</p>
+                    <p>The two plants furthest below their design figures both have clear explanations. Redstone&rsquo;s field is mostly inferred, and its design figure assumes more direct sunlight than the weather data contains. Ashalim&rsquo;s model is about 8% short of mirrors, it has no storage, and its turbine is capped at 121&nbsp;MW, so the extra light at noon is wasted. At the other end, PS10 and Khi Solar One come within 1% of their design figures.</p>
 
                     <div class="bt-tablebox">
                         <table class="bt-table">
-                            <caption>All nineteen plants. Heliostats are those in the Aladdin model; at Redstone most are inferred because the imagery shows the field under construction. Design output is from the developers or SolarPACES where published. A dash means no storage, or no published design figure.</caption>
+                            <caption>The plants used to test the feature. Heliostats are those in the Aladdin model; at Redstone most are inferred because the imagery shows the field under construction. Design output is from the developers or SolarPACES where published. A dash means no storage, or no published design figure.</caption>
                             <thead>
                                 <tr><th>Plant</th><th style="text-align:left">Country</th><th>Heliostats</th><th>Turbine (MW)</th><th>Storage (h)</th><th>Simulated (GWh/yr)</th><th>Design (GWh/yr)</th></tr>
                             </thead>
                             <tbody>
                                 <tr><td>PS10</td><td class="bt-desc">Spain</td><td>643</td><td>11</td><td>&lt;1</td><td class="bt-out">23.2</td><td>23.4</td></tr>
-                                <tr><td>PS20</td><td class="bt-desc">Spain</td><td>1,280</td><td>20</td><td>&lt;1</td><td class="bt-out">41.8</td><td>48</td></tr>
+                                <tr><td>PS20</td><td class="bt-desc">Spain</td><td>1,280</td><td>20</td><td>1</td><td class="bt-out">41.8</td><td>48</td></tr>
                                 <tr><td>Gemasolar</td><td class="bt-desc">Spain</td><td>2,626</td><td>19.9</td><td>15</td><td class="bt-out">102.3</td><td>110</td></tr>
                                 <tr><td>Crescent Dunes</td><td class="bt-desc">United States</td><td>10,376</td><td>110</td><td>10</td><td class="bt-out">433.4</td><td>500</td></tr>
                                 <tr><td>Ivanpah 1</td><td class="bt-desc">United States</td><td>53,476</td><td>126</td><td>&mdash;</td><td class="bt-out">218.6</td><td>&mdash;</td></tr>
@@ -210,16 +222,16 @@
 
                     <figure class="v2-embed">
                         <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Jinta%20Zhongguang" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame-2" width="100%" height="600px" title="Jinta Zhongguang solar power tower in Aladdin, interactive 3D model"></iframe>
-                        <figcaption>Jinta Zhongguang in Gansu, China, the last plant built for this article: 25,594 heliostats of 30&nbsp;m&sup2; around a 247&nbsp;m tower, next to photovoltaic arrays. <a href="javascript:openFullscreen('aladdin-frame-2');">View in full screen</a>.</figcaption>
+                        <figcaption>Jinta Zhongguang in Gansu, China, also built from a satellite image: 25,594 heliostats of 30&nbsp;m&sup2; around a 247&nbsp;m tower, next to photovoltaic arrays. <a href="javascript:openFullscreen('aladdin-frame-2');">View in full screen</a>.</figcaption>
                     </figure>
 
-                    <h2>Why this matters for a teaching tool</h2>
+                    <h2>What you can do with the models</h2>
 
                     <p>A student who wants to understand why heliostat fields are shaped the way they are can now open a real one instead of an idealized one. Why is Gemasolar&rsquo;s field round while Delingha&rsquo;s is square? Why does a field at 40&deg; north, like Jinta&rsquo;s, reach further north of its tower than south? Why did Ivanpah choose more than 170,000 small mirrors while Luneng Haixi chose 4,400 large ones? Each of these questions can be explored by changing the model and running the simulation again. And the weather story is a lesson of its own: a simulation is only as good as the data fed into it, and even a well-respected global dataset can be badly wrong for a particular place.</p>
 
-                    <h2>Try it yourself</h2>
+                    <p>AI can help with the redesign, too. In Aladdin, you can <a href="aladdin-solar-power-tower-gd.html">describe a heliostat layout in plain words and let generative AI draw it</a>, or <a href="aladdin-generative-design-csp.html">let a genetic algorithm search for a more efficient one</a>. A model of a real plant gives you something to measure the new design against.</p>
 
-                    <p>All nineteen plants are on the <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a> Models Map, published under the name <em>CSP</em>. To build one yourself, open the AI assistant and give it the plant&rsquo;s coordinates and what is known about it, for example: <em>&ldquo;Build the Gemasolar solar power tower from the satellite image. Its tower is at 37.5604&nbsp;N, 5.3317&nbsp;W. It has 2,650 heliostats of 120&nbsp;m&sup2;, a 140&nbsp;m tower, a 19.9&nbsp;MW turbine, and 15 hours of molten-salt storage. Then tell me its annual output.&rdquo;</em> Give the coordinates yourself: a language model&rsquo;s memory of where a plant is can be tens of kilometres off, and the tool will refuse to build a field it cannot see.</p>
+                    <p>The test plants are on the Aladdin Models Map, published under the name <em>CSP</em>, so you can start by exploring them and then build one of your own.</p>
 
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
                 </div>
