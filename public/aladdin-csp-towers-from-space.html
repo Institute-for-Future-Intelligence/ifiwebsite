@@ -112,7 +112,7 @@
                 <div class="v2-col-main">
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
 
-                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 15, 2026</span></p>
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 16, 2026</span></p>
 
                     <p>A solar power tower is one of the most striking machines on Earth: thousands of mirrors, called heliostats, turning all day to bounce sunlight onto a receiver at the top of a tower that can be taller than a 60-story building. The concentrated light heats molten salt or makes steam, and the heat drives a turbine. With a tank of hot salt, the plant keeps producing electricity long after sunset. From orbit, a power tower looks like a giant sunflower: rings of tiny specks spreading out from one point.</p>
 
@@ -120,7 +120,7 @@
 
                     <figure class="v2-embed">
                         <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Ivanpah%202" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="Ivanpah 2 solar power tower in Aladdin, interactive 3D model"></iframe>
-                        <figcaption>Ivanpah&nbsp;2 in California&rsquo;s Mojave Desert, built by the AI assistant from a satellite image: 60,468 heliostats around a 140&nbsp;m tower, feeding a 133&nbsp;MW turbine. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                        <figcaption>Ivanpah&nbsp;2 in California&rsquo;s Mojave Desert, built by the AI assistant from a satellite image: 60,223 heliostats around a 140&nbsp;m tower, feeding a 133&nbsp;MW turbine. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
                     </figure>
 
                     <h2>How to use it</h2>
@@ -155,7 +155,7 @@
 
                     <h2>From mirrors to megawatt-hours</h2>
 
-                    <p>Once the field stands, Aladdin computes, hour by hour, how much sunlight each heliostat sends to the receiver. To keep a yearly run to minutes, it simulates four months spread across the year and extrapolates the annual total from them. It accounts for the angle between the sun and each mirror, mirrors shading and blocking one another, and the light lost in the air between a mirror and a receiver that may be more than a kilometre away. Large fields are computed on the graphics card.</p>
+                    <p>Once the field stands, Aladdin computes, hour by hour, how much sunlight each heliostat sends to the receiver. A yearly run covers all twelve months: for each month it computes the optics of a representative day and applies them to every day of that month&rsquo;s weather. (Sampling only four months, as we first did, put some plants&rsquo; annual totals off by more than 10%.) It accounts for the angle between the sun and each mirror, mirrors shading and blocking one another, and the light lost in the air between a mirror and a receiver that may be more than a kilometre away. Large fields are computed on the graphics card.</p>
 
                     <p>The heat then goes through a model of the plant itself. The receiver loses part of its heat and does not start in weak light. The hot tank holds as many hours of heat as the plant&rsquo;s storage allows and the rest is spilled. The turbine is capped at its rating, cannot run below a minimum load, and needs heat to start each morning. Mirrors are not perfectly clean, are stowed in strong wind, and the plant is not available every hour of the year. One more detail turned out to matter: the two oldest plants, PS10 and PS20, make saturated steam at lower temperature, so their turbines convert heat to electricity less efficiently than the molten-salt plants do. Using the same turbine efficiency for every plant put them 15&ndash;30% above their design figures.</p>
 
@@ -165,13 +165,13 @@
 
                     <p>To test the feature, we used it to model nineteen plants in Spain, the United States, Morocco, South Africa, Chile, Israel, the United Arab Emirates, and China, with about 478,000 heliostats in all. About nine in ten of those mirrors stand where a mirror can be seen in the photograph; the rest fill in where the picture is unclear or, at one plant, where the field was still being built.</p>
 
-                    <p>We then compared the simulated output with the plants&rsquo; design output, where it has been published. Outside China, most plants came in at 83&ndash;100% of their design figures; Gemasolar&rsquo;s 102&nbsp;GWh, for example, is close to the 107&nbsp;GWh predicted by NREL&rsquo;s System Advisor Model (SAM), a detailed engineering simulation. The two exceptions, Redstone and Ashalim, have reasons of their own, explained below. The first three Chinese plants with design figures came in at 112&ndash;130%. Their fields looked right in the overlays, so we looked at the weather instead.</p>
+                    <p>We then compared the simulated output with the plants&rsquo; design output, where it has been published. Outside China, most plants came in at 79&ndash;99% of their design figures; Gemasolar&rsquo;s 99.6&nbsp;GWh, for example, is within 7% of the 107&nbsp;GWh predicted by NREL&rsquo;s System Advisor Model (SAM), a detailed engineering simulation. The two exceptions, Redstone and Ashalim, have reasons of their own, explained below. The first three Chinese plants with design figures came in at 109&ndash;133%. Their fields looked right in the overlays, so we looked at the weather instead.</p>
 
                     <h2>Better sunlight data</h2>
 
                     <p>Western China lies outside the satellite records that PVGIS uses, so for those sites it falls back on ERA5, a global weather reanalysis. ERA5 is excellent for many purposes, but over high, dusty deserts it underestimates the haze and cloud that scatter direct sunlight. At Dunhuang it gives 2,599&nbsp;kWh/m&sup2; of direct sunlight a year; a typical year built from measurements at the site, published at the SolarPACES 2023 conference, gives 1,883. That is 38% too much sun, and a power tower runs on direct sunlight alone, so its output is overstated at least as much.</p>
 
-                    <p>The fix is to scale ERA5&rsquo;s direct sunlight, month by month, to NASA&rsquo;s POWER climatology. At the sites we checked where both POWER and the satellite records exist, they agree within about 7%. At Dunhuang, POWER gives 2,018&nbsp;kWh/m&sup2;, much closer to the measured value. With the correction, the Chinese plants fall to 77&ndash;94% of their design figures, close to the plants elsewhere. (At Delingha, POWER may itself be about 10% low, so that plant is probably under-predicted now.) The correction applies to every Aladdin simulation that uses typical-year weather at a site where PVGIS falls back on ERA5, so solar panels and buildings in those regions benefit too.</p>
+                    <p>The fix is to scale ERA5&rsquo;s direct sunlight, month by month, to NASA&rsquo;s POWER climatology. At the sites we checked where both POWER and the satellite records exist, they agree within about 7%. At Dunhuang, POWER gives 2,018&nbsp;kWh/m&sup2;, much closer to the measured value. With the correction, the Chinese plants fall to 76&ndash;95% of their design figures, close to the plants elsewhere. (At Delingha, POWER may itself be about 10% low, so that plant is probably under-predicted now.) The correction applies to every Aladdin simulation that uses typical-year weather at a site where PVGIS falls back on ERA5, so solar panels and buildings in those regions benefit too.</p>
 
                     <div class="bt-chartcard">
                         <h3>Simulated yearly electricity as a share of design output</h3>
@@ -188,7 +188,9 @@
 
                     <p>A design figure is what a plant&rsquo;s builders expected it to produce. It is not a meter reading. Real power towers often fall well short of their design figures, for reasons no simulation of mirrors and sunshine would predict: Crescent Dunes in Nevada never produced more than 196&nbsp;GWh in a year against a design of 500, after a leak in its hot-salt tank, among other problems, and Dunhuang produced about 200&nbsp;GWh in each of 2021 and 2022 against a design of 352, because of turbine trouble. What Aladdin answers is a different question: how much should this field produce, in this weather, if the plant runs well? That is the question a student designing a plant needs answered.</p>
 
-                    <p>The two plants furthest below their design figures both have clear explanations. Redstone&rsquo;s field is mostly inferred, and its design figure assumes more direct sunlight than the weather data contains. Ashalim&rsquo;s model is about 8% short of mirrors, it has no storage, and its turbine is capped at 121&nbsp;MW, so the extra light at noon is wasted. At the other end, PS10 and Khi Solar One come within 1% of their design figures.</p>
+                    <p>Ivanpah is the one place where we could check the model against meter readings from a plant that has run steadily for years. Its three units report their monthly output to the U.S. Energy Information Administration. From 2017 to 2022 they generated, on average, 234, 254, and 256&nbsp;GWh a year from sunlight (not counting the electricity made from the natural gas they burn to start up each morning). Aladdin gives 249, 279, and 281&nbsp;GWh, between 6% and 10% more. In seven of the nine months from April to December, the simulation is within 10% of the measured average; January and February differ much more, because the typical year Aladdin uses happens to contain a dull January and a sunny February.</p>
+
+                    <p>The two plants furthest below their design figures both have clear explanations. Redstone&rsquo;s field is mostly inferred, and its design figure assumes more direct sunlight than the weather data contains. Ashalim&rsquo;s model is about 8% short of mirrors, it has no storage, and its turbine is capped at 121&nbsp;MW, so the extra light at noon is wasted. At the other end, Khi Solar One comes within 1% of its design figure, and Dunhuang and Jinta within 6%.</p>
 
                     <div class="bt-tablebox">
                         <table class="bt-table">
@@ -197,25 +199,25 @@
                                 <tr><th>Plant</th><th style="text-align:left">Country</th><th>Heliostats</th><th>Turbine (MW)</th><th>Storage (h)</th><th>Simulated (GWh/yr)</th><th>Design (GWh/yr)</th></tr>
                             </thead>
                             <tbody>
-                                <tr><td>PS10</td><td class="bt-desc">Spain</td><td>643</td><td>11</td><td>&lt;1</td><td class="bt-out">23.2</td><td>23.4</td></tr>
-                                <tr><td>PS20</td><td class="bt-desc">Spain</td><td>1,280</td><td>20</td><td>1</td><td class="bt-out">41.8</td><td>48</td></tr>
-                                <tr><td>Gemasolar</td><td class="bt-desc">Spain</td><td>2,626</td><td>19.9</td><td>15</td><td class="bt-out">102.3</td><td>110</td></tr>
-                                <tr><td>Crescent Dunes</td><td class="bt-desc">United States</td><td>10,376</td><td>110</td><td>10</td><td class="bt-out">433.4</td><td>500</td></tr>
-                                <tr><td>Ivanpah 1</td><td class="bt-desc">United States</td><td>53,476</td><td>126</td><td>&mdash;</td><td class="bt-out">218.6</td><td>&mdash;</td></tr>
-                                <tr><td>Ivanpah 2</td><td class="bt-desc">United States</td><td>60,468</td><td>133</td><td>&mdash;</td><td class="bt-out">266.8</td><td>&mdash;</td></tr>
-                                <tr><td>Ivanpah 3</td><td class="bt-desc">United States</td><td>60,708</td><td>133</td><td>&mdash;</td><td class="bt-out">268.8</td><td>&mdash;</td></tr>
-                                <tr><td>Noor III</td><td class="bt-desc">Morocco</td><td>7,335</td><td>150</td><td>7.5</td><td class="bt-out">414.8</td><td>500</td></tr>
-                                <tr><td>Khi Solar One</td><td class="bt-desc">South Africa</td><td>4,022</td><td>50</td><td>2</td><td class="bt-out">179.6</td><td>180</td></tr>
-                                <tr><td>Redstone</td><td class="bt-desc">South Africa</td><td>41,315</td><td>100</td><td>12</td><td class="bt-out">319.6</td><td>480</td></tr>
-                                <tr><td>Cerro Dominador</td><td class="bt-desc">Chile</td><td>10,641</td><td>110</td><td>17.5</td><td class="bt-out">693.5</td><td>&mdash;</td></tr>
-                                <tr><td>Ashalim</td><td class="bt-desc">Israel</td><td>46,364</td><td>121</td><td>&mdash;</td><td class="bt-out">240.0</td><td>320</td></tr>
-                                <tr><td>Noor Energy 1</td><td class="bt-desc">United Arab Emirates</td><td>68,607</td><td>100</td><td>15</td><td class="bt-out">442.6</td><td>&mdash;</td></tr>
-                                <tr><td>Shouhang Dunhuang</td><td class="bt-desc">China</td><td>11,759</td><td>100</td><td>11</td><td class="bt-out">324.8</td><td>351.6</td></tr>
-                                <tr><td>SUPCON Delingha</td><td class="bt-desc">China</td><td>27,135</td><td>50</td><td>7</td><td class="bt-out">113.1</td><td>146</td></tr>
-                                <tr><td>Luneng Haixi</td><td class="bt-desc">China</td><td>4,380</td><td>50</td><td>12</td><td class="bt-out">142.1</td><td>&mdash;</td></tr>
-                                <tr><td>CEEC Hami</td><td class="bt-desc">China</td><td>14,500</td><td>50</td><td>13</td><td class="bt-out">160.8</td><td>198.4</td></tr>
-                                <tr><td>PowerChina Gonghe</td><td class="bt-desc">China</td><td>26,474</td><td>50</td><td>6</td><td class="bt-out">105.9</td><td>&mdash;</td></tr>
-                                <tr><td>Jinta Zhongguang</td><td class="bt-desc">China</td><td>25,594</td><td>100</td><td>8</td><td class="bt-out">197.3</td><td>209</td></tr>
+                                <tr><td>PS10</td><td class="bt-desc">Spain</td><td>643</td><td>11</td><td>&lt;1</td><td class="bt-out">21.0</td><td>23.4</td></tr>
+                                <tr><td>PS20</td><td class="bt-desc">Spain</td><td>1,280</td><td>20</td><td>1</td><td class="bt-out">37.7</td><td>48</td></tr>
+                                <tr><td>Gemasolar</td><td class="bt-desc">Spain</td><td>2,626</td><td>19.9</td><td>15</td><td class="bt-out">99.6</td><td>110</td></tr>
+                                <tr><td>Crescent Dunes</td><td class="bt-desc">United States</td><td>10,376</td><td>110</td><td>10</td><td class="bt-out">430.3</td><td>500</td></tr>
+                                <tr><td>Ivanpah 1</td><td class="bt-desc">United States</td><td>53,500</td><td>126</td><td>&mdash;</td><td class="bt-out">248.8</td><td>&mdash;</td></tr>
+                                <tr><td>Ivanpah 2</td><td class="bt-desc">United States</td><td>60,223</td><td>133</td><td>&mdash;</td><td class="bt-out">279.2</td><td>&mdash;</td></tr>
+                                <tr><td>Ivanpah 3</td><td class="bt-desc">United States</td><td>61,069</td><td>133</td><td>&mdash;</td><td class="bt-out">281.0</td><td>&mdash;</td></tr>
+                                <tr><td>Noor III</td><td class="bt-desc">Morocco</td><td>7,335</td><td>150</td><td>7.5</td><td class="bt-out">441.7</td><td>500</td></tr>
+                                <tr><td>Khi Solar One</td><td class="bt-desc">South Africa</td><td>4,022</td><td>50</td><td>2</td><td class="bt-out">178.5</td><td>180</td></tr>
+                                <tr><td>Redstone</td><td class="bt-desc">South Africa</td><td>41,315</td><td>100</td><td>12</td><td class="bt-out">288.9</td><td>480</td></tr>
+                                <tr><td>Cerro Dominador</td><td class="bt-desc">Chile</td><td>10,641</td><td>110</td><td>17.5</td><td class="bt-out">713.8</td><td>&mdash;</td></tr>
+                                <tr><td>Ashalim</td><td class="bt-desc">Israel</td><td>46,364</td><td>121</td><td>&mdash;</td><td class="bt-out">242.5</td><td>320</td></tr>
+                                <tr><td>Noor Energy 1</td><td class="bt-desc">United Arab Emirates</td><td>68,607</td><td>100</td><td>15</td><td class="bt-out">426.3</td><td>&mdash;</td></tr>
+                                <tr><td>Shouhang Dunhuang</td><td class="bt-desc">China</td><td>11,759</td><td>100</td><td>11</td><td class="bt-out">330.5</td><td>351.6</td></tr>
+                                <tr><td>SUPCON Delingha</td><td class="bt-desc">China</td><td>27,135</td><td>50</td><td>7</td><td class="bt-out">111.1</td><td>146</td></tr>
+                                <tr><td>Luneng Haixi</td><td class="bt-desc">China</td><td>4,380</td><td>50</td><td>12</td><td class="bt-out">137.1</td><td>&mdash;</td></tr>
+                                <tr><td>CEEC Hami</td><td class="bt-desc">China</td><td>14,500</td><td>50</td><td>13</td><td class="bt-out">162.2</td><td>198.4</td></tr>
+                                <tr><td>PowerChina Gonghe</td><td class="bt-desc">China</td><td>26,474</td><td>50</td><td>6</td><td class="bt-out">104.1</td><td>&mdash;</td></tr>
+                                <tr><td>Jinta Zhongguang</td><td class="bt-desc">China</td><td>25,594</td><td>100</td><td>8</td><td class="bt-out">197.5</td><td>209</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -245,20 +247,20 @@
 
 <script>
   (function () {
-    // Simulated yearly electricity (GWh) vs design (GWh); "before" = before the ERA5 weather correction.
+    // Simulated yearly electricity (GWh, 12-month runs) vs design (GWh); "before" = on the uncorrected ERA5 weather.
     var ROWS = [
-      { plant: 'PS10', now: 23.2, design: 23.4 },
-      { plant: 'Khi Solar One', now: 179.6, design: 180 },
-      { plant: 'Jinta Zhongguang', now: 197.3, design: 209 },
-      { plant: 'Gemasolar', now: 102.3, design: 110 },
-      { plant: 'Shouhang Dunhuang', now: 324.8, design: 351.6, before: 456.1 },
-      { plant: 'PS20', now: 41.8, design: 48 },
-      { plant: 'Crescent Dunes', now: 433.4, design: 500 },
-      { plant: 'Noor III', now: 414.8, design: 500 },
-      { plant: 'CEEC Hami', now: 160.8, design: 198.4, before: 222.1 },
-      { plant: 'SUPCON Delingha', now: 113.1, design: 146, before: 186.3 },
-      { plant: 'Ashalim', now: 240.0, design: 320 },
-      { plant: 'Redstone', now: 319.6, design: 480 }
+      { plant: 'Khi Solar One', now: 178.5, design: 180 },
+      { plant: 'Jinta Zhongguang', now: 197.5, design: 209 },
+      { plant: 'Shouhang Dunhuang', now: 330.5, design: 351.6, before: 465.9 },
+      { plant: 'Gemasolar', now: 99.6, design: 110 },
+      { plant: 'PS10', now: 21.0, design: 23.4 },
+      { plant: 'Noor III', now: 441.7, design: 500 },
+      { plant: 'Crescent Dunes', now: 430.3, design: 500 },
+      { plant: 'CEEC Hami', now: 162.2, design: 198.4, before: 217.2 },
+      { plant: 'PS20', now: 37.7, design: 48 },
+      { plant: 'SUPCON Delingha', now: 111.1, design: 146, before: 190.9 },
+      { plant: 'Ashalim', now: 242.5, design: 320 },
+      { plant: 'Redstone', now: 288.9, design: 480 }
     ];
     var NOW = '#d97706', BEFORE = '#2f6fc4', INK = '#23282e', MUTED = '#6b7480', GRID = '#edece6', BAND = 'rgba(34, 139, 84, 0.10)';
     var W = 900, padL = 170, padR = 40, padT = 18, rowH = 30, lo = 0.5, hi = 1.4;

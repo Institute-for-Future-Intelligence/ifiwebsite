@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Map to Monument — Institute for Future Intelligence</title>
+    <meta name="description" content="How Aladdin's AI assistant builds 3D models of real landmarks, such as the U.S. Capitol, the White House, and the National Archives, from the building footprints, heights, and roof shapes that volunteers record in OpenStreetMap: how to use the feature, how it works, and what we learned building eight landmarks in Washington, DC.">
+
+    <style>
+        @import url("css/system.base.css");
+        @import url("css/jquery.ui.core.min.css");
+        @import url("css/jquery.ui.theme.min.css");
+        @import url("css/jquery.ui.menu.min.css");
+        @import url("css/ifi_theme.css");
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/first.css">
+    <link rel="stylesheet" type="text/css" href="css/v2-theme.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0RXQKFDN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B0RXQKFDN0');
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/collapse.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/jquery.smartmenus.js"></script>
+    <script src="js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+      function openFullscreen(id) {
+        var elem = document.getElementById(id);
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+    </script>
+
+    <style>
+        .v2-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+        .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
+        .v2-col-main ul.v2-list { padding-left: 1.5rem; margin: 0 0 1.2rem; }
+        .v2-col-main ul.v2-list li { font-size: 1.5rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .v2-col-main ul.v2-list li strong { color: var(--text); }
+        .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
+        .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.3rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
+        .v2-backlink:hover { color: var(--accent-dark); text-decoration: underline; }
+        .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
+        .v2-byline a { color: var(--accent); }
+        .v2-byline strong { color: var(--text); font-weight: 600; }
+
+        /* — table (same vocabulary as the CSP, BESTEST and bridge articles) — */
+        .bt-tablebox { overflow-x: auto; margin: 1.25rem 0 0.5rem; }
+        table.bt-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+        table.bt-table caption { caption-side: bottom; text-align: left; font-size: 1.2rem; color: var(--text-muted); padding-top: 0.5rem; }
+        table.bt-table th, table.bt-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid rgba(15, 23, 42, 0.1); text-align: left; vertical-align: top; }
+        table.bt-table th { font-weight: 650; border-bottom: 2px solid rgba(15, 23, 42, 0.25); white-space: nowrap; }
+        table.bt-table td.bt-desc { color: var(--text-muted); }
+        table.bt-table td:first-child { font-weight: 600; white-space: nowrap; }
+    </style>
+</head>
+
+<body class="html not-logged-in node-type-page page-v2">
+<script src="js/include.js"></script>
+<div id="wrapper">
+    <script>includeHeader();</script>
+    <main class="v2">
+        <header class="v2-hero" data-wordmark="DC">
+            <div class="v2-hero-inner">
+                <span class="v2-eyebrow">Aladdin</span>
+                <h1>From Map to Monument</h1>
+                <p class="v2-tagline">
+                    Ask Aladdin&rsquo;s AI assistant for a famous building, and watch it rise where it really stands, built from the footprints, heights, and roof shapes that volunteers have recorded on the world&rsquo;s open map. Then walk around it, light it, and simulate it like any other design.
+                </p>
+            </div>
+        </header>
+        <section class="v2-section is-wide" data-reveal>
+            <div class="v2-grid">
+                <div class="v2-col-main">
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 19, 2026</span></p>
+
+                    <p>Every building in <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org">OpenStreetMap</a> was traced by someone. For most buildings that is just an outline. For famous ones, volunteers often go much further: they break the building into parts, give each part its height and the height it starts at, and record the shape of each roof, the direction of each ridge, and sometimes every column. Put together, those records describe a building in three dimensions, though only in numbers.</p>
+
+                    <p>Aladdin&rsquo;s AI assistant can now turn those numbers back into a building. Ask it for a landmark, and it finds the building on the map, reads every part, and builds a 3D model of it at its real location, on top of a satellite image of the site and among the trees the map records around it. To develop the feature, we built eight landmarks in Washington, DC: the U.S. Capitol, the White House, the Supreme Court, the National Archives, the National Gallery of Art, and the Lincoln Memorial, Jefferson Memorial, and Washington Monument. This article shows how to use the feature, explains how it works, and describes what it took to make a map read like an architect.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=United%20States%20Capitol" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="The United States Capitol in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The United States Capitol, built by the AI assistant from OpenStreetMap: the dome on its two drums, the lantern and the Statue of Freedom, the Senate and House wings, the east porticos, and the west terraces. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <h2>How to use it</h2>
+
+                    <p>Open the AI assistant in <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a> and ask for the building by name, for example:</p>
+
+                    <p><em>&ldquo;Build the National Archives Building in Washington, DC where it really stands, from the mapped building footprints and heights. Show the satellite image on the ground.&rdquo;</em></p>
+
+                    <p>The assistant moves the scene to the site, looks the building up on the map, and builds it, together with the buildings that belong to it. Ask for the White House, for example, and you get the Executive Residence, the West Wing, the West Colonnade that joins them, and the guard house by the gate. If a name is ambiguous, or the building is not named on the map, give the assistant its coordinates.</p>
+
+                    <h2>How it works: the model chooses, the code builds</h2>
+
+                    <p>A language model knows a great deal about the Capitol. It can tell you that the dome is cast iron, that the statue on top is called Freedom, and that the Senate meets in the north wing. What it cannot do reliably is turn forty pieces of mapped geometry into a consistent three-dimensional building. When we first let it try, by placing one block per mapped part, it produced a pile of boxes with roofs in the wrong places, and on one run it cleared the whole scene and started again.</p>
+
+                    <p>So, as with the <a href="aladdin-csp-towers-from-space.html">solar power towers we build from satellite images</a>, the work is split. The assistant does what it is good at: it understands the request, finds the landmark on the map, and decides which of the nearby buildings belong to it. Then ordinary code takes over. It reads every mapped part (its outline, the height of its base and its top, its roof shape and roof height, the direction of its ridge) and works out what the part is. The largest block is the main building. A part standing on its roof is a drum, a dome, or a lantern. A low part in front of a wall with a gabled roof is a portico. Each part becomes the matching Aladdin element: foundations, walls, roofs, columns, domes, steps, and terraces.</p>
+
+                    <p>Because the building comes from code rather than from the model&rsquo;s judgment, the same map always gives the same building, and the result can be checked. The code also writes down what it assumed. The map gives a portico&rsquo;s width and height but never its columns, so every build reports which features were read from the map and which were inferred.</p>
+
+                    <h2>Reading a map like an architect</h2>
+
+                    <p>A map records sizes, not architecture. Our first builds of almost every landmark came out looking like office blocks, because a building without further information gets storeys and rows of windows. These are the main problems we had to solve, with the landmarks where we met them.</p>
+
+                    <ul class="v2-list">
+                        <li><strong>Monuments are not offices.</strong> The first National Gallery of Art was covered in rows of office windows, and the first Washington Monument came out as a 169-metre tower with 192 of them. The map gives these buildings a height but no number of floors. A building with mapped porticos and no floor count is now treated as a monument and gets plain stone walls. The Washington Monument has its own rule: the map tags it as an obelisk, and its shaft is built as a single steep roof that tapers to the pyramid at the top.</li>
+                        <li><strong>Columns, counted or inferred.</strong> At the Lincoln Memorial, volunteers mapped all 38 columns one by one, so the code reads them as a colonnade round the chamber. At the Jefferson Memorial, the 34 columns are untagged small circles, so the code now treats eight or more small parts with the same base and top as a set of columns. The Supreme Court is mapped as a single outline with no columns at all. What the map does record is a bay projecting from the middle of the west front, the main entrance on that bay, and the sculpture of a pediment above it. From those clues the code builds a portico of giant columns on a podium, with a flight of steps up to it. The columns are an assumption, and the build report says so.</li>
+                        <li><strong>Porticos drawn as blocks.</strong> At the National Archives and the National Gallery, each portico is mapped as a gabled block against the main building. The code turns such a block into columns on a podium under a pediment, at the mapped heights. It must also tell a portico from its neighbours. The National Gallery has gabled halls on both sides of its rotunda that look much the same on the map, so a block now counts as a portico only if its front faces open ground.</li>
+                        <li><strong>Which way the roof runs.</strong> The map records the direction of a ridge when it is not the obvious one. A portico&rsquo;s ridge runs outward, so that its pediment faces the street. When the code ignored that record, the Jefferson Memorial&rsquo;s pediment faced sideways, and so did the roof of the Capitol&rsquo;s east central portico, until we spotted it in the 3D view.</li>
+                        <li><strong>Domes and tiers.</strong> The Capitol&rsquo;s dome is mapped as a stack of rings. The code reads the stack from the bottom: a drum ringed with columns, a taller drum with pilasters and windows, the dome itself, a lantern ringed with smaller columns, and, where the building is mapped taller than its last tier, the bronze statue on top. At the National Gallery, the largest part of the building is a gallery wing, not the block under the dome; the main block is now the part the dome stands on.</li>
+                        <li><strong>A roof or a storey?</strong> The White House is mapped with a hipped roof above the main block. Read as a roof, it rose three metres straight up from the eaves and made the house look top-heavy. But the map also says how tall the roof itself is, and that leaves two metres of wall below it: an attic storey set back behind the balustrade, with a low roof on top. Reading that difference correctly made the White House look like the White House.</li>
+                        <li><strong>A bowed portico.</strong> The White House&rsquo;s south portico is mapped as a half-oval: a ground floor with a ring of columns above it rising to the roof. The code builds both, plus the balcony halfway up, which the map does not record and the build reports as an assumption. Looking closely, we found that the columns stood on the very edge of the ground floor, with their bases hanging over it, so they now stand just inside it.</li>
+                        <li><strong>What the map doesn&rsquo;t say.</strong> Some things matter for how a building looks but are rarely on the map. Steps are built only where the map records a flight, such as the 16-metre flight up to the National Gallery&rsquo;s south portico from the Mall. A colour is used only when it is mapped or comes from a published source; that is how the National Gallery&rsquo;s walls came to be pink Tennessee marble. Window frames on these landmarks are painted white, with six-over-six panes.</li>
+                        <li><strong>Words in stone.</strong> Aladdin can letter a wall, so a building can carry the words actually carved on it. The National Archives bears three inscriptions, one on each of three sides, and the model reproduces them from the Archives&rsquo; own description of the building. We never letter a name that the building does not carry: the Archives is not carved with the words &ldquo;National Archives,&rdquo; so the model is not either.</li>
+                    </ul>
+
+                    <p>As with the power towers, each rule had to be checked against every landmark built before it, because a rule that rescues one building can spoil another. One example: the lower stages at the two ends of the National Archives are mapped as U-shaped pieces that wrap around the main block, and the first rule written for them also matched the curved south portico of the White House, which came out squared off under a pediment. No unit test caught it; rebuilding the White House did. After every change, the earlier landmarks are rebuilt through the assistant and compared.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=National%20Archives" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame-2" width="100%" height="600px" title="The National Archives Building in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The National Archives Building, with its porticos, the mapped flight of steps up to the south portico, the colonnades along its sides, and the three inscriptions carved around it. <a href="javascript:openFullscreen('aladdin-frame-2');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <h2>The eight landmarks</h2>
+
+                    <p>The table lists what the map gave us for each landmark, and what the code had to supply. Everything in the right-hand column is reported in the build as an assumption.</p>
+
+                    <div class="bt-tablebox">
+                        <table class="bt-table">
+                            <caption>The Washington, DC landmarks built by Aladdin&rsquo;s AI assistant from OpenStreetMap. All are on the Aladdin Models Map under the name <em>Landmark</em>.</caption>
+                            <thead>
+                                <tr><th>Landmark</th><th>What the map records</th><th>What the code supplies</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>United States Capitol</td><td class="bt-desc">The central block, the wings, the porticos as stair blocks and gabled roofs, the dome as a stack of rings, the terraces&rsquo; retaining walls and steps</td><td class="bt-desc">The columns of the porticos and drums, the skylight blocks on the wings, the statue as a plain figure</td></tr>
+                                <tr><td>White House</td><td class="bt-desc">The residence, the north and bowed south porticos, the attic storey and its roof, the West Wing and Oval Office, the West Colonnade</td><td class="bt-desc">The columns, the balcony on the south portico</td></tr>
+                                <tr><td>Supreme Court</td><td class="bt-desc">One outline with the projecting west bay, the main entrance, the pediment sculpture, the plaza walls, and the steps</td><td class="bt-desc">The portico of giant columns, its podium and second row, the temple roof</td></tr>
+                                <tr><td>National Archives</td><td class="bt-desc">The main block, the attic, the lower stages at each end, the porticos as gabled blocks, the south steps</td><td class="bt-desc">The columns of the porticos and side colonnades; the inscriptions come from the Archives&rsquo; own description</td></tr>
+                                <tr><td>National Gallery of Art</td><td class="bt-desc">The West Building in sixteen parts with heights: the rotunda block and its dome, the galleries, the skylit halls, the pavilions, the porticos, the south steps</td><td class="bt-desc">The columns of the porticos; the pink marble comes from a published source</td></tr>
+                                <tr><td>Lincoln Memorial</td><td class="bt-desc">All 38 columns, the platform, the chamber, the attic, and the skylights</td><td class="bt-desc">The parapet that hides the skylights</td></tr>
+                                <tr><td>Jefferson Memorial</td><td class="bt-desc">The rotunda wall, 34 columns as small circles, the portico, the platform</td><td class="bt-desc">The shape of the dome&rsquo;s profile</td></tr>
+                                <tr><td>Washington Monument</td><td class="bt-desc">The base, the height, and the height of the pyramid on top</td><td class="bt-desc">The taper of the shaft (the map does not record the width at the top)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>What the models are, and are not</h2>
+
+                    <p>These are models of the exterior of each building, at the right place, size, and height, with the features that give each one its character: porticos, columns, pediments, domes, terraces, and steps. They are not surveys. Columns are evenly spaced where the map does not place them; a dome is a smooth shape where the real one has ribs and rings; carving is left out; and there are no interiors. Some buildings are still beyond the rules: the National Gallery&rsquo;s triangular East Building, designed by I.&nbsp;M.&nbsp;Pei, needs a rule of its own, so we built only the West Building for now. And the quality of every model depends on the map. Where volunteers have recorded a building in detail, the model can be detailed too; where the map has only an outline, the code can add only what it can safely infer from that outline.</p>
+
+                    <p>The reviews that improved these models came from looking at them closely, often from a single screenshot: a teal stripe under a pediment, a column that seemed to float, window frames that were black when they should be white. Each such observation became a rule in the code, and every landmark built after it benefits.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=The%20White%20House" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame-3" width="100%" height="600px" title="The White House in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The White House, with the West Wing and the West Colonnade, built from the map&rsquo;s 3D parts. <a href="javascript:openFullscreen('aladdin-frame-3');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <h2>What you can do with the models</h2>
+
+                    <p>A model of a real building is a model like any other in Aladdin. You can set the date and time and watch the shadows of the Capitol&rsquo;s dome sweep across its terraces, measure how much sunlight falls on the roofs of the National Gallery, or ask the assistant how much solar power the White House&rsquo;s roofs could produce. A class studying classical architecture can compare the Lincoln and Jefferson Memorials side by side: one rectangular, one round, both ringed with columns. And anyone curious about how maps are made can see, in the build report, exactly what volunteers have recorded about a building and what they have left out, and perhaps go and add it.</p>
+
+                    <p>The eight landmarks are on the Aladdin Models Map, published under the name <em>Landmark</em>, so you can start by exploring them and then ask the assistant for a landmark of your own.</p>
+
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>includeFooter();</script>
+</div>
+<script src="js/v2.js"></script>
+<script src="js/bootstrap.js"></script>
+</body>
+</html>
