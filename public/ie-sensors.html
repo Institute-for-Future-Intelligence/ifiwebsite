@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Can a Thermal Camera Measure Besides Temperature? Virtual Sensors in Infrared Explorer — Institute for Future Intelligence</title>
+    <meta name="description" content="The thirteen virtual sensors of Infrared Explorer: what each one reads and what it is for, in one table, and then at work on four experiments: ice melting in a dish of water, a pan heating on a stove, hot water cooling in a water bath, and a metal ruler beside a wooden one.">
+
+    <style>
+        @import url("css/system.base.css");
+        @import url("css/jquery.ui.core.min.css");
+        @import url("css/jquery.ui.theme.min.css");
+        @import url("css/jquery.ui.menu.min.css");
+        @import url("css/ifi_theme.css");
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/first.css">
+    <link rel="stylesheet" type="text/css" href="css/v2-theme.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0RXQKFDN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B0RXQKFDN0');
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/collapse.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/jquery.smartmenus.js"></script>
+    <script src="js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="js/main.js"></script>
+
+    <!--
+        DRAFT (2026-12-22). Not linked from ie.html.
+        - A value inside <mark class="v2-draft"> was assumed for the test and has to be measured or confirmed
+          (the pan's mass, material and diameter; the ruler's material and cross-section). The numbers
+          that follow from it are marked too.
+        - The figures are test screenshots from a local build. In the published article they become embedded
+          recordings (figure.v2-embed, as in ie-analysis.html) once the sensors are on ie.intofuture.org and
+          each recording has its sensors pinned in its opening view.
+    -->
+
+    <style>
+        .v2-col-main { min-width: 0; }
+        .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
+        .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
+        .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
+        .v2-backlink:hover { color: var(--accent-dark); text-decoration: underline; }
+        .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
+        .v2-byline a { color: var(--accent); }
+        .v2-byline strong { color: var(--text); font-weight: 600; }
+
+        /* A value that was assumed for the draft and is still to be measured. */
+        mark.v2-draft { padding: 0 0.25em; border-radius: 0.3em; background: #fde68a; color: inherit; }
+
+        /* How a virtual sensor works: five steps in a row, each handing its result to the next. */
+        .v2-col-main figure.v2-flow { max-width: 1080px; margin: 2rem auto 2.4rem; padding: 0; }
+        .v2-flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6rem; }
+        .v2-col-main .v2-flow ol li { position: relative; margin: 0; padding: 1.1rem 1.1rem 1.2rem; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.95rem; background: #fff; box-shadow: 0 10px 24px -22px rgba(30, 30, 90, 0.7); }
+        .v2-flow li + li::before { content: '\2192'; position: absolute; left: -1.6rem; top: 50%; width: 1.6rem; text-align: center; transform: translateY(-50%); font-size: 1.5rem; color: var(--accent); }
+        .v2-flow-step { display: block; font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+        .v2-flow-name { display: block; margin: 0.15rem 0 0.5rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text); }
+        .v2-flow-what { display: block; font-size: 1.15rem; line-height: 1.45; color: var(--text-muted); }
+        .v2-flow-eg { display: block; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed rgba(99, 102, 241, 0.3); font-size: 1.1rem; line-height: 1.4; color: var(--text); }
+        .v2-col-main .v2-flow ol li.is-result { border-color: transparent; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); }
+        .v2-flow li.is-result .v2-flow-step, .v2-flow li.is-result .v2-flow-name, .v2-flow li.is-result .v2-flow-what, .v2-flow li.is-result .v2-flow-eg { color: #fff; }
+        .v2-flow li.is-result .v2-flow-eg { border-top-color: rgba(255, 255, 255, 0.5); }
+        .v2-col-main figure.v2-flow figcaption { margin: 1.1rem 0 0; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 4px solid var(--accent); font-size: 1.22rem; line-height: 1.55; color: var(--text-muted); }
+        .v2-col-main figure.v2-flow figcaption strong { color: var(--text); }
+        @media (max-width: 900px) {
+            .v2-flow ol { grid-template-columns: 1fr; }
+            .v2-flow li + li::before { content: '\2193'; left: 50%; top: -1.6rem; width: auto; height: 1.6rem; line-height: 1.6rem; transform: translateX(-50%); }
+        }
+
+        /* The sensors at a glance: a row for each, grouped by the shape you draw. */
+        .v2-table-wrap { overflow-x: auto; margin: 1.6rem 0 1.8rem; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.95rem; background: #fff; box-shadow: 0 10px 24px -22px rgba(30, 30, 90, 0.7); }
+        .v2-table { width: 100%; margin: 0; border-collapse: collapse; }
+        .v2-table th, .v2-table td { padding: 0.9rem 1.3rem; text-align: left; vertical-align: top; font-size: 1.3rem; line-height: 1.5; color: var(--text-muted); border: 0; border-bottom: 1px solid rgba(15, 23, 42, 0.08); background: none; }
+        .v2-table thead th { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); background: var(--surface-raised); }
+        .v2-table tr.v2-sensors-group th { padding: 0.55rem 1.3rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); }
+        .v2-table td:first-child { width: 20%; }
+        .v2-table td:nth-child(2) { width: 38%; }
+        .v2-table tbody tr:last-child td { border-bottom: 0; }
+        .v2-sensor-name { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: var(--text); }
+        .v2-sensor-shape { display: block; margin-top: 0.1rem; font-size: 1.12rem; line-height: 1.4; }
+        .v2-sensor-asks { display: block; margin-top: 0.45rem; }
+        .v2-sensor-asks a, .v2-sensor-asks span { display: block; padding-left: 1.5rem; text-indent: -1.5rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+        .v2-sensor-asks a { color: var(--accent); }
+        .v2-sensor-asks a + a { margin-top: 0.2rem; }
+        .v2-sensor-asks a::before, .v2-sensor-asks span::before { content: '\2192\00a0'; }
+        .v2-sensor-asks a:hover, .v2-sensor-asks a:focus-visible { color: var(--accent-dark); text-decoration: underline; }
+        @media (max-width: 760px) {
+            .v2-table thead { display: none; }
+            .v2-table, .v2-table tbody, .v2-table tr, .v2-table td, .v2-table tr.v2-sensors-group th { display: block; width: auto; }
+            .v2-table td:first-child, .v2-table td:nth-child(2) { width: auto; }
+            .v2-table td { padding: 0.25rem 1.1rem; border-bottom: 0; }
+            .v2-table td:first-child { padding-top: 0.9rem; }
+            .v2-table td:last-child { padding-bottom: 0.9rem; border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
+            .v2-table tbody tr:last-child td:last-child { border-bottom: 0; }
+        }
+
+        /* An experiment: a rule to part it from the one before, and its number in a pill over the heading. */
+        .v2-col-main h2.v2-exp { margin: 4.5rem 0 1.2rem; padding-top: 2.8rem; border-top: 1px solid var(--border); clear: both; scroll-margin-top: 8rem; }
+        .v2-exp-num { display: block; width: -moz-fit-content; width: fit-content; margin: 0 0 1rem; padding: 0.4rem 1.1rem; border-radius: 999px; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); }
+
+        /* A sensor, inside the section of its experiment: its icon, its name, and the question it answers. */
+        .v2-tool { display: flex; align-items: center; gap: 1.2rem; margin: 3.6rem 0 1.5rem; clear: both; scroll-margin-top: 8rem; }
+        .v2-tool-icon { flex: none; width: 4.6rem; height: 4.6rem; display: grid; place-items: center; border-radius: 1.1rem; font-size: 2rem; color: #fff; background: linear-gradient(135deg, #6366f1, #0ea5e9); box-shadow: 0 12px 22px -14px rgba(79, 70, 229, 0.9); }
+        .v2-col-main .v2-tool h3 { font-size: 1.9rem; margin: 0; }
+        .v2-col-main .v2-tool p.v2-question { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.35; font-weight: 600; color: var(--accent); margin: 0.25rem 0 0; }
+
+        /* Figures: a screenshot of the whole window, narrower than the column and centered. */
+        .v2-col-main figure.v2-screenshot { max-width: 960px; margin: 1.8rem auto 2.3rem; }
+        .v2-col-main figure.v2-screenshot img { display: block; width: 100%; height: auto; border-radius: 0.7rem 0.7rem 0 0; }
+        .v2-col-main figure.v2-screenshot figcaption { margin: 0; padding: 1.05rem 1.3rem 1.15rem; font-size: 1.22rem; line-height: 1.55; color: var(--text-muted); background: linear-gradient(160deg, rgba(99, 102, 241, 0.07), rgba(14, 165, 233, 0.04)); border: 1px solid rgba(99, 102, 241, 0.16); border-top: none; border-radius: 0 0 0.7rem 0.7rem; border-left: 4px solid var(--accent); text-align: left; }
+        .v2-col-main figure.v2-screenshot figcaption strong { color: var(--text); }
+        .v2-col-main figure.v2-screenshot figcaption a { color: var(--accent); }
+
+        /* Points in a row, as cards. */
+        .v2-features { list-style: none; margin: 1.6rem 0 1.9rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 0.9rem 1rem; }
+        .v2-features li { display: flex; gap: 0.95rem; align-items: flex-start; margin: 0; padding: 1.15rem 1.25rem; border: 1px solid rgba(99, 102, 241, 0.16); border-radius: 0.95rem; background: linear-gradient(160deg, rgba(99, 102, 241, 0.055), rgba(14, 165, 233, 0.03)); }
+        .v2-feature-icon { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: 0.7rem; color: #fff; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; background: linear-gradient(135deg, #6366f1, #0ea5e9); box-shadow: 0 8px 18px -12px rgba(79, 70, 229, 0.9); }
+        .v2-feature-body { font-size: 1.3rem; line-height: 1.5; color: var(--text-muted); }
+        .v2-feature-body strong { color: var(--text); font-weight: 700; }
+
+        /* A point to take away. */
+        .v2-callout { margin: 1.5rem 0 1.9rem; padding: 1.35rem 1.6rem; border-left: 4px solid var(--accent); border-radius: 0 0.8rem 0.8rem 0; background: rgba(99, 102, 241, 0.07); }
+        .v2-col-main .v2-callout p { margin: 0; font-size: 1.4rem; line-height: 1.5; }
+
+        /* A formula on a line of its own. */
+        .v2-col-main p.v2-eq { max-width: 44rem; margin: 0.2rem auto 1.6rem; padding: 1.1rem 1.5rem 1.3rem; text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; line-height: 1.4; letter-spacing: 0.02em; color: var(--text); background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.16); border-radius: 0.9rem; }
+
+        /* The link out, at the end. */
+        .v2-cta { margin: 1.2rem 0 2.4rem; padding: 1.3rem 1.5rem; text-align: center; border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.9rem; background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06)); }
+        .v2-cta a { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+        .v2-cta a:hover { color: var(--accent); text-decoration: underline; }
+        .v2-cta a::before { content: '\25B6'; font-size: 1rem; color: var(--accent); }
+    </style>
+</head>
+
+<body class="html not-logged-in node-type-page page-v2">
+<script src="js/include.js"></script>
+<div id="wrapper">
+
+    <script>includeHeader();</script>
+
+    <main class="v2">
+
+        <header class="v2-hero" data-wordmark="MEASURE">
+            <div class="v2-hero-inner">
+                <span class="v2-eyebrow">Infrared Explorer</span>
+                <h1>What Can a Thermal Camera Measure Besides Temperature?</h1>
+                <p class="v2-tagline">
+                    Virtual sensors turn the pixels of a thermal picture into quantities
+                    that no thermometer reads: a difference, a rate, an area, a position,
+                    a power in watts
+                </p>
+            </div>
+        </header>
+
+        <section class="v2-section is-wide" data-reveal>
+            <div class="v2-grid">
+                <div class="v2-col-main">
+                    <a class="v2-backlink" href="ie.html">&larr; Back to Infrared Explorer</a>
+                    <p class="v2-byline">By <strong>Xiaotong Ding</strong> <a href="mailto:xiaotong@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 22, 2026</span></p>
+
+                    <p>
+                        A thermal camera is often called a thermometer that takes pictures. It
+                        is closer to thousands of thermometers side by side: the small camera
+                        that clips to a phone has 19,200 pixels, and each of them measures a
+                        temperature in every frame.
+                        <a href="ie-from-sensing-to-imaging.html">From Sensing to Imaging: The Power of Many</a>
+                        describes what is gained when one sensor becomes many: a picture. This
+                        article goes one step back the other way. Once you have the picture,
+                        you can put its pixels together again into a single reading, and it
+                        does not have to be a temperature.
+                    </p>
+                    <p>
+                        One thermometer tells you how hot one place is. Many thermometers read
+                        together can tell you how much hotter one place is than another, how
+                        fast a pan is heating, how large the part of a dish below 5&nbsp;&deg;C
+                        is, where the hottest point is right now, and how many watts are
+                        going in. In a laboratory each of these needs its own instrument. In
+                        Infrared Explorer (IE) each is a <strong>virtual sensor</strong>: you
+                        place it on the picture as you would place a thermometer, and it takes
+                        its reading in every frame and plots it against time.
+                    </p>
+                    <p>
+                        The simplest virtual sensor is the thermometer itself, which reads
+                        the temperature of a point or of an area. IE has thirteen in all.
+                        This article first lists them, with what each one reads and what it
+                        is for, and then puts them to work on four experiments with everyday
+                        things: ice melting in a dish of water, a pan heating on a stove, hot
+                        water cooling, and a metal ruler beside a wooden one.
+                    </p>
+
+                    <figure class="v2-flow">
+                        <ol>
+                            <li>
+                                <span class="v2-flow-step">Step 1</span>
+                                <span class="v2-flow-name">Pixels</span>
+                                <span class="v2-flow-what">The camera measures a temperature at every pixel of every frame.</span>
+                                <span class="v2-flow-eg">A pan on a stove, seen from above</span>
+                            </li>
+                            <li>
+                                <span class="v2-flow-step">Step 2</span>
+                                <span class="v2-flow-name">Shape</span>
+                                <span class="v2-flow-what">You draw a point, a line, or an area. The sensor takes the pixels under it.</span>
+                                <span class="v2-flow-eg">An ellipse over the pan</span>
+                            </li>
+                            <li>
+                                <span class="v2-flow-step">Step 3</span>
+                                <span class="v2-flow-name">Reading</span>
+                                <span class="v2-flow-what">It makes one number of them: a mean, a difference, a slope, a count, a position.</span>
+                                <span class="v2-flow-eg">The mean temperature of the pan</span>
+                            </li>
+                            <li>
+                                <span class="v2-flow-step">Step 4</span>
+                                <span class="v2-flow-name">Law</span>
+                                <span class="v2-flow-what">It adds what the picture cannot know: the clock, a length scale, a number you type in.</span>
+                                <span class="v2-flow-eg">How fast the mean rises, times the pan&rsquo;s mass and specific heat</span>
+                            </li>
+                            <li class="is-result">
+                                <span class="v2-flow-step">Result</span>
+                                <span class="v2-flow-name">A quantity</span>
+                                <span class="v2-flow-what">A number with a unit, in every frame, and a graph of it against time.</span>
+                                <span class="v2-flow-eg">The power going into the pan, in watts</span>
+                            </li>
+                        </ol>
+                        <figcaption><strong>Figure 1:</strong> How a virtual sensor works. Every sensor follows these steps. Under each step is what it means for one of them, the calorimeter sensor.</figcaption>
+                    </figure>
+
+                    <h2 class="v2-exp" id="sensors">The sensors at a glance</h2>
+                    <p>
+                        The table groups the thirteen sensors by the shape you draw on the
+                        picture: a point, a line, or an area. Under the name of each is what
+                        you give it. The last column says what the sensor is for and, after
+                        the arrow, the question it answers in this article. Pick a question
+                        to jump to it.
+                    </p>
+
+                    <div class="v2-table-wrap">
+                        <table class="v2-table">
+                            <thead>
+                                <tr><th scope="col">Sensor</th><th scope="col">What it reads</th><th scope="col">What it is for</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="v2-sensors-group"><th colspan="3" scope="colgroup">Points</th></tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Thermometer</span><span class="v2-sensor-shape">a point, or an area</span></td>
+                                    <td><i>T</i>, the temperature of a point or the mean of an area, and d<i>T</i>/d<i>t</i>, how fast it changes. Over an area also &sigma;, how uneven the area is; <i>T</i><sub>min</sub> and <i>T</i><sub>max</sub>, its coldest and hottest points; and <i>T</i><sub>50</sub> and &Delta;<i>T</i><sub>90</sub>, how its temperatures are spread.</td>
+                                    <td>How one place warms or cools, and how even an area is.<span class="v2-sensor-asks"><a href="#spread">When have two things reached equilibrium?</a><a href="#rate">How fast is it heating, and when was the burner turned off?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Differential thermometer</span><span class="v2-sensor-shape">two or more probes, each a point or an area</span></td>
+                                    <td>&Delta;<i>T</i>, how much warmer each probe is than the reference probe, A.</td>
+                                    <td>What drives heat from one place to another. The camera&rsquo;s own wobble is the same at every probe and cancels.<span class="v2-sensor-asks"><a href="#differential">What is the hot water cooling toward?</a><a href="#wobble">Can a camera that wobbles by 0.3&nbsp;&deg;C measure a change of 1&nbsp;&deg;C?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Emissivity sensor</span><span class="v2-sensor-shape">two points</span></td>
+                                    <td>&epsilon;, the emissivity of a surface, from a patch of known emissivity beside it.</td>
+                                    <td>A bare surface, such as metal, that reads colder than it is.<span class="v2-sensor-asks"><a href="#try">Not used in this article</a></span></td>
+                                </tr>
+                                <tr class="v2-sensors-group"><th colspan="3" scope="colgroup">Lines</th></tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Thermoruler</span><span class="v2-sensor-shape">a line</span></td>
+                                    <td>T(r), the temperature along the line in the frame on screen, and d<i>T</i>/d<i>x</i>, its mean slope.</td>
+                                    <td>How heat spreads along a thing. A slope that stops changing is a steady state.<span class="v2-sensor-asks"><a href="#conduction">How fast does cold travel along a ruler?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Thermoprotractor</span><span class="v2-sensor-shape">an arc or a circle</span></td>
+                                    <td>T(&theta;), the temperature around the arc in the frame on screen; &Delta;<i>T</i>, the hottest place on the arc minus the coldest; and &theta;, the angle of the hottest place.</td>
+                                    <td>Whether something round is heated evenly, and which side is hotter.<span class="v2-sensor-asks"><a href="#protractor">Which side of the pan is hotter, and by how much?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Front sensor</span><span class="v2-sensor-shape">a line, and a temperature</span></td>
+                                    <td><i>x</i>, how far along the line the temperature crosses the set value, and <i>v</i>, how fast that place moves.</td>
+                                    <td>An edge that travels: ice melting back, heat or cold spreading along a rod.<span class="v2-sensor-asks"><a href="#fronts">Which edge of the ice retreats?</a><a href="#conduction">How fast does cold travel along a ruler?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Width sensor</span><span class="v2-sensor-shape">a line</span></td>
+                                    <td><i>w</i>, the width of a warm or a cold spot at half its height, and &Delta;<i>T</i>, the height of the spot over its surroundings.</td>
+                                    <td>How wide a spot is, and whether it is shrinking or spreading.<span class="v2-sensor-asks"><a href="#fronts">Which edge of the ice retreats?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Length scale</span><span class="v2-sensor-shape">a line, and its real length</span></td>
+                                    <td>No reading of its own. It tells the picture how long a centimeter is.</td>
+                                    <td>With it the other sensors read lengths in centimeters, areas in cm&sup2;, and heat flow in W/m&sup2;.<span class="v2-sensor-asks"><a href="#isotherm-area">How much ice is left?</a></span></td>
+                                </tr>
+                                <tr class="v2-sensors-group"><th colspan="3" scope="colgroup">Areas</th></tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Isotherm area sensor</span><span class="v2-sensor-shape">an area, and a temperature</span></td>
+                                    <td><i>A</i>, the part of the area that is colder (or hotter) than the set temperature, as a percentage or in cm&sup2;.</td>
+                                    <td>Something that shrinks or grows: ice melting, a wet patch drying, a heated zone spreading.<span class="v2-sensor-asks"><a href="#isotherm-area">How much ice is left?</a><a href="#hot-spot">Where is the hottest point, and how fast does the heat spread?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Hot-spot tracker</span><span class="v2-sensor-shape">an area</span></td>
+                                    <td><i>T</i>, the temperature of the hottest (or the coldest) spot in the area; <i>x</i> and <i>y</i>, where the spot is; and <i>v</i>, how fast it moves.</td>
+                                    <td>Where a thing is hottest or coldest, and where that spot goes.<span class="v2-sensor-asks"><a href="#coldest-point">Does melting ice stay at one temperature, and in one place?</a><a href="#hot-spot">Where is the hottest point, and how fast does the heat spread?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Heat flow arrow</span><span class="v2-sensor-shape">a small area, and a thermal conductivity</span></td>
+                                    <td>|&nabla;<i>T</i>|, how steeply the temperature falls across the area, and &theta;, in which direction. With the conductivity, <i>q</i>, the heat conducted, in W/m&sup2;.</td>
+                                    <td>Which way heat runs through a thing, and how much of it.<span class="v2-sensor-asks"><a href="#conduction">How fast does cold travel along a ruler?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Calorimeter sensor</span><span class="v2-sensor-shape">an area, a mass, and a specific heat</span></td>
+                                    <td><i>Q</i>, the heat taken in since the first frame, in joules, and <i>P</i>, the power, in watts.</td>
+                                    <td>Energy from a temperature curve: the power of a heater, the heat a thing takes in or gives up.<span class="v2-sensor-asks"><a href="#calorimeter">How many watts go into the pan, and how many leave it?</a></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="v2-sensor-name">Heat loss sensor</span><span class="v2-sensor-shape">an area, an emissivity, and a room temperature</span></td>
+                                    <td><i>q</i>, what a surface gives off by radiation and by convection, in W/m&sup2;, and with a length scale <i>P</i>, in watts.</td>
+                                    <td>What a warm surface loses to the room.<span class="v2-sensor-asks"><a href="#calorimeter">How many watts go into the pan, and how many leave it?</a></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        Two of these readings, T(r) and T(&theta;), are graphs of the frame on
+                        screen. Every other reading is one number in each frame, with a graph
+                        of it against time. A sensor with several readings shows one of them
+                        on its label: right-click the sensor and open <strong>Reading</strong>
+                        to pick which.
+                    </p>
+
+                    <h2 class="v2-exp" id="experiment-1"><span class="v2-exp-num">Experiment 1</span>Ice melting in a dish of water</h2>
+                    <p>
+                        A small dish of ice from the freezer stands in a larger dish of water,
+                        and the camera looks straight down for about 90 minutes while the ice
+                        melts
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6">recording</a>).
+                        A thermometer over the ice dish draws a curve with a jump, something
+                        like a plateau a few degrees above zero, and a climb. From its shape
+                        you would say that the ice was gone by about 55 minutes. The sensors
+                        in this section measure what that curve leaves to the eye: how much
+                        ice there is, where it is, and when the last of it is gone.
+                    </p>
+
+                    <div class="v2-tool" id="isotherm-area">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-pie-chart"></i></span>
+                        <div>
+                            <h3>Isotherm area sensor, with a length scale</h3>
+                            <p class="v2-question">How much ice is left?</p>
+                        </div>
+                    </div>
+                    <p>
+                        An <strong>isotherm area sensor</strong> is a region with a temperature
+                        set on it. In every frame it counts the pixels of the region that are
+                        colder (or hotter) than that temperature and reports them as a share
+                        of the region. I drew it as an ellipse on the rim of the ice dish and
+                        set it to &ldquo;colder than 5&nbsp;&deg;C.&rdquo; Its label carries
+                        that condition after the reading: (T&nbsp;&lt;&nbsp;5&nbsp;&deg;C).
+                    </p>
+                    <p>
+                        A share is a percentage. To get square centimeters the picture needs a
+                        <strong>length scale</strong>: a line that you lay over something whose
+                        size you know and label with its length. It has its own key in the
+                        toolbar. Here it lies under the ice dish and is as long as the dish
+                        is wide, 9&nbsp;cm. From then on every sensor that reads a length or an area reports it in
+                        centimeters.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-ice-area.png" alt="The analyzer 30 minutes into the recording of ice in a dish of water, with the color scale locked from 3 to 25 degrees. A dashed ellipse lies on the rim of the ice dish; inside it, the part of the picture colder than 5 degrees is hatched and lies against the left side of the dish, and its label reads S1, A 24.3 square centimeters, T less than 5 degrees. A length scale under the dish, as long as the dish is wide, is labeled 9 cm. A dashed rectangle surrounds both dishes; a cross-hair in the middle of the hatched part marks the cold spot, and its label reads S2, T 1.8 degrees. Each of the four graphs has an orange line at 30 minutes, the frame on screen, and a gray line at 52:30, where the pointer is, with the sensor's reading at that moment. Top left graph, T(t), Temperature over time: the coldest point jumps from about minus 12 degrees to a few degrees above zero in the first two minutes, stays between about 0 and 3 degrees until about 50 minutes, reads 4.5 degrees at 52:30 and rises to about 17 degrees. Top right graph, x, Position, to the right of the center: from 0 at five minutes down a nearly straight line to minus 3.56 centimeters at 52:30, where it turns and goes back toward zero. Bottom left graph, A, Area colder than 5 degrees: it falls steadily from 63 square centimeters to 0.4 at 52:30, then stays at zero. Bottom right graph, y, Position, above the center: near zero for the first half hour, then up to 1.68 centimeters at 52:30, then down again.">
+                        <figcaption><strong>Figure 2:</strong> Two sensors over the ice dish, 30 minutes into the recording, and a length scale under the dish. S1, the ellipse, is the isotherm area sensor: the hatched part is what it counts, the pixels colder than 5&nbsp;&deg;C. S2, the rectangle, is the hot-spot tracker, and the cross-hair is the cold spot it found. Left: the temperature of the coldest point (top) and the area colder than 5&nbsp;&deg;C (bottom). Right: where the cold spot is, to the right of (x) and above (y) the center of the rectangle. In each graph the orange line is the frame on screen, and the gray line is the pointer, at 52:30, with what the sensor read at that moment.</figcaption>
+                    </figure>
+
+                    <p>
+                        The lower left graph of Figure 2 is the answer. The cold area starts at
+                        63&nbsp;cm&sup2;, which is the whole dish, shrinks steadily,
+                        and reaches zero at 54 minutes. &ldquo;About 55 minutes&rdquo; was a
+                        judgment made from the shape of a curve. This is a number read off a
+                        graph, and anyone who repeats the measurement gets the same one.
+                    </p>
+                    <p>
+                        Two cautions. The sensor measures the cold part of the surface, not
+                        the mass of the ice: a thin sheet of ice and a thick block of the same
+                        outline read the same. And 5&nbsp;&deg;C is my choice. Ice melts at
+                        0&nbsp;&deg;C, but a pixel at the edge of the ice sees ice and water
+                        together, and the absolute reading of a thermal camera can be off by a
+                        few degrees, so the threshold has to sit a little above zero. A
+                        different threshold gives a different area.
+                    </p>
+
+                    <div class="v2-tool" id="coldest-point">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-crosshairs"></i></span>
+                        <div>
+                            <h3>Hot-spot tracker, set to the coldest point</h3>
+                            <p class="v2-question">Does melting ice stay at one temperature, and in one place?</p>
+                        </div>
+                    </div>
+                    <p>
+                        Melting ice takes in heat without getting warmer. A thermometer over
+                        the whole ice dish does not quite show that. It averages the ice
+                        together with the meltwater around it, and as the ice shrinks the
+                        average creeps up: between minute 5 and minute 45 it rises from 3.8 to
+                        9.7&nbsp;&deg;C. A curve that climbs by six degrees is not a plateau,
+                        and what it describes is the dish as a whole, not the ice.
+                    </p>
+                    <p>
+                        A <strong>hot-spot tracker</strong> follows the hottest point of a
+                        region, or, if you choose Coldest Point in its menu, the coldest. It
+                        reads the temperature of that point and where it is. Over the same
+                        forty minutes it reads 1.8 &plusmn;
+                        0.9&nbsp;&deg;C (upper left graph of Figure 2). Then, as the cold area
+                        reaches zero, it leaves the plateau: 4.5&nbsp;&deg;C at 52:30, above
+                        8&nbsp;&deg;C at 54 minutes, and on up to 17.
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>Measure the ice and not the dish, and the plateau is flat.</strong>
+                            It is at 1.8&nbsp;&deg;C and not at 0 because of the camera&rsquo;s
+                            absolute accuracy, and the &plusmn;0.9&nbsp;&deg;C around it is the
+                            wobble of the camera recalibrating itself, which
+                            <a href="#wobble">Experiment 4</a> shows how to cancel.
+                        </p>
+                    </div>
+
+                    <p>
+                        The tracker also says where the cold spot is: x and y, measured from
+                        the center of its region (the two graphs on the right of Figure 2). Melting ice has
+                        no single coldest point, because its whole surface is at one
+                        temperature. So the tracker reports the middle of the coldest patch:
+                        every pixel within half a degree of the coldest that is joined to it.
+                    </p>
+                    <p>
+                        The x graph is a clean line. Five minutes in, the middle of the ice
+                        is at the center of the dish. From there it moves steadily to the
+                        left, about three quarters of a millimeter a minute, and when the
+                        last of the ice melts it is 3.5&nbsp;cm to the left of the center and
+                        1.7&nbsp;cm above it, close to the side of the dish. So the ice does
+                        not shrink toward its own middle.
+                    </p>
+                    <p>
+                        Now read the two upper graphs of Figure 2 together. Each vouches for
+                        the other. The pointer in the figure is at 52:30, and both graphs
+                        turn there: the temperature leaves its plateau, and x stops going
+                        left and heads back toward the center. One is a temperature and the
+                        other a position, and they name the same moment. It is also the
+                        moment at which the area under them, read by a different sensor in a
+                        different way, comes down to zero.
+                    </p>
+                    <p>
+                        The temperature says how much of the x graph is about ice. While it
+                        is on the plateau, the spot the tracker follows is ice, and the line
+                        is the path of the ice. After it rises there is no ice left. The
+                        tracker is then following the coldest water, and the way back to the
+                        center is nothing the ice did. And x says something about the
+                        plateau: a line that straight means the tracker stayed on one patch
+                        for fifty minutes, and was not hopping between cold places that
+                        happened to read alike.
+                    </p>
+                    <div class="v2-tool" id="fronts">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-long-arrow-right"></i></span>
+                        <div>
+                            <h3>Front sensor and width sensor</h3>
+                            <p class="v2-question">Which edge of the ice retreats?</p>
+                        </div>
+                    </div>
+                    <p>
+                        The middle of a thing can move because the whole thing moves, or
+                        because one of its edges does. The tracker cannot say which. To find
+                        out, measure the edges.
+                    </p>
+                    <p>
+                        A <strong>front sensor</strong> is a line with a temperature set on
+                        it. In every frame it goes along the line from its end A and reports
+                        how far it gets before the temperature crosses that value. I laid
+                        two of them across the middle of the ice dish, both set to
+                        5&nbsp;&deg;C (Figure 3). S1 starts at the left side of the dish and
+                        looks to the right. S2 starts at the right side and looks to the
+                        left. So each reports the distance from its own side of the dish to
+                        the ice.
+                    </p>
+                    <p>
+                        A <strong>width sensor</strong> is a line too, with nothing to set.
+                        It looks for a warm or a cold spot along itself and reports how wide
+                        the spot is at half its height: where the temperature is halfway
+                        between the middle of the spot and its surroundings. S3 lies across
+                        the dish and a little beyond it on both sides.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-ice-fronts.png" alt="The analyzer 30 minutes into the recording, with three lines across the middle of the ice dish and a length scale of 9 cm under it. S1, a front sensor that starts at the left side of the dish, reads x 0.231 cm, T equals 5 degrees. S2, a front sensor that starts at the right side, reads x 4.27 cm. S3, a width sensor, reads w 6.15 cm. Left graph, x, Position of the 5 degree front from A: S1 stays between 0.1 and 0.5 cm until 47 minutes, with one spike to 5.8 cm at 24 minutes; S2 rises in a nearly straight line from 0.4 cm at 2 minutes to 7.2 cm at 49 minutes; both curves end there. Right graph, w, Width at half height: it falls from 9.4 cm at 3 minutes to 3.9 cm at 45 minutes, then rises again to about 9 cm.">
+                        <figcaption><strong>Figure 3:</strong> Two front sensors and a width sensor across the ice dish, 30 minutes into the recording. S1 measures from the left side of the dish to the ice and S2 from the right side. Left: the two distances against time. Right: the width of the cold spot.</figcaption>
+                    </figure>
+
+                    <p>
+                        S1 does not move. For 47 minutes it reads between 0.1 and
+                        0.5&nbsp;cm: the ice is against the left side of the dish and stays
+                        there. (The one spike, at 24 minutes, is a frame in which the camera
+                        read everything a degree colder. S1 started out inside the cold and
+                        found the far edge of the ice instead.) S2 climbs in a nearly
+                        straight line: 0.4&nbsp;cm at 2 minutes, 4.2&nbsp;cm at 30,
+                        7.2&nbsp;cm at 49. That is 1.4 millimeters a minute.
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>The left edge stays and the right edge retreats.</strong>
+                            One curve is flat and the other is a slope. A thing with one edge
+                            fixed and the other retreating at 1.4 millimeters a minute has a
+                            middle that moves at half that speed, 0.7. The tracker said three
+                            quarters of a millimeter a minute.
+                        </p>
+                    </div>
+                    <p>
+                        The width sensor says it in one number. The cold spot is
+                        9.4&nbsp;cm wide at the start, which is the whole dish, and
+                        3.9&nbsp;cm at 45 minutes. It reads wider than the gap between the
+                        two fronts, 6.2&nbsp;cm against 4.5 at 30 minutes, because the two
+                        draw the edge in different places: the fronts where the temperature
+                        is 5&nbsp;&deg;C, the width where the cold spot is at half its
+                        depth, which here is about 9&nbsp;&deg;C. Neither is the edge of the
+                        ice itself. The meltwater next to the ice is cold too, and the
+                        camera cannot tell cold water from ice.
+                    </p>
+                    <p>
+                        After 45 minutes the width turns around and grows. Nothing in the
+                        dish is growing. The cold spot is filling in: its depth, which is
+                        the width sensor&rsquo;s second reading, falls from 14&nbsp;&deg;C
+                        to 7 in five minutes and to 2 by the hour, and the width of a dip
+                        that shallow is the width of nothing in particular. The two fronts
+                        stop at 47 and 49 minutes, a few minutes before the area sensor
+                        reads zero. Their lines cross the middle of the dish, and the last
+                        of the ice is above the middle, where the tracker found it. A sensor
+                        that is a line sees only its line.
+                    </p>
+                    <p>
+                        Why the left? The picture allows two readings. The ice may be
+                        melting from the right, because something warm is nearer on that
+                        side. Or, once it has come loose from the dish, it may have moved
+                        there. Ice that rests on a film of its own meltwater slides toward
+                        the low side of a dish that is not quite level, and ice that floats
+                        tends to be drawn to the side of its container by surface tension.
+                        Seen from above, the two look the same. The sensors show where the
+                        ice goes, not what takes it there.
+                    </p>
+
+                    <div class="v2-tool" id="spread">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-bar-chart"></i></span>
+                        <div>
+                            <h3>The thermometer reads more than a temperature</h3>
+                            <p class="v2-question">When have two things reached equilibrium?</p>
+                        </div>
+                    </div>
+                    <p>
+                        Equilibrium means that everything is at the same temperature. So the
+                        way to watch for it is to measure how different the temperatures in
+                        the dish still are, and wait for that number to reach zero.
+                    </p>
+                    <p>
+                        This takes no new sensor. A thermometer with a measuring area will
+                        do. I drew one as an ellipse over the whole larger dish, the ice
+                        dish and the water around it, and named it Dish. Under that ellipse
+                        are about 5,400 pixels, and every one of them is a temperature. So
+                        an area thermometer is not one measurement. It is 5,400 of them, and
+                        the number on its label is only one of the things that can be said
+                        about them.
+                    </p>
+                    <p>
+                        Right-click the thermometer and open <strong>Reading</strong>
+                        (Figure 4). The menu lists five readings, each with its present
+                        value. The one you pick goes on the label.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-thermo-menu.png" alt="The analyzer five minutes into the recording, with a thermometer named Dish whose measuring area is an ellipse over the whole larger dish. Its right-click menu is open: Type, Reading, Measuring Area, Rename, Delete. The Reading submenu lists five entries with their present values: T, Mean temperature, 15.7 degrees, which is selected; sigma, Standard deviation (unevenness), 6.3 degrees; Tmin to Tmax, Coldest and hottest temperature, 3.7 to 22.2 degrees; dT/dt, Rate of temperature change, minus 0.004 degrees per second; T50 and Delta T90, Distribution: the median, and the range of the middle 90 percent, 18.9 and 17.6 degrees.">
+                        <figcaption><strong>Figure 4:</strong> The Reading menu of a thermometer with a measuring area, five minutes into the recording. Each of the five readings is listed with its value in the frame on screen.</figcaption>
+                    </figure>
+
+                    <ul class="v2-features">
+                        <li><span class="v2-feature-icon">1</span><div class="v2-feature-body"><strong><i>T</i>, the mean.</strong> Add all the pixels up and divide by how many there are. This is what a thermometer has always shown, and it is the solid curve on the T(t) graph.</div></li>
+                        <li><span class="v2-feature-icon">2</span><div class="v2-feature-body"><strong>&sigma;, the standard deviation.</strong> How far a pixel is from the mean, taken over all the pixels. It is zero when every pixel reads the same and grows as the area gets more uneven. It has a graph of its own.</div></li>
+                        <li><span class="v2-feature-icon">3</span><div class="v2-feature-body"><strong><i>T</i><sub>min</sub>&ndash;<i>T</i><sub>max</sub>, the coldest and the hottest.</strong> The two ends of what the area holds. A blue dot and a red dot mark the two places on the picture, and the T(t) graph draws both beside the mean.</div></li>
+                        <li><span class="v2-feature-icon">4</span><div class="v2-feature-body"><strong>d<i>T</i>/d<i>t</i>, the rate of change.</strong> How fast the mean is rising or falling. It has a graph of its own, and it does its work on the pan in Experiment 2.</div></li>
+                        <li><span class="v2-feature-icon">5</span><div class="v2-feature-body"><strong><i>T</i><sub>50</sub> and &Delta;<i>T</i><sub>90</sub>, the distribution.</strong> Line the pixels up from the coldest to the hottest. <i>T</i><sub>50</sub>, the median, is the one in the middle: half of the area is colder and half is warmer. &Delta;<i>T</i><sub>90</sub> is the distance between the pixel one twentieth of the way in from the cold end and the pixel one twentieth in from the hot end: the range that the middle 90% of the area spans. The T(t) graph draws the median as a dashed curve, and &Delta;<i>T</i><sub>90</sub> has a graph of its own.</div></li>
+                    </ul>
+
+                    <p>
+                        All of those graphs run against time: one number for each frame.
+                        One graph is of a different kind. <strong>N(T)</strong> takes a
+                        single frame, the one on screen, and shows every pixel of it. Along
+                        the bottom is temperature, and the height of a bar is the share of
+                        the thermometer&rsquo;s pixels that are at that temperature. Picking
+                        the distribution as the reading opens N(T) on the
+                        thermometer&rsquo;s area, with the median as a dashed line and the
+                        middle 90% shaded.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-ice-histograms.png" alt="Three moments of the recording side by side, each with the thermal picture of the dish above and the N(T) graph of the thermometer's area below. At 5 minutes the ice dish is a dark disk in the middle of the warm dish; the graph has two separate peaks, a narrow one near 4 degrees holding about 18 percent of the pixels and a broad one near 20 degrees, with almost nothing between; the label reads T50 18.9, Delta T90 17.6 degrees and the shaded band runs from 3.9 to 21.4. At 45 minutes only a small dark patch is left on the left side of the ice dish; the graph has one peak near 17 degrees with a long tail down to 3 degrees; T50 16.5, Delta T90 9.4, band from 9.6 to 19.0. At 85 minutes the dish is one even color; the graph is a single narrow peak at 17.5 degrees; Delta T90 2.0, band from 16.7 to 18.7.">
+                        <figcaption><strong>Figure 5:</strong> The dish and its N(T) graph at 5, 45, and 85 minutes. The dashed line is the median and the shaded band the middle 90%. The vertical scales differ: the tallest bar is 15% of the pixels in the first graph and about a third in the last.</figcaption>
+                    </figure>
+
+                    <p>
+                        Five minutes in, the graph has two peaks with almost nothing between
+                        them (Figure 5). The narrow one near 4&nbsp;&deg;C is the ice, 18%
+                        of the pixels. The broad one near 20&nbsp;&deg;C is the water. At 45
+                        minutes the cold peak is a stub, and the water&rsquo;s peak has
+                        grown a long tail toward it: the meltwater, at every temperature in
+                        between. At 85 minutes there is one peak, two degrees wide, at
+                        17.5&nbsp;&deg;C.
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>Equilibrium is one narrow peak.</strong> Two things at two
+                            temperatures show as two peaks. Here the cold peak never moves
+                            toward the warm one, because melting ice stays at one temperature.
+                            It only shrinks, until the ice is gone.
+                        </p>
+                    </div>
+
+                    <p>
+                        Figure 6 has the same thermometer&rsquo;s readings against time.
+                        Start with the T(t) graph. The solid curve is the mean and the
+                        dashed curve the median, and for fifty minutes the mean runs below
+                        the median: at 5 minutes, 15.7&nbsp;&deg;C against 18.9. The ice is
+                        only a fifth of the area, but it is 16 degrees away from everything
+                        else, and it pulls the mean down. The median only asks which
+                        temperature is in the middle, and the middle of this dish is water.
+                        The two curves meet at 54 minutes, when the ice is gone, and from
+                        then on they are one curve. A mean that sits away from the median
+                        says that the area holds two different things.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-ice-spread.png" alt="The analyzer 45 minutes into the recording, with the Dish thermometer over the whole larger dish. Its label reads T50 16.5, Delta T90 9.4 degrees. Four graphs. Top left, T(t): the mean of the dish as a solid curve and its median as a dashed curve; the mean lies 1 to 3 degrees below the median until about 54 minutes, after which the two run together and rise to about 18 degrees. Top right, Delta T90, Range of the middle 90 percent: it drops from about 30 to about 18 degrees in the first minute, stays near 17 for about 33 minutes, then falls steadily to about 2 at the end. Bottom left, sigma, Standard deviation (unevenness): it falls from about 6.5 after the first minute in a nearly straight line to about 0.6 at the end. Bottom right, N(T) at 45 minutes: a tall peak near 17 degrees with a long tail down to 3 degrees.">
+                        <figcaption><strong>Figure 6:</strong> The Dish thermometer with the distribution as its reading, 45 minutes into the recording. Top left: its mean (solid) and its median (dashed). Top right: &Delta;<i>T</i><sub>90</sub> against time. Bottom left: &sigma; against time. Bottom right: N(T) for this frame.</figcaption>
+                    </figure>
+
+                    <p>
+                        That leaves three readings that say how different the temperatures
+                        under the thermometer are: the distance from
+                        <i>T</i><sub>min</sub> to <i>T</i><sub>max</sub>,
+                        &Delta;<i>T</i><sub>90</sub>, and &sigma;. They do not tell the same
+                        story.
+                    </p>
+                    <p>
+                        <strong>The coldest and the hottest</strong> (Figure 7) are 18.6
+                        degrees apart at 5 minutes and still 17.5 apart at 49. Then,
+                        between minute 51 and minute 56, the coldest point climbs from 3 to
+                        12&nbsp;&deg;C. This reading asks one thing: is there any ice left?
+                        Two pixels decide it, so it cannot tell a dish full of ice from a
+                        dish with one last sliver. But it marks the end of the ice sharply,
+                        in the same minutes as the graphs of Figure 2.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-ice-range.png" alt="The analyzer 30 minutes into the recording, with the Dish thermometer showing its coldest and hottest temperature: its label reads 2.0 to 20.2 degrees. A blue dot lies on the patch of ice left in the ice dish, and a red dot on the right rim of the larger dish. The T(t) graph has three curves: the hottest point, dashed, stays near 20 degrees throughout; the mean, solid, runs between 13 and 18 degrees; the coldest point, dotted, stays between 0 and 3 degrees until about 50 minutes, climbs steeply to 12 degrees by 56 minutes and reaches 17 degrees at the end.">
+                        <figcaption><strong>Figure 7:</strong> The same thermometer with <i>T</i><sub>min</sub>&ndash;<i>T</i><sub>max</sub> as its reading, 30 minutes into the recording. The blue dot is the coldest place under it and the red dot the hottest. In the graph the dashed curve is the hottest point, the solid curve the mean, and the dotted curve the coldest point.</figcaption>
+                    </figure>
+
+                    <p>
+                        <strong>&Delta;<i>T</i><sub>90</sub></strong> (upper right of
+                        Figure 6) holds near 17&nbsp;&deg;C for the first half hour, starts
+                        down at about 33 minutes, and is at 9.4 by minute 45 and 5.5 when
+                        the ice is gone. It leaves out the coldest twentieth of the area, so
+                        it holds for as long as the ice is more than a twentieth of the
+                        area and lets go once the ice is less. The isotherm area sensor of
+                        Figure 2 confirms it. Between minute 33 and minute 38 the area
+                        colder than 5&nbsp;&deg;C goes from 19 to 14&nbsp;cm&sup2;, and a
+                        twentieth of this thermometer&rsquo;s area is 16&nbsp;cm&sup2;.
+                    </p>
+                    <p>
+                        <strong>&sigma;</strong> (lower left of Figure 6) falls from the
+                        start: 6.3&nbsp;&deg;C at 5 minutes, 4.5 at 30, 3.3 at 45, 1.6 when
+                        the ice is gone. Every pixel counts in it, by how far it is from the
+                        mean, so every bit of ice that melts lowers it. It is the only one
+                        of the three that shows the ice shrinking during the first half
+                        hour.
+                    </p>
+                    <p>
+                        None of the three is the right one. They answer different
+                        questions: whether anything in the dish is still different, whether
+                        more than a little of it is, and how far from even the whole of it
+                        is. About the end they agree. At 85 minutes the coldest and the
+                        hottest points are less than 3&nbsp;&deg;C apart,
+                        &Delta;<i>T</i><sub>90</sub> is 2.0, and &sigma; is 0.6. The two
+                        dishes are close to equilibrium but not there, and the readings say
+                        by how much.
+                    </p>
+
+                    <h2 class="v2-exp" id="experiment-2"><span class="v2-exp-num">Experiment 2</span>A pan heating on a stove</h2>
+                    <p>
+                        A pan is heated on a stove for a little over a minute, and then the
+                        burner is turned off. The camera looks straight down
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/z9TpOarK0AJoZxI1Vo3Z">recording</a>).
+                        The pan is <mark class="v2-draft">26&nbsp;cm</mark> across and
+                        weighs <mark class="v2-draft">900&nbsp;g</mark>; it is made of
+                        <mark class="v2-draft">aluminum</mark>.
+                    </p>
+
+                    <div class="v2-tool" id="rate">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-tachometer"></i></span>
+                        <div>
+                            <h3>The rate of change, dT/dt</h3>
+                            <p class="v2-question">How fast is it heating, and when was the burner turned off?</p>
+                        </div>
+                    </div>
+                    <p>
+                        A thermometer over the whole pan gives the top graph of Figure 8: the
+                        mean temperature climbs from 22 to nearly 90&nbsp;&deg;C and then
+                        turns down. Choose <strong>dT/dt</strong> as the thermometer&rsquo;s
+                        reading and its label shows how fast the temperature is changing; the
+                        <strong>dT/dt graph</strong> plots that rate for every thermometer on
+                        the picture.
+                    </p>
+                    <p>
+                        While the burner is on, the pan warms by 0.9 to 1.2&nbsp;&deg;C every
+                        second. At 76 seconds the rate crosses zero, and after that the pan
+                        cools by 0.3 to 0.4&nbsp;&deg;C per second. On the T(t) graph the
+                        moment the burner goes off is a gentle bend near the top of the curve.
+                        On the dT/dt graph it is a step through zero that nobody can miss.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-pan-energy.png" alt="The analyzer one minute into the recording of a pan on a stove. A thermometer with an elliptical measuring area covers the pan; its label reads Pan, dT/dt plus 0.887 degrees per second. A calorimeter sensor over the same ellipse is labeled S1, P plus 719 W. Top graph, T(t): the mean temperature of the pan rises from about 22 degrees to nearly 90 at about 75 seconds and then falls slowly. Bottom left graph, dT/dt: about 0.9 to 1.2 degrees per second from 20 to 70 seconds, then a sharp drop through zero at about 76 seconds to about minus 0.45, easing to minus 0.3. Bottom right graph, P in watts: the same shape, about 700 to 950 watts while heating and about minus 350 to minus 250 watts after.">
+                        <figcaption><strong>Figure 8:</strong> A thermometer and a calorimeter sensor over the pan, one minute into the recording. Top: the mean temperature of the pan. Bottom left: its rate of change. Bottom right: the power the calorimeter sensor makes of that rate.</figcaption>
+                    </figure>
+
+                    <div class="v2-tool" id="calorimeter">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-bolt"></i></span>
+                        <div>
+                            <h3>Calorimeter sensor and heat loss sensor</h3>
+                            <p class="v2-question">How many watts go into the pan, and how many leave it?</p>
+                        </div>
+                    </div>
+                    <p>
+                        A rate of warming becomes a power once you know how much heat it takes
+                        to warm the thing by one degree. That is its mass times its specific
+                        heat:
+                    </p>
+                    <p class="v2-eq"><i>P</i> = <i>m</i> &middot; <i>c</i> &middot; d<i>T</i>/d<i>t</i></p>
+                    <p>
+                        The <strong>calorimeter sensor</strong> does this multiplication. Draw
+                        it over the pan and type the mass and the specific heat into its
+                        settings: <mark class="v2-draft">900&nbsp;g</mark> and, for aluminum,
+                        <mark class="v2-draft">0.9&nbsp;J/(g&middot;K)</mark>. In every frame
+                        it reads the mean temperature of its region and reports the heat taken
+                        in since the first frame, <i>Q</i>, and the power, <i>P</i>.
+                    </p>
+                    <p>
+                        Between 20 and 66 seconds the pan takes in about
+                        <mark class="v2-draft">750&nbsp;W</mark> (Figure 8). That is the part
+                        of the burner&rsquo;s output that ends up in the pan; the rest heats
+                        the air and the stove. After the burner is turned off the reading is
+                        about <mark class="v2-draft">&minus;290&nbsp;W</mark>: the pan is
+                        losing heat.
+                    </p>
+                    <p>
+                        Where does that heat go? A <strong>heat loss sensor</strong> works out
+                        what a surface gives off to the room by radiation and by convection,
+                        from its temperature, its emissivity, the room temperature, and a
+                        convection coefficient. With an emissivity of 0.9, a room at
+                        21&nbsp;&deg;C and 10&nbsp;W/(m&sup2;&middot;K) for still air, the top
+                        of the pan gives off about <mark class="v2-draft">50&nbsp;W</mark> at
+                        its hottest.
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>The two numbers do not match.</strong> The pan loses about
+                            <mark class="v2-draft">290&nbsp;W</mark>, and its top surface accounts
+                            for about <mark class="v2-draft">50&nbsp;W</mark> of it. The camera
+                            sees only the top. We come back to this at the end.
+                        </p>
+                    </div>
+
+                    <div class="v2-tool" id="hot-spot">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-fire"></i></span>
+                        <div>
+                            <h3>Hot-spot tracker and isotherm area sensor</h3>
+                            <p class="v2-question">Where is the hottest point, and how fast does the heat spread?</p>
+                        </div>
+                    </div>
+                    <p>
+                        The two sensors that watched the ice shrink can watch the heat spread.
+                        The isotherm area sensor, now set to &ldquo;hotter than
+                        50&nbsp;&deg;C,&rdquo; reads zero for the first 20 seconds. Then the
+                        area grows along an S-shaped curve, and at 60 seconds it is the whole
+                        pan, <mark class="v2-draft">530&nbsp;cm&sup2;</mark> (Figure 9). In
+                        forty seconds the 50&nbsp;&deg;C line sweeps from the ring over the
+                        burner to the rim.
+                    </p>
+                    <p>
+                        The hot-spot tracker follows the hottest point. Its temperature climbs
+                        to 105.6&nbsp;&deg;C at 72 seconds, nearly twenty degrees above the
+                        mean of the pan, and its position settles on the left side.
+                    </p>
+                    <p>
+                        Does the pan even out once the burner is off? The thermometer&rsquo;s
+                        &Delta;<i>T</i><sub>90</sub> says yes. It grows from 1.8 to
+                        32&nbsp;&deg;C while the pan heats, and falls back to 21&nbsp;&deg;C in
+                        the 27 seconds after the burner goes off, as heat runs through the
+                        metal from the hot parts to the cooler ones.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-pan-area.png" alt="The analyzer 30 seconds into the recording of the pan. A dashed rectangle and an ellipse surround the pan; the part hotter than 50 degrees is hatched and covers the middle of the pan in an irregular patch, and a cross-hair marks the hottest point, at the upper left. A scale bar under the pan is labeled 26 cm. The labels read S1, A 258 square centimeters, and S2, T 60.3 degrees. Left graph, T(t): the temperature of the hottest point rises almost in a straight line to about 105 degrees at 72 seconds, then falls; a short spike to about 55 degrees appears at 3 seconds. Right graph, A in square centimeters: zero until about 21 seconds, then an S-shaped rise to about 530 at 60 seconds, where it stays.">
+                        <figcaption><strong>Figure 9:</strong> An isotherm area sensor and a hot-spot tracker over the pan, 30 seconds into the recording. The hatched part is hotter than 50&nbsp;&deg;C, and the cross-hair is the hottest point. Left graph: the temperature of the hottest point. Right graph: the area hotter than 50&nbsp;&deg;C.</figcaption>
+                    </figure>
+
+                    <div class="v2-tool" id="protractor">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-circle-o-notch"></i></span>
+                        <div>
+                            <h3>Thermoprotractor: &Delta;T and &theta;</h3>
+                            <p class="v2-question">Which side of the pan is hotter, and by how much?</p>
+                        </div>
+                    </div>
+                    <p>
+                        The tracker put the hottest point on the left. A
+                        <strong>thermoprotractor</strong> says how much hotter that side is
+                        than the rest. It is an arc, here closed into a full circle around
+                        the middle of the pan, and its T(&theta;) graph shows the
+                        temperature around the circle for the frame on screen (lower right
+                        of Figure 10). That graph answers the question for one moment. To
+                        see how the answer changes while the pan heats, you would have to
+                        step through the recording and read the graph again each time.
+                    </p>
+                    <p>
+                        So the protractor also takes two readings off that curve in every
+                        frame.
+                        <strong>&Delta;<i>T</i></strong> is the difference between the
+                        hottest and the coldest place on its arc. <strong>&theta;</strong>
+                        is the angle of the hottest place, read on the protractor&rsquo;s
+                        own scale. Here the scale starts at the bottom of the picture and
+                        runs counterclockwise, so 90&deg; is the right side of the pan,
+                        180&deg; the top, and 270&deg; the left. Either reading can go on
+                        the label, by Reading in the protractor&rsquo;s menu, and each has a
+                        graph against time. A red dot and a blue dot on the arc mark the
+                        hottest and the coldest place.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-pan-protractor.png" alt="The analyzer one minute into the recording of the pan, with a thermoprotractor closed into a full circle at about three quarters of the pan's radius. Its scale starts at 0 at the bottom and runs counterclockwise. A red dot on the arc at about 240 degrees, on the upper left, marks the hottest place and a blue dot at about 95 degrees, on the right, the coldest. The protractor's label reads Delta T 26.1 degrees. Four graphs. Top left, T(t): the mean temperature of the pan climbs from 22 to 88 degrees at 74 seconds and then falls to 79. Top right, Delta T, Temperature difference: about 2 degrees at the start, a rise to about 16 degrees by 30 seconds, a shelf until 42 seconds, a further rise to 29.5 degrees at 72 seconds, then a steep fall to 14 degrees at the end. Bottom left, theta, Direction of the hottest point: a staircase, at about 290 degrees from 15 to 40 seconds and at 241 degrees from 42 seconds to the end. Bottom right, T(theta) at one minute: the temperature around the circle has a minimum of about 65 degrees near 95 degrees and two maxima of about 90 degrees, near 245 and near 290 degrees, with a dip of about 5 degrees between them at 270.">
+                        <figcaption><strong>Figure 10:</strong> A thermoprotractor on the pan, one minute into the recording, with &Delta;<i>T</i> on its label. The red dot is the hottest place on its arc and the blue dot the coldest. Top left: the mean temperature of the pan. Top right: &Delta;<i>T</i> against time. Bottom left: &theta; against time. Bottom right: T(&theta;), the temperature around the arc in this frame.</figcaption>
+                    </figure>
+
+                    <p>
+                        Before the heat arrives the circle is even to within
+                        2&nbsp;&deg;C. Thirty seconds in, &Delta;<i>T</i> is
+                        16&nbsp;&deg;C, and it stays there until 42 seconds. Then it grows
+                        again, to 29.5&nbsp;&deg;C at 72 seconds (upper right of Figure 10).
+                        At that moment the mean of the pan is 88&nbsp;&deg;C, and one side
+                        of the circle is 30 degrees hotter than the other.
+                    </p>
+                    <p>
+                        Once the burner is off, &Delta;<i>T</i> falls fast: 20&nbsp;&deg;C
+                        at 80 seconds and 14 at 98, the end of the recording. In those 25
+                        seconds the mean of the pan drops by 9 degrees and the difference
+                        across it by 16.
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>The pan evens out faster than it cools.</strong> Heat runs
+                            through the metal from the hot side to the cool side more quickly
+                            than it leaves the pan. The thermometer&rsquo;s
+                            &Delta;<i>T</i><sub>90</sub> said the same of the whole surface;
+                            the protractor says it of one circle, and says which side.
+                        </p>
+                    </div>
+                    <p>
+                        Which side? The &theta; graph is a staircase (lower left of
+                        Figure 10). Before the heat arrives it means nothing, because the
+                        hottest place on an even circle is wherever the noise puts it. After
+                        a few steps in the first seconds of heating, &theta; stands at
+                        about 290&deg; from 15 to 40 seconds, and at 241&deg; from 42
+                        seconds to the end. Both are on the left, one on either side of
+                        270&deg;.
+                    </p>
+                    <p>
+                        The T(&theta;) graph shows why there are two. The left side of the
+                        pan does not have one hot place. It has two, with a dip of about
+                        5&nbsp;&deg;C between them, and at one minute they are within a
+                        degree or two of each other. &theta; follows whichever is ahead. So
+                        the step at 41 seconds is not a hot place moving 50 degrees around
+                        the pan. It is the second hot place overtaking the first, and it is
+                        the moment at which &Delta;<i>T</i> leaves its shelf and starts to
+                        grow again. An angle of the hottest place is only half the story
+                        when two places are nearly as hot, and the graph beside it says
+                        when that is.
+                    </p>
+
+                    <h2 class="v2-exp" id="experiment-3"><span class="v2-exp-num">Experiment 3</span>Hot water cooling</h2>
+                    <p>
+                        A small dish of hot water stands in a larger dish of water at room
+                        temperature, and the camera records the two for twenty minutes
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/608620fad530c10022650bac">recording</a>).
+                    </p>
+
+                    <div class="v2-tool" id="differential">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-exchange"></i></span>
+                        <div>
+                            <h3>Differential thermometer</h3>
+                            <p class="v2-question">What is the hot water cooling toward?</p>
+                        </div>
+                    </div>
+                    <p>
+                        Newton&rsquo;s law of cooling says that a warm object cools at a rate
+                        proportional to how much warmer it is than its surroundings:
+                    </p>
+                    <p class="v2-eq">d<i>T</i>/d<i>t</i> = &minus;(<i>T</i> &minus; <i>T</i><sub>s</sub>) / <i>&tau;</i></p>
+                    <p>
+                        Both sides of the law can now be measured. The left side is the
+                        thermometer&rsquo;s dT/dt. The right side is a difference between two
+                        places, and that is what a <strong>differential thermometer</strong>
+                        reads. It has a reference probe, A, and one or more other probes, each
+                        a point or an area, and it reports how much warmer each of them is
+                        than A.
+                    </p>
+                    <p>
+                        The law does not say what &ldquo;the surroundings&rdquo; are. Is the hot
+                        water cooling toward the room, or toward the water it stands in? To
+                        find out I put the reference A in the outer water, probe B on the hot
+                        water, and probe C on the table (Figure 11).
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-hot-water.png" alt="The analyzer three minutes into the recording of a small dish of hot water in a larger dish of water. A thermometer with a circular measuring area covers the hot water; its label reads Hot water, dT/dt minus 0.058 degrees per second. A differential thermometer has its reference A in the outer water, reading 24.7 degrees, a probe B on the hot water, reading plus 13.4 degrees, and a probe C on the table at the lower left, reading minus 6.2 degrees. Top graph, T(t): the hot water falls from 57 to about 20 degrees along a curve that flattens; the outer water rises from 20 to 25 degrees in the first minutes and then falls slowly to about 18. Bottom left graph, dT/dt: from minus 0.17 degrees per second at the start toward zero. Bottom right graph, Delta T: hot water minus outer water falls from 36 to about 2 degrees; table minus outer water dips to minus 6 and returns to about plus 1.5.">
+                        <figcaption><strong>Figure 11:</strong> A thermometer on the hot water and a differential thermometer with three probes, three minutes into the recording. Top: the hot water and the outer water (the reference, A). Bottom left: the rate of change of the hot water. Bottom right: the hot water (solid) and the table (dashed), each against the outer water.</figcaption>
+                    </figure>
+
+                    <p>
+                        The hot water cools from 57 to 19.5&nbsp;&deg;C. Its rate of change
+                        starts at &minus;0.17&nbsp;&deg;C per second and fades toward zero,
+                        and its lead over the outer water shrinks from 36 to 2&nbsp;&deg;C. To
+                        test the law, I exported the two graphs as CSV and plotted the rate
+                        against the difference. Against the outer water the points lie on a
+                        straight line (r&nbsp;=&nbsp;&minus;0.993), and its slope gives a time
+                        constant <i>&tau;</i> of about 205 seconds. Against the table the
+                        line bends (r&nbsp;=&nbsp;&minus;0.96).
+                    </p>
+                    <div class="v2-callout">
+                        <p>
+                            <strong>The hot water is cooling toward the water it stands in, not
+                            toward the room.</strong> And that water does not hold still: it
+                            warms from 19.8 to 25&nbsp;&deg;C as it takes up the heat, then cools
+                            again. Newton&rsquo;s law holds, but <i>T</i><sub>s</sub> is not a
+                            constant here, and the differential thermometer follows it frame by
+                            frame.
+                        </p>
+                    </div>
+                    <p>
+                        The dashed curve of Figure 11 holds one more thing. At the end the
+                        outer water is 1.7&nbsp;&deg;C colder than the table it stands on.
+                        Water in an open dish is cooled by its own evaporation, as in
+                        <a href="ie-thermal-equilibrium.html">Visualizing Thermal Equilibration</a>.
+                    </p>
+
+                    <h2 class="v2-exp" id="experiment-4"><span class="v2-exp-num">Experiment 4</span>A metal ruler and a wooden ruler</h2>
+                    <p>
+                        Two thumbs press on the lower ends of a metal ruler and a wooden ruler
+                        for two minutes
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/dpYXaFW7CvNuyRicSwRv">recording</a>).
+                        It is the experiment of
+                        <a href="ie-conduction.html">Why Do Metals Feel Colder than Wood?</a>
+                        The signal is small: a few centimeters above the thumb, the metal
+                        warms by only a degree or two.
+                    </p>
+
+                    <div class="v2-tool" id="wobble">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-arrows-h"></i></span>
+                        <div>
+                            <h3>A difference cancels what the camera adds</h3>
+                            <p class="v2-question">Can a camera that wobbles by 0.3&nbsp;&deg;C measure a change of 1&nbsp;&deg;C?</p>
+                        </div>
+                    </div>
+                    <p>
+                        Put a thermometer on each ruler, a few centimeters above the thumb,
+                        and the T(t) graph is hard to read (top of Figure 12). Both curves
+                        wobble, together, by 0.2 to 0.3&nbsp;&deg;C. The
+                        metal has warmed by a degree or so. Has the wood warmed at all? The
+                        wobble is as large as the answer.
+                    </p>
+                    <p>
+                        The wobble is the camera&rsquo;s, and it moves every pixel of the
+                        picture by the same amount at the same time. So it drops out of a
+                        difference. A differential thermometer with its reference on the
+                        background between the two rulers, one probe on the metal and one on
+                        the wood, gives the lower left graph of Figure 12. The metal&rsquo;s
+                        lead over the background rises smoothly to 1.35&nbsp;&deg;C, with a
+                        scatter of 0.05&nbsp;&deg;C after the first minute. The wood&rsquo;s is &minus;0.07 &plusmn;
+                        0.07&nbsp;&deg;C: nothing. In two minutes the thumb&rsquo;s heat has
+                        reached that point on the metal ruler and not on the wooden one.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-rulers.png" alt="The analyzer 1 minute 26 seconds into the recording of two rulers, each with a warm thumb at its lower end. A length scale along the metal ruler is labeled 15 cm. A thermometer on each ruler reads 25.01 degrees on the metal and 23.62 on the wood. A differential thermometer has its reference A between the rulers, a probe B on the metal reading plus 1.0 degrees and a probe C on the wood reading minus 0.1. A front sensor runs up each ruler from the thumb; the one on the metal reads x 2.73 cm, the one on the wood reads nothing. Top graph, T(t): three curves that wobble together, the metal rising from 22.5 to about 25.5 degrees, the wood and the background staying near 23.7. Bottom left graph, Delta T: metal minus background rises smoothly to about 1.1 degrees; wood minus background stays at zero. Bottom right graph, x in centimeters: the front on the metal ruler moves from about 0.5 to about 4.5 cm, with jumps of a centimeter or two.">
+                        <figcaption><strong>Figure 12:</strong> Two rulers warmed by a thumb, with a thermometer on each, a differential thermometer between them, a length scale, and a front sensor along each ruler. Top: the two thermometers and the reference. Bottom left: metal (solid) and wood (dashed), each against the background. Bottom right: how far the 25&nbsp;&deg;C front has traveled up the metal ruler.</figcaption>
+                    </figure>
+
+                    <p>
+                        The plateau of the melting ice in Experiment 1 carried the same
+                        wobble, because it was a reading of one place. Wherever something
+                        else in the picture can serve as a reference, measure the difference
+                        instead.
+                    </p>
+                    <p>
+                        A ruler also brings its own <strong>length scale</strong>: lay the
+                        scale along 15 of its centimeter marks and the picture is calibrated.
+                        With that, a <strong>front sensor</strong>, the line with a
+                        temperature set on it that measured the edges of the ice, can say
+                        how far the warmth has traveled. On the metal ruler the 25&nbsp;&deg;C front moves from 0.6 to about
+                        4&nbsp;cm in two minutes; on the wood it never gets past the first
+                        half centimeter. But the curve is jagged (lower right of Figure 12),
+                        because the camera&rsquo;s wobble pushes the temperature back and
+                        forth across a fixed value. A front sensor needs a front of many
+                        degrees, not one or two.
+                    </p>
+
+                    <div class="v2-tool" id="conduction">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-long-arrow-up"></i></span>
+                        <div>
+                            <h3>Front sensor, thermoruler, and heat flow arrow</h3>
+                            <p class="v2-question">How fast does cold travel along a ruler?</p>
+                        </div>
+                    </div>
+                    <p>
+                        Another recording has such a front. A metal ruler and a wooden ruler
+                        lie side by side on a surface at 36.6&nbsp;&deg;C, each with an ice
+                        cube on one end
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/7252f99f2a7a09dd4c0d8a8e9f6bf774">recording</a>).
+                        The ice is at zero, so the front is tens of degrees high, not one
+                        or two.
+                    </p>
+                    <p>
+                        I set a front sensor along each ruler at 35&nbsp;&deg;C, a degree
+                        and a half below that surface, with its end A at the ice. On the metal
+                        ruler the front sets off at 14 seconds and is 9.6&nbsp;cm up the
+                        ruler at 70 seconds, when the recording ends (top graph of
+                        Figure 13). On the wood it never gets past 0.7&nbsp;cm. This time
+                        the curve is smooth.
+                    </p>
+                    <p>
+                        It also bends. The first 4&nbsp;cm take 14 seconds and the next 4
+                        take 28. A front that is carried along, like the edge of a shadow,
+                        keeps its speed. A front that spreads by conduction slows down,
+                        because the farther the cold has gone, the gentler the slope of
+                        temperature that drives it.
+                    </p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/ie-sensors-rulers-ice.png" alt="The analyzer 45 seconds into a recording of a wooden ruler and a metal ruler lying side by side, each with an ice cube on its lower end. The metal ruler is cold along about half its length; the wooden ruler shows no change. A length scale along the rulers is labeled 10 cm. A front sensor along the metal ruler reads S1, x 6.33 cm, T equals 35 degrees, and one along the wooden ruler reads no front. A thermoruler along the metal ruler reads R1, dT/dx plus 0.691 degrees per centimeter. A heat flow arrow on the metal ruler, a small rectangle with arrows pointing toward the ice, reads H1, q 977 watts per square meter. Top graph, x, Position of the 35 degree front from A: the metal ruler's curve starts at 14 seconds and rises, bending over, to 9.6 cm at 70 seconds; the wooden ruler's stays below 0.7 cm. Bottom left graph, dT/dx: zero for the first 10 seconds, then rising to 0.77 degrees per centimeter at one minute, where it levels off. Bottom right graph, q, Conducted heat flux: about 200 watts per square meter at the start, rising to 1,200 at the end.">
+                        <figcaption><strong>Figure 13:</strong> A wooden ruler and a metal ruler with an ice cube on the lower end of each, 45 seconds into the recording. S1 and S2 are front sensors along the two rulers, R1 a thermoruler and H1 a heat flow arrow on the metal one. Top: how far the 35&nbsp;&deg;C front has traveled from the ice. Bottom left: the slope of the temperature along the metal ruler. Bottom right: the heat conducted along it.</figcaption>
+                    </figure>
+
+                    <p>
+                        A <strong>thermoruler</strong> measures that slope. It is a line, and
+                        its T(r) graph shows the temperature along it for the frame on
+                        screen. In every frame it also reads
+                        <strong>d<i>T</i>/d<i>x</i></strong>: the mean slope of the
+                        temperature along it, in degrees per centimeter
+                        once the picture has a length scale. Laid along the metal ruler from
+                        the ice upward, it reads zero before the ice, 0.5&nbsp;&deg;C/cm at
+                        25 seconds, and 0.77 at one minute, where it levels off (lower left
+                        of Figure 13). A slope that has stopped changing is the mark of a
+                        steady state: the ruler takes in as much heat along its length as
+                        the ice takes out at its end.
+                    </p>
+                    <p>
+                        The <strong>heat flow arrow</strong> turns a slope into a flow. It
+                        is a small region with arrows in it, and it reads how steeply the
+                        temperature falls across the region,
+                        |&nabla;<i>T</i>|, and in which direction. Give it the thermal
+                        conductivity of the material, in its Settings, and it reads the heat
+                        conducted, <i>q</i> = <i>k</i>&middot;|&nabla;<i>T</i>|. With
+                        <mark class="v2-draft">16&nbsp;W/(m&middot;K), the value for
+                        stainless steel</mark>, the arrow on the metal ruler reads
+                        1,000&nbsp;W/m&sup2; at 45 seconds and 1,200 at the end (lower right
+                        of Figure 13).
+                    </p>
+                    <p>
+                        Two things about that number. Before the ice is there the arrow
+                        does not read zero but about 200&nbsp;W/m&sup2;. A size is never
+                        negative, so the noise of the picture does not cancel in it the way
+                        it does in d<i>T</i>/d<i>x</i>. Read how far the arrow rises, not
+                        where it starts. And the square meters are those of the
+                        ruler&rsquo;s cross-section, which is small. If the ruler is
+                        <mark class="v2-draft">3&nbsp;cm wide and 1&nbsp;mm thick</mark>,
+                        its cross-section is 0.3&nbsp;cm&sup2;, and the heat that travels
+                        along it to the ice is about 0.04&nbsp;W. The metal carries the cold
+                        a long way, and very little heat.
+                    </p>
+
+                    <h2 class="v2-exp" id="limits">What the numbers depend on</h2>
+                    <ul class="v2-features">
+                        <li><span class="v2-feature-icon">1</span><div class="v2-feature-body"><strong>What you type in.</strong> The watts of the calorimeter sensor are only as good as the mass and the specific heat you gave it, and those of the heat loss sensor as good as the emissivity and the convection coefficient, and those of the heat flow arrow as good as the conductivity. The centimeters are only as good as the length scale.</div></li>
+                        <li><span class="v2-feature-icon">2</span><div class="v2-feature-body"><strong>What the camera sees.</strong> Every sensor reads a surface. It knows nothing of the inside of the ice or the underside of the pan, and a bare metal surface reads colder than it is.</div></li>
+                        <li><span class="v2-feature-icon">3</span><div class="v2-feature-body"><strong>What kind of number it is.</strong> A thermal camera is better at differences and changes than at absolute temperatures. A difference, a rate, or an area that shrinks to zero can be trusted further than &ldquo;1.8&nbsp;&deg;C.&rdquo;</div></li>
+                    </ul>
+                    <p>
+                        Which brings us back to the pan. After the burner is turned off it
+                        loses about <mark class="v2-draft">290&nbsp;W</mark>, and its top
+                        surface gives off about <mark class="v2-draft">50&nbsp;W</mark>. Where
+                        does the rest go? Into the stove under it, which the camera cannot
+                        see? Into the rim and the handle, which were cooler than the bottom
+                        and are still warming? Or is the mass I typed in simply too large for
+                        the part of the pan the sensor looks at? The sensors turn the
+                        question into numbers. Answering it takes another experiment.
+                    </p>
+
+                    <h2 class="v2-exp" id="try">Try it yourself</h2>
+                    <p>
+                        The sensors are on the IE website,
+                        <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">ie.intofuture.org</a>.
+                        Open a recording and point at the sensor key at the top of the
+                        toolbar beside the picture. A row slides out: Thermometer,
+                        Thermoruler, Protractor, Length scale, and More, which opens the
+                        catalog of all the sensors. To make a thermometer read an area,
+                        right-click it and choose Measuring Area. Right-click a sensor to choose which of its readings
+                        its label shows, to change its type, or to give it the numbers it
+                        needs. The Charts tab offers a graph for every reading that is on the
+                        picture.
+                    </p>
+                    <p>
+                        One sensor of the table has not been used here: the emissivity
+                        sensor. It
+                        finds the emissivity of a surface from a patch of known emissivity
+                        beside it, a strip of tape for instance, and it needs an object well
+                        above or below the temperature of the room. It is waiting for a good
+                        experiment.
+                    </p>
+                    <div class="v2-cta">
+                        <a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org">Open Infrared Explorer</a>
+                    </div>
+
+                    <a class="v2-backlink" href="ie.html">&larr; Back to Infrared Explorer</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>includeFooter();</script>
+
+</div>
+
+<script src="js/v2.js"></script>
+<script src="js/bootstrap.js"></script>
+
+</body>
+</html>
