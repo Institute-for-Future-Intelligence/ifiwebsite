@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What Can a Thermal Camera Measure Besides Temperature? Virtual Sensors in Infrared Explorer — Institute for Future Intelligence</title>
-    <meta name="description" content="Twelve virtual sensors of Infrared Explorer: what each one reads and what it is for, in one table, and then at work on five experiments: ice melting in a dish of water, a pan heating on a stove, hot water cooling in a water bath, a sheet of paper laid over a dish of water, and a metal ruler beside a wooden one.">
+    <meta name="description" content="Twelve virtual sensors of Infrared Explorer: what each one reads and what it is for, in one table, and then at work on five experiments: ice melting in a dish of water, a pan heating on a stove, warm air rising from a cup of hot water, a sheet of paper laid over a dish of water, and a metal ruler beside a wooden one.">
 
     <style>
         @import url("css/system.base.css");
@@ -43,14 +43,14 @@
         - ie-sensors-zh.html is this article in Chinese. The two are changed together.
         - The numbered figures are screenshots of the analyzer with the sensors put on the recording for
           this article; each is a link to its picture at full size. The recordings the text links to are
-          the public originals, which open without these sensors. Figures 11 and 14 are plots made from
-          CSV exported from the charts, and their labels are in English in both languages.
+          the public originals, which open without these sensors. Figure 13 is a plot made from CSV
+          exported from a chart, and its labels are in English in both languages.
         - The rows of small frames (figure.v2-strip) are not numbered figures. Their pictures,
           image/ie-sensors-strip-*.jpg, are plain frames of the public recordings and are shared by the two
           languages; the time under each is written here in the HTML. A strip whose frames share one color
           scale has that scale drawn under it (div.v2-strip-scale: the two ends of the range the frames
-          were locked to), so its caption does not say the range again. The two strips in the camera's
-          own colors have no bar: the camera rescales every frame.
+          were locked to), so its caption does not say the range again. The strip in the camera's
+          own colors has no bar: the camera rescales every frame.
     -->
 
     <style>
@@ -208,9 +208,9 @@
                         the temperature of a point or of an area. This article
                         first lists twelve virtual sensors, with what each one reads and what it
                         is for, and then puts them to work on five experiments with everyday
-                        things: ice melting in a dish of water, a pan heating on a stove, hot
-                        water cooling, a sheet of paper over a dish of water, and a metal
-                        ruler beside a wooden one.
+                        things: ice melting in a dish of water, a pan heating on a stove, warm
+                        air rising from a cup of hot water, a sheet of paper over a dish of
+                        water, and a metal ruler beside a wooden one.
                     </p>
 
                     <figure class="v2-flow">
@@ -263,12 +263,12 @@
                                 <tr>
                                     <td><span class="v2-sensor-name">Thermometer</span><span class="v2-sensor-shape">a point, or an area</span></td>
                                     <td><i>T</i>, the temperature of a point or the mean of an area, and d<i>T</i>/d<i>t</i>, how fast it changes. Over an area also &sigma;, how uneven the area is; <i>T</i><sub>min</sub> and <i>T</i><sub>max</sub>, its coldest and hottest points; and <i>T</i><sub>50</sub> and &Delta;<i>T</i><sub>90</sub>, how its temperatures are spread.</td>
-                                    <td>How one place warms or cools, and how even an area is.<span class="v2-sensor-asks"><a href="#thermometer">When have two things reached equilibrium?</a><a href="#spread">What can one thermometer say about a whole dish?</a><a href="#rate">How fast is the pan heating, and when was the burner turned off or down?</a></span></td>
+                                    <td>How one place warms or cools, and how even an area is.<span class="v2-sensor-asks"><a href="#spread">What can one thermometer say about a whole dish?</a><a href="#rate">How fast is the pan heating, and when was the burner turned off or down?</a></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="v2-sensor-name">Differential thermometer</span><span class="v2-sensor-shape">two or more probes, each a point or an area</span></td>
                                     <td>&Delta;<i>T</i>, how much warmer each probe is than the reference probe, A.</td>
-                                    <td>What drives heat from one place to another, and how one thing differs from a control beside it. The camera&rsquo;s own wobble is the same at every probe and cancels.<span class="v2-sensor-asks"><a href="#differential">What is the hot water cooling toward?</a><a href="#wobble">Can a camera that wobbles by 0.3&nbsp;&deg;C measure a change of 1&nbsp;&deg;C?</a></span></td>
+                                    <td>How one thing differs from a control beside it. The camera&rsquo;s own wobble is the same at every probe and cancels.<span class="v2-sensor-asks"><a href="#wobble">Can a camera that wobbles by 0.3&nbsp;&deg;C measure a change of 1&nbsp;&deg;C?</a></span></td>
                                 </tr>
                                 <tr class="v2-sensors-group"><th colspan="3" scope="colgroup">Lines</th></tr>
                                 <tr>
@@ -278,8 +278,8 @@
                                 </tr>
                                 <tr>
                                     <td><span class="v2-sensor-name">Thermoprotractor</span><span class="v2-sensor-shape">an arc or a circle</span></td>
-                                    <td>T(&theta;), the temperature around the arc in the frame on screen; &Delta;<i>T</i>, the hottest place on the arc minus the coldest; and &theta;(<i>T</i><sub>max</sub>) and &theta;(<i>T</i><sub>min</sub>), the angles of those two places.</td>
-                                    <td>Whether something round is heated evenly, and which side is hotter.<span class="v2-sensor-asks"><a href="#protractor">Which side of the pan is hotter, and by how much?</a></span></td>
+                                    <td>T(&theta;), the temperature around the arc in the frame on screen; T(&rho;), the temperature out from its center; &Delta;<i>T</i>, the hottest place on the arc minus the coldest; and &theta;(<i>T</i><sub>max</sub>) and &theta;(<i>T</i><sub>min</sub>), the angles of those two places.</td>
+                                    <td>Whether heat has a direction: the same all the way around, or more to one side, and at what angle.<span class="v2-sensor-asks"><a href="#protractor">Which side of the pan is hotter, and by how much?</a><a href="#plume">Which way does the heat of the cup go?</a></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="v2-sensor-name">Front sensor</span><span class="v2-sensor-shape">a line, and a temperature</span></td>
@@ -331,10 +331,6 @@
                         A small dish of ice from the freezer stands in a larger dish of water
                         for about 90 minutes, and the ice melts
                         (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/nQ4pjUvK2IekanBzCgE6">recording</a>).
-                        The sections below look at this one recording through different
-                        sensors. Each of them measures something different and shows what
-                        the others cannot, and what one finds can be checked against
-                        another.
                     </p>
 
                     <figure class="v2-strip">
@@ -350,66 +346,52 @@
                         <figcaption>The recording at six moments. The right side of the ice goes first, what is left lies against the left side of the dish, and all of it is gone before the hour is out; by the end the small dish can hardly be told from the water around it.</figcaption>
                     </figure>
 
-                    <div class="v2-tool" id="thermometer">
-                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-dot-circle-o"></i></span>
-                        <div>
-                            <h3>Two thermometers: an ellipse and a ring</h3>
-                            <p class="v2-question">When have two things reached equilibrium?</p>
-                        </div>
-                    </div>
                     <p>
-                        Equilibrium means that everything is at the same temperature. The
-                        direct way to watch for it is to put a thermometer on each of the two
-                        things and wait for them to read the same. A thermometer reads a point
-                        or, with a measuring area, the mean of that area, and the area can be a
-                        rectangle, an ellipse, or a ring. The ice dish takes an ellipse. The
-                        water is harder, because it lies all the way around the ice dish, and
-                        an ellipse over it would take in the ice dish too. This is what the
-                        <strong>ring</strong> is for: an ellipse with a hole in its middle,
-                        which reads only the band between the two. I laid the ring&rsquo;s
-                        outer edge on the rim of the larger dish and its hole over the ice
-                        dish, and named the two thermometers Water and Ice dish (Figure 2).
+                        Start with the most familiar way to look at it: put a thermometer on
+                        each of the two things and wait for them to read the same, which is
+                        equilibrium. The ice dish takes an ellipse. The water lies all the
+                        way around the ice dish, and that
+                        takes a <strong>ring</strong>: an ellipse with a hole in its middle,
+                        which reads only the band between the hole and the outer edge
+                        (Figure 2).
                     </p>
 
                     <figure class="v2-screenshot">
-                        <a href="image/ie-sensors-ice-ring.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-ice-ring.png" width="2529" height="1440" loading="lazy" alt="The analyzer 30 minutes into the recording, with the color scale locked from 3 to 25 degrees. Two thermometers share one center. One has a ring as its measuring area: its outer edge lies on the rim of the larger dish and its hole covers the ice dish, so it reads the water between the two; its label reads Water, 16.51 degrees. The other has an ellipse on the ice dish, with the dark patch of ice in its left half; its label reads Ice dish, 7.57 degrees. One graph, T(t), Temperature over time. The purple curve, Water, starts at 21 degrees, falls to between 16 and 17 degrees in the first 12 minutes, stays there until about 55 minutes, and rises to about 18 degrees at the end. The red curve, Ice dish, starts at minus 6 degrees, jumps to about 4 degrees within two minutes, stays there for about 15 minutes, and then climbs steadily toward the purple curve, ending just under it. An orange line marks 30 minutes, the frame on screen, and a gray line marks 54:15, where the pointer is: Water 16.7 degrees, Ice dish 14.2 degrees."></a>
-                        <figcaption><strong>Figure 2:</strong> Two thermometers, 30 minutes into the recording. Water has a ring as its measuring area and reads the water between the two dishes; Ice dish has an ellipse on the ice dish. In the T(t) graph the purple curve is the water and the red curve the ice dish. The orange line is the frame on screen, and the gray line is the pointer, at 54:15.</figcaption>
+                        <a href="image/ie-sensors-ice-ring.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-ice-ring.png" width="2529" height="1440" loading="lazy" alt="The analyzer 30 minutes into the recording, with the color scale locked from 3 to 25 degrees. Two thermometers share one center. One has a ring as its measuring area: its outer edge lies on the rim of the larger dish and its hole covers the ice dish, so it reads the water between the two; its label reads Water, 16.51 degrees. The other has an ellipse on the ice dish, with the dark patch of ice in its left half; its label reads Ice dish, 7.57 degrees. A third thermometer has a tall rectangle on the bare table to the right of the dishes; its label reads Table, 21.78 degrees. One graph, T(t), Temperature over time. The purple curve, Water, starts at 21 degrees, falls to between 16 and 17 degrees in the first 12 minutes, stays there until about 55 minutes, and rises to about 18 degrees at the end. The red curve, Ice dish, starts at minus 6 degrees, jumps to about 4 degrees within two minutes, stays there for about 15 minutes, and then climbs steadily toward the purple curve, ending just under it. The green curve, Table, starts at 24 degrees, sinks to about 21.5 degrees in the first half hour and stays near there, with the same small bumps as the other two curves. An orange line marks 30 minutes, the frame on screen, and a gray line marks 54:15, where the pointer is: Table 21.8 degrees, Water 16.7 degrees, Ice dish 14.2 degrees."></a>
+                        <figcaption><strong>Figure 2:</strong> Three thermometers, 30 minutes into the recording. Water has a ring as its measuring area and reads the water between the two dishes; Ice dish has an ellipse on the ice dish; Table has a rectangle on the bare table to the right of the dishes. In the T(t) graph the purple curve is the water, the red curve the ice dish, and the green curve the table. The orange line is the frame on screen, and the gray line is the pointer, at 54:15.</figcaption>
                     </figure>
 
                     <p>
-                        The purple curve is the water. It starts at 21&nbsp;&deg;C, falls to
-                        between 16 and 17&nbsp;&deg;C in the first 12 minutes, and stays there
-                        for as long as there is ice; only after the ice is gone does it warm
-                        again, toward 18&nbsp;&deg;C. So the natural reading is that the water
-                        is giving its heat to the ice. Evaporation cools a water surface too,
-                        and this recording cannot fully separate the two.
+                        In the T(t) graph of Figure 2 the purple curve is the water and the red
+                        curve the ice dish. You can make out that the red curve stays near
+                        4&nbsp;&deg;C for a while before it starts to climb: the plateau of
+                        melting ice. This thermometer reads the mean temperature of its
+                        measuring area, and that area holds a mixture of ice and water, so the
+                        plateau does not stand out clearly in the graph. Equilibrium is the gap
+                        between the two curves closing: at two minutes they are 16 degrees
+                        apart, at 54 minutes, when the last of the ice goes (the pointer in the
+                        figure), still 2.5 degrees, and at 85 minutes about 0.7.
                     </p>
                     <p>
-                        The red curve is the ice dish. It comes up from below zero to about
-                        4&nbsp;&deg;C within two minutes and stays there for a quarter of an
-                        hour. Then it climbs, because this thermometer averages the ice
-                        together with the meltwater around it, and the ice is shrinking.
-                        <a href="ie-analysis.html">What Can a Thermal Video Tell You?</a>
-                        follows the same recording with three thermometers and goes through
-                        these three stages: the jump, the plateau, and the climb.
+                        A third thermometer, Table, lies on the bare table to the right of the
+                        dishes as a reference; it is the green curve in Figure 2. Nothing
+                        happens on the table. Every small bump of the green curve is on the
+                        purple and the red curve too, so the bumps are the camera&rsquo;s and not
+                        the dishes&rsquo;. In the first half hour the green curve also sinks by
+                        about 2.5 degrees. A table does not cool like that by itself, so this
+                        is most likely the camera&rsquo;s own reading drifting, and about half
+                        of the purple curve&rsquo;s fall in that time comes the same way.
+                        Once it has settled, the table is at about 21.5&nbsp;&deg;C, and the two
+                        dishes end at 17 to 18&nbsp;&deg;C: they are close to equilibrium with
+                        each other and still about 4 degrees from the table.
                     </p>
                     <p>
-                        Equilibrium is the gap between the two curves closing. Two minutes in,
-                        the gap is 16 degrees, and it narrows steadily. At 54 minutes the last
-                        of the ice goes, as the sensors below will show, and the curves are
-                        still 2.5 degrees apart (the pointer in Figure 2): the meltwater in the
-                        small dish is colder than the water around it. From there the gap
-                        closes slowly, and at 85 minutes it is still about 0.7 degrees. The ice
-                        being gone is not yet equilibrium. Over this long recording both curves
-                        wobble by about a degree. The wobble is the camera&rsquo;s and not the
-                        dishes&rsquo;, and <a href="#wobble">Experiment 4</a> shows how to
-                        cancel it. Here the two curves rise and fall together, so the gap is
-                        steadier than either curve.
-                    </p>
-                    <p>
-                        The two thermometers say how far the two dishes are from equilibrium.
+                        Thermometers say how far the two dishes are from equilibrium.
                         They do not say how much ice is left, where it is, or which of its
-                        edges is retreating. For that there are other sensors.
+                        edges is retreating. The sections below look at this one recording
+                        through other sensors. Each of them measures something different
+                        and shows what the others cannot, and what one finds can be checked
+                        against another.
                     </p>
 
                     <div class="v2-tool" id="isotherm-area">
@@ -424,17 +406,17 @@
                         set on it. In every frame it counts the pixels of the region that are
                         colder (or hotter) than that temperature and reports them as a share of
                         the region. I drew it as an ellipse on the rim of the ice dish and set
-                        it to &ldquo;colder than 5&nbsp;&deg;C&rdquo; (Figure 3). Its label
-                        carries that condition after the reading:
-                        (T&nbsp;&lt;&nbsp;5&nbsp;&deg;C).
+                        it to &ldquo;colder than 5&nbsp;&deg;C&rdquo; (Figure 3).
                     </p>
                     <p>
-                        A share is a percentage. To get square centimeters the picture needs a
-                        <strong>length scale</strong>: a line that you lay over something whose
-                        size you know and label with its length. Here it lies under the ice
-                        dish and is as long as the dish is wide, 9&nbsp;cm. The scale belongs
-                        to the picture, not to one sensor: with it, every sensor on the
-                        picture that reads a length or an area reports it in centimeters.
+                        A share is only a percentage; it does not say how large the cold part
+                        is. To know its real area, the picture has to be told one real size:
+                        draw a line over something whose size you know and label it with its
+                        real length. That line is the <strong>length scale</strong>, and it
+                        sets the scale of the whole picture. Here it lies under the ice dish
+                        and is as long as the dish is wide, 9&nbsp;cm. Without it a sensor
+                        knows only pixels; with it, every reading that depends on size (a
+                        distance, an area, a speed, a temperature gradient) is in real units.
                     </p>
 
                     <figure class="v2-screenshot">
@@ -443,21 +425,18 @@
                     </figure>
 
                     <p>
-                        The lower left graph of Figure 3 is the answer. The cold area starts at
-                        63&nbsp;cm&sup2;, which is the whole dish, shrinks steadily, and
-                        reaches zero at 54 minutes, the minute marked in Figure 2. The Ice dish
-                        thermometer gave one mean for the whole dish. This sensor says how much
-                        of the dish is still cold at every moment.
+                        The lower left graph of Figure 3 shows the cold area against time. It
+                        starts at 63&nbsp;cm&sup2;, which is the whole dish, shrinks steadily,
+                        and reaches zero at 54 minutes. The area thermometer gave one mean
+                        for the whole dish. This sensor says how much of the dish is still
+                        cold at every moment.
                     </p>
                     <p>
-                        Two cautions. The sensor measures the cold part of the surface, not
-                        the mass of the ice. And 5&nbsp;&deg;C is my choice. Ice melts at
-                        0&nbsp;&deg;C, but melting ice is wet: what the camera sees is the
-                        water on it, at zero or a little above. A pixel at the edge of the
-                        ice sees ice and water together, and the absolute reading of a
-                        thermal camera can be off by a few degrees. So the threshold has to
-                        sit a little above zero. A different threshold gives a different
-                        area.
+                        Why 5&nbsp;&deg;C, and not the 0&nbsp;&deg;C at which ice melts?
+                        Melting ice is wet: what the camera sees is the water on it, at zero
+                        or a little above. A pixel at the edge of the ice sees ice and water
+                        together, and the absolute reading of a thermal camera can be off by
+                        a few degrees. So the threshold has to sit a little above zero.
                     </p>
 
                     <div class="v2-tool" id="coldest-point">
@@ -468,11 +447,14 @@
                         </div>
                     </div>
                     <p>
-                        Melting ice takes in heat without getting warmer. The Ice dish
-                        thermometer of Figure 2 does not show that: between minute 5 and minute
-                        45 it rises from 4.2 to 9.7&nbsp;&deg;C. A curve that climbs by more
-                        than five degrees is not a plateau, because what it describes is the
-                        whole ice dish, not the ice.
+                        Melting ice takes in heat without getting warmer. That heat is called
+                        latent heat: it turns the ice into water instead of raising its
+                        temperature. The heat that melts 1 gram of ice would warm that gram of
+                        water from 0&nbsp;&deg;C to 80&nbsp;&deg;C. The Ice dish thermometer of
+                        Figure 2 does not show the steady temperature clearly: between minute 5
+                        and minute 45 it rises from 4.2 to 9.7&nbsp;&deg;C. A curve that climbs
+                        by more than five degrees is not a plateau, because what it describes
+                        is the whole ice dish, not the ice.
                     </p>
                     <p>
                         A <strong>hot-spot tracker</strong> follows the hottest or the coldest
@@ -828,7 +810,9 @@
                         21&nbsp;&deg;C and 10&nbsp;W/(m&sup2;&middot;K) for still air, the top
                         of the pan gives off about 70&nbsp;W at its hottest and a little less
                         as it cools. That is only about a quarter of the 290&nbsp;W the pan
-                        loses as it cools.
+                        loses as it cools. Energy does not vanish, so the other three quarters
+                        left where this sensor cannot see: through the bottom and the sides of
+                        the pan, and into the stove it stands on.
                     </p>
 
                     <div class="v2-tool" id="protractor">
@@ -928,107 +912,104 @@
                     </p>
                     <p>
                         The |&nabla;<i>T</i>| graph on the right shows how many degrees the
-                        temperature changes for every centimeter across the pan. The
-                        larger that number, the faster heat runs through the metal. It
-                        grows all through the heating and reaches about 1&nbsp;&deg;C/cm at
-                        72 seconds: the pan is 30&nbsp;cm wide, so one side is about 30
-                        degrees from the other, which agrees with the difference the
-                        thermoprotractor read. Then it falls back to about
-                        0.6&nbsp;&deg;C/cm: the difference across the pan has shrunk, and
-                        heat runs more slowly inside it.
+                        temperature changes for every centimeter across the pan. The larger
+                        that number, the faster heat runs through the metal. This is
+                        Fourier&rsquo;s law: the heat conducted is proportional to the
+                        temperature gradient, and the factor between them is the thermal
+                        conductivity of the material. That number grows all through the heating
+                        and reaches about 1&nbsp;&deg;C/cm at 72 seconds: the pan is 30&nbsp;cm
+                        wide, so one side is about 30 degrees from the other, which agrees with
+                        the difference the thermoprotractor read. Then it falls back to about
+                        0.6&nbsp;&deg;C/cm: the difference across the pan has shrunk, and heat
+                        runs more slowly inside it.
                     </p>
 
-                    <h2 class="v2-exp" id="experiment-3"><span class="v2-exp-num">Experiment 3</span>Hot water cooling</h2>
+                    <h2 class="v2-exp" id="experiment-3"><span class="v2-exp-num">Experiment 3</span>Warm air rising from a cup of hot water</h2>
                     <p>
-                        A small dish of hot water stands in a larger dish of water at room
-                        temperature for twenty minutes
-                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/608620fad530c10022650bac">recording</a>).
-                        This section looks at the recording through a thermometer and a
-                        differential thermometer. One reads how fast the hot water cools and
-                        the other what it is cooling toward, and the two readings together
-                        test a law.
+                        A cup of hot water has a lid on it, and a sheet of paper stands upright
+                        right above the cup
+                        (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/e9Dem0bGh0QbZLkL8WxD">recording</a>).
+                        A thermal camera does not see air. What it sees is the paper: the warm
+                        air rises along the paper and heats it where it passes. The lid keeps
+                        the water vapor in, so the mark on the paper comes from the warm air
+                        alone.
                     </p>
 
-                    <figure class="v2-strip">
-                        <ol>
-                            <li><img src="image/ie-sensors-strip-water-1.jpg" width="360" height="360" loading="lazy" alt="Visible-light frame at the start: a small clear dish standing inside a larger one, on a dark table.">0 s<span class="v2-strip-note">visible light</span></li>
-                            <li><img src="image/ie-sensors-strip-water-2.jpg" width="360" height="360" loading="lazy" alt="Thermal frame at 15 seconds: the small dish is bright, the water around it dark.">15 s</li>
-                            <li><img src="image/ie-sensors-strip-water-3.jpg" width="360" height="360" loading="lazy" alt="At 1 minute: a warm ring has formed in the water around the small dish.">1 min</li>
-                            <li><img src="image/ie-sensors-strip-water-4.jpg" width="360" height="360" loading="lazy" alt="At 3 minutes: the warm ring is wider.">3 min</li>
-                            <li><img src="image/ie-sensors-strip-water-5.jpg" width="360" height="360" loading="lazy" alt="At 8 minutes: the warmth fills the larger dish.">8 min</li>
-                            <li><img src="image/ie-sensors-strip-water-6.jpg" width="360" height="360" loading="lazy" alt="At 20 minutes: the small dish is still the brightest thing in the picture, and the ring of water around it is darker than the table.">20 min</li>
-                        </ol>
-                        <figcaption>The recording at six moments. The first frame is in visible light. The others keep the camera&rsquo;s own colors, and the camera rescales them in every frame: the brightest yellow is 58&nbsp;&deg;C in the second frame and 22.5&nbsp;&deg;C in the last, so the hot water looks as bright at the end as at the start. What the colors do show is where its heat goes: into the water around it.</figcaption>
-                    </figure>
-
-                    <div class="v2-tool" id="differential">
-                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-exchange"></i></span>
+                    <div class="v2-tool" id="plume">
+                        <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-compass"></i></span>
                         <div>
-                            <h3>Differential thermometer</h3>
-                            <p class="v2-question">What is the hot water cooling toward?</p>
+                            <h3>Thermoprotractor: T(&theta;)</h3>
+                            <p class="v2-question">Which way does the heat of the cup go?</p>
                         </div>
                     </div>
                     <p>
-                        Newton&rsquo;s law of cooling says that a warm object cools at a rate
-                        proportional to how much warmer it is than its surroundings:
-                    </p>
-                    <p class="v2-eq">d<i>T</i>/d<i>t</i> = &minus;(<i>T</i> &minus; <i>T</i><sub>s</sub>) / <i>&tau;</i></p>
-                    <p>
-                        Both sides of the law can now be measured. The left side is the
-                        thermometer&rsquo;s d<i>T</i>/d<i>t</i>. The right side is a difference
-                        between two places, and that is what a <strong>differential
-                        thermometer</strong> reads. It has a reference probe, A, and one or
-                        more other probes, each a point or an area, and it reports how much
-                        warmer each of them is than A.
-                    </p>
-                    <p>
-                        The law does not say what &ldquo;the surroundings&rdquo; are. Is the
-                        hot water cooling toward the room, or toward the water it stands in? To
-                        find out I put the reference A in the outer water, probe B on the hot
-                        water, and probe C on the table, which stands for the room (Figure 10).
+                        On the pan the thermoprotractor was closed into a full circle. Here it
+                        is a half circle: its center is at the lower edge of the paper, right
+                        above the cup, and it opens upward. Its scale runs counterclockwise
+                        from 0&deg; on the right to 180&deg; on the left, with 90&deg; straight
+                        up (Figure 10). A protractor can have several arcs. Here it has three,
+                        at 100%, 67% and 33% of the radius of the outermost, and each of them
+                        is a curve in the T(&theta;) graph.
                     </p>
 
                     <figure class="v2-screenshot">
-                        <a href="image/ie-sensors-hot-water.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-hot-water.png" width="2529" height="1440" loading="lazy" alt="The analyzer three minutes into the recording of a small dish of hot water in a larger dish of water. A thermometer with a circular measuring area covers the hot water; its label reads Hot water, dT/dt minus 0.058 degrees per second. A differential thermometer has its reference A in the outer water, reading 24.7 degrees, a probe B on the hot water, reading plus 13.4 degrees, and a probe C on the table at the lower left, reading minus 6.2 degrees. Top graph, T(t), Temperature over time: the hot water falls from 57 to about 20 degrees along a curve that flattens; the outer water rises from 20 to 25 degrees in the first minutes and then falls slowly to about 17.5. Bottom left graph, dT/dt, Rate of temperature change: from minus 0.17 degrees per second at the start toward zero. Bottom right graph, Delta T, Temperature difference: hot water minus outer water falls from 36 to about 2 degrees; table minus outer water dips to minus 6.5 and returns to about plus 1.5."></a>
-                        <figcaption><strong>Figure 10:</strong> A thermometer on the hot water and a differential thermometer with three probes, three minutes into the recording. Top: the hot water and the outer water (the reference, A). Bottom left: the rate of change of the hot water. Bottom right: the hot water (solid) and the table (dashed), each against the outer water.</figcaption>
+                        <a href="image/ie-sensors-plume-protractor.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-plume-protractor.png" width="2529" height="1440" loading="lazy" alt="The analyzer 90 seconds into the recording, with the color scale from 21.1 to 69.1 degrees. At the bottom of the picture is a cup of hot water with a lid on it; a sheet of paper stands upright right above the cup, with a vertical warm band on it going up from the cup, and the rest of the paper is at about 23 degrees. A thermoprotractor in the shape of a half circle has its center at the lower edge of the paper, right above the cup, and opens upward; its scale runs counterclockwise from 0 degrees on the right to 180 degrees on the left, and it has three concentric arcs. A red dot on the outermost arc is at 90 degrees and a blue dot at 0 degrees. Its label reads P1 180 degrees, theta(Tmax) 91 degrees. Four graphs. Top left, Delta T, Temperature difference: near zero at the start, a rise to about 5.5 degrees between 4 and 14 seconds, then a slow rise to about 11 degrees at the end. Top right, theta, Hottest and coldest directions: the solid curve, of the hottest point, jumps about in the first few seconds and stays near 90 degrees from 10 seconds on; the dashed curve, of the coldest point, is at 0 degrees nearly all the time. Bottom left, T(theta) at 90 seconds, three curves: the solid curve of the outermost arc has a narrow peak of about 33 degrees at 89 degrees and is at about 23 degrees at both ends; the long-dashed curve of the middle arc has a peak of about 34 degrees at 95 degrees; the short-dashed curve of the innermost arc has a wide peak of about 36 degrees near 104 degrees and is between 25 and 27 degrees at its ends. Bottom right, T(rho) at 90 seconds: from about 38.5 degrees at the center down to about 29 degrees at a third of the radius and to about 24.6 degrees at the outermost arc."></a>
+                        <figcaption><strong>Figure 10:</strong> A thermoprotractor on the paper, 90 seconds into the recording, with the angle of the hottest place, &theta;(<i>T</i><sub>max</sub>), on its label. The red dot is the hottest place on the outermost arc and the blue dot the coldest. Top left: &Delta;<i>T</i> against time. Top right: the angle of the hottest place (solid) and of the coldest (dashed) against time. Bottom left: T(&theta;); the solid curve is the outermost arc, the long-dashed curve the middle one, and the short-dashed curve the innermost. Bottom right: T(&rho;), the temperature out from the center.</figcaption>
                     </figure>
 
                     <p>
-                        Start with the T(t) graph at the top of Figure 10. The purple curve is
-                        the hot water: it falls from 57 to 19.5&nbsp;&deg;C, more and more
-                        slowly. The green curve is the outer water, the reference probe A. The
-                        d<i>T</i>/d<i>t</i> graph at the lower left is the hot water&rsquo;s
-                        rate of change: the curve starts at &minus;0.17&nbsp;&deg;C per second
-                        and fades toward zero. In the &Delta;<i>T</i> graph at the lower right,
-                        the solid green curve is the hot water&rsquo;s lead over the outer
-                        water: it shrinks from 36 to 2&nbsp;&deg;C.
+                        Look at the T(&theta;) graph first (lower left of Figure 10). Each of
+                        the three curves has one peak, and all three are between 90&deg; and
+                        105&deg;, which is close to straight up. On both sides of the peak the
+                        curves are flat and near room temperature. So the heat goes one way
+                        only: up.
                     </p>
                     <p>
-                        To test the law, I exported the two lower graphs of Figure 10 as CSV
-                        and plotted them as Figure 11. Each point is one moment of the
-                        recording: the vertical axis is the rate of change of the hot water at
-                        that moment, and the horizontal axis is how far the hot water is above
-                        its surroundings at that moment. If the law holds, the points should
-                        lie on a straight line. With the outer water as the surroundings (blue
-                        circles) they do, and the slope of the line gives a time constant
-                        <i>&tau;</i> of about 200 seconds. With the table as the surroundings
-                        (orange squares) the points bend.
+                        This is convection. The lid heats the air above it, the warm air is
+                        lighter than the air around it and is pushed up, and the heat goes with
+                        the air. So the direction is set by gravity: wherever the cup stands,
+                        the warm air goes up. Conduction in the pan was different: heat ran
+                        from the hot side to the cool side, whichever side that was.
+                    </p>
+                    <p>
+                        The differences between the three curves show the shape of this warm
+                        air. The farther from the cup, the lower the peak, and the narrower: on
+                        the innermost arc it takes about 60&deg;, on the outermost only about
+                        20&deg;. If the warm air spread like a fan, it would take about the
+                        same angle on every arc. A peak that narrows with distance means a
+                        column of about the same width all the way, going straight up.
+                    </p>
+                    <p>
+                        The column is narrower than the cup, less than half as wide. The air
+                        above the lid flows in from the rim toward the middle and rises there
+                        as one stream. At this height it has not spread yet, and its peak is
+                        only a little lower, so it has mixed very little with the air around
+                        it. Warm air that mixes strongly spreads into a cone that widens as it
+                        rises.
+                    </p>
+                    <p>
+                        Now the time. The solid curve of the &theta; graph (upper right) is the
+                        angle of the hottest place, and the &Delta;<i>T</i> graph (upper left)
+                        is the hottest place on the arc minus the coldest, which is how much
+                        warmer the band is than the paper beside it. The cup was put under the
+                        paper at about 4 seconds. Before that there is no warm band on the
+                        paper, and the angle means nothing. From 10 seconds on the angle stays
+                        near 90&deg;, and by 14 seconds &Delta;<i>T</i> is above 5 degrees.
+                    </p>
+                    <p>
+                        The paper is thin and follows the air passing it within seconds, so
+                        what the graphs show is close to the warm air as it is at that moment.
+                        But the temperature of the paper is not the temperature of the air: the
+                        paper is heated by the warm air and loses heat to the room, so it is
+                        cooler than the air that passes it.
+                    </p>
+                    <p>
+                        After that &Delta;<i>T</i> keeps rising slowly, to about 11 degrees at
+                        the end. The T(&rho;) graph (lower right) is the mean temperature
+                        around the arc at each radius, and it falls with the distance from the
+                        center.
                     </p>
 
-                    <figure class="v2-screenshot" style="max-width: 720px;">
-                        <a href="image/ie-sensors-newton.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-newton.png" width="1920" height="1120" loading="lazy" alt="A scatter plot. The horizontal axis is how far the hot water is above the reference, from 0 to 40 degrees; the vertical axis is dT/dt of the hot water, from 0 to minus 0.17 degrees per second. The blue circles, above the outer water, run from 36 degrees and minus 0.167 degrees per second at the lower right to 3 degrees and minus 0.01 at the upper left, close to a straight line, r equals minus 0.993. The orange squares, above the table, run from 38 degrees and minus 0.167 to 1 degree and minus 0.013; they are above their fitted line between 10 and 25 degrees and below it above 30 degrees and below 5, r equals minus 0.958."></a>
-                        <figcaption><strong>Figure 11:</strong> The rate of change of the hot water against how far it is above its surroundings, plotted from the data exported from the two lower graphs of Figure 10. Blue circles: above the outer water. Orange squares: above the table. The two lines are straight-line fits.</figcaption>
-                    </figure>
-                    <div class="v2-callout">
-                        <p>
-                            <strong>The hot water is cooling toward the water it stands in, not
-                            toward the room.</strong> And that water does not hold still: the green curve of the T(t) graph
-                            shows it warming from 20 to 25&nbsp;&deg;C as it takes up the heat,
-                            then cooling again. Newton&rsquo;s law holds, but <i>T</i><sub>s</sub> is not a
-                            constant here, and the differential thermometer follows it frame by
-                            frame.
-                        </p>
-                    </div>
                     <h2 class="v2-exp" id="experiment-4"><span class="v2-exp-num">Experiment 4</span>A sheet of paper over a dish of water</h2>
                     <p>
                         Two dishes stand on a table, one empty and one with water in it, and 9
@@ -1036,8 +1017,8 @@
                         (<a target="_blank" rel="noopener noreferrer" href="https://ie.intofuture.org/experiments/6sZYNhw27XYRfyH98yaN">recording</a>).
                         The change to be measured is small: over the water, the paper becomes
                         only about a degree warmer than over the empty dish. This section uses
-                        a thermometer and a differential thermometer again, to see how a
-                        difference cancels the camera&rsquo;s wobble.
+                        a thermometer and a differential thermometer to see how a difference
+                        cancels the camera&rsquo;s wobble.
                     </p>
 
                     <figure class="v2-strip">
@@ -1056,24 +1037,26 @@
                     <div class="v2-tool" id="wobble">
                         <span class="v2-tool-icon" aria-hidden="true"><i class="fa fa-arrows-h"></i></span>
                         <div>
-                            <h3>A difference cancels what the camera adds</h3>
+                            <h3>Differential thermometer</h3>
                             <p class="v2-question">Can a camera that wobbles by 0.3&nbsp;&deg;C measure a change of 1&nbsp;&deg;C?</p>
                         </div>
                     </div>
                     <p>
-                        I put a thermometer on the dish of water, and a differential
-                        thermometer with three probes: its reference A on the empty dish, B
-                        on the very area the thermometer reads, and C on the bare table
-                        beside the sheet (Figure 12).
+                        A <strong>differential thermometer</strong> has a reference probe, A,
+                        and one or more other probes, each a point or an area, and it reports
+                        how much warmer each of them is than A. I put a thermometer on the
+                        dish of water, and a differential thermometer with three probes: its
+                        reference A on the empty dish, B on the very area the thermometer
+                        reads, and C on the bare table beside the sheet (Figure 11).
                     </p>
 
                     <figure class="v2-screenshot">
                         <a href="image/ie-sensors-paper.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-paper.png" width="2529" height="1440" loading="lazy" alt="The analyzer 17 seconds into the recording, when a sheet of paper covers both dishes; two notes, empty and water, mark where the dishes are. The paper is brightest in a disk over the dish of water. A thermometer with a circular measuring area on that disk reads Water, 23.40 degrees. A differential thermometer has its reference A on the paper over the empty dish, reading 22.4 degrees; a probe B on the same area as the thermometer, reading plus 1.0 degrees; and a small probe C on the bare table to the right of the sheet, reading minus 0.1 degrees. Left graph, T(t): the purple curve starts a little above 20 degrees, jumps to 23 at 9 seconds, climbs to about 23.7 and sinks back to 23; the green curve stays between 22.2 and 22.9; the two wobble in step. Right graph, Delta T: the solid curve lies near minus 2 for the first 8 seconds, jumps to plus 0.3 at 9 seconds, rises smoothly to plus 1.0 at 17 seconds, and sinks to plus 0.65 at 29 seconds; the dashed curve stays within 0.3 degrees of zero."></a>
-                        <figcaption><strong>Figure 12:</strong> A sheet of paper over an empty dish and a dish of water, 17 seconds into the recording; the two notes mark where the dishes are. A thermometer is on the dish of water. A differential thermometer has its reference A on the empty dish, probe B on the same area as the thermometer, and probe C on the bare table beside the sheet. Left: the thermometer (purple) and the reference (green). Right: the dish of water (solid) and the table (dashed), each against the empty dish.</figcaption>
+                        <figcaption><strong>Figure 11:</strong> A sheet of paper over an empty dish and a dish of water, 17 seconds into the recording; the two notes mark where the dishes are. A thermometer is on the dish of water. A differential thermometer has its reference A on the empty dish, probe B on the same area as the thermometer, and probe C on the bare table beside the sheet. Left: the thermometer (purple) and the reference (green). Right: the dish of water (solid) and the table (dashed), each against the empty dish.</figcaption>
                     </figure>
 
                     <p>
-                        In the T(t) graph on the left of Figure 12, the purple curve is the
+                        In the T(t) graph on the left of Figure 11, the purple curve is the
                         thermometer. Its jump at 9 seconds is not the water warming: the paper
                         has come between the water and the camera, and from there on the curve
                         is the paper over the water. After the jump it climbs and then sinks,
@@ -1143,20 +1126,22 @@
                     </div>
                     <p>
                         I set a front sensor along each ruler, with its end A at the upper edge
-                        of the ice (Figure 13). Both are set to 35&nbsp;&deg;C, about two
+                        of the ice (Figure 12). Both are set to 35&nbsp;&deg;C, about two
                         degrees below the temperature the rulers started at: wherever a ruler
-                        has fallen below 35&nbsp;&deg;C, the cold has arrived. The
-                        sensor&rsquo;s reading, <i>x</i>, is how far the cold has traveled
-                        along the ruler from the ice.
+                        has fallen below 35&nbsp;&deg;C, the cold has arrived. Saying that the
+                        cold travels is a manner of speaking: the heat of the ruler flows into
+                        the ice, and the part nearest the ice cools first. The sensor&rsquo;s
+                        reading, <i>x</i>, is how far the cold has traveled along the ruler
+                        from the ice.
                     </p>
 
                     <figure class="v2-screenshot">
                         <a href="image/ie-sensors-rulers-ice.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-rulers-ice.png" width="1682" height="954" loading="lazy" alt="The analyzer 45 seconds into a recording of a wooden ruler and a metal ruler lying side by side, each with an ice cube on its lower end. The metal ruler is cold along about half its length; the wooden ruler shows no change. A length scale along the rulers is labeled 10 cm. The three lines have their end A at the upper edge of the ice. A front sensor along the metal ruler reads S1, x 7.59 cm, T equals 35 degrees, and one along the wooden ruler reads S2, x 1.32 cm. A thermoruler along the metal ruler reads R1, dT/dx plus 0.425 degrees per centimeter, and lies exactly over S1. Top graph, x, Position of the 35 degree front from A: the metal ruler's curve starts at 10 seconds and rises, bending over, to 10.9 cm at 70 seconds; the wooden ruler's stays at about 1.5 cm. Bottom left graph, dT/dx: zero for the first 10 seconds, then rising all the way, more and more slowly, to about 0.5 degrees per centimeter at one minute. Bottom right graph, T(r), the temperature along the three lines at 45 seconds, with the whole length of each line from A to B on the horizontal axis: the red curve, on the wooden ruler, rises quickly from 28 degrees to above 36 and levels off, crossing the dashed line at 35 degrees right next to its start, where a dot marks it; the purple curve, of the front sensor on the metal ruler, starts at about 24.5 degrees, crosses the dashed line at 35 degrees nearly four tenths of the way along, where another dot marks it, and rises to about 37 degrees; the green curve, of the thermoruler, lies over it."></a>
-                        <figcaption><strong>Figure 13:</strong> A wooden ruler and a metal ruler with an ice cube on the lower end of each, 45 seconds into the recording. S1 and S2 are front sensors along the two rulers, and R1 is a thermoruler on the metal one, lying over S1. The 10&nbsp;cm length scale beside them was set against the rulers&rsquo; own markings. Top: how far the 35&nbsp;&deg;C front has traveled from the ice, on the metal ruler (the purple curve, S1) and on the wooden one (the red curve, S2). Bottom left: the slope of the temperature along the metal ruler, from R1. Bottom right: T(r), the temperature along the three lines in this frame; the horizontal axis is the whole length of each line from A to B.</figcaption>
+                        <figcaption><strong>Figure 12:</strong> A wooden ruler and a metal ruler with an ice cube on the lower end of each, 45 seconds into the recording. S1 and S2 are front sensors along the two rulers, and R1 is a thermoruler on the metal one, lying over S1. The 10&nbsp;cm length scale beside them was set against the rulers&rsquo; own markings. Top: how far the 35&nbsp;&deg;C front has traveled from the ice, on the metal ruler (the purple curve, S1) and on the wooden one (the red curve, S2). Bottom left: the slope of the temperature along the metal ruler, from R1. Bottom right: T(r), the temperature along the three lines in this frame; the horizontal axis is the whole length of each line from A to B.</figcaption>
                     </figure>
 
                     <p>
-                        In the top graph of Figure 13, the purple curve is the metal ruler
+                        In the top graph of Figure 12, the purple curve is the metal ruler
                         and the red one the wooden ruler. The purple curve rises from the
                         moment the ice goes on, at 10 seconds, to 10.9&nbsp;cm when the
                         recording ends: the cold travels almost 11&nbsp;cm through the metal.
@@ -1170,7 +1155,7 @@
                         <strong>thermoruler</strong> reads. It is a line, and it reads
                         <strong>d<i>T</i>/d<i>x</i></strong>: how many degrees the temperature
                         changes per centimeter along it, on average. I laid one along the metal
-                        ruler, exactly over the front sensor S1; it is R1 in Figure 13, and
+                        ruler, exactly over the front sensor S1; it is R1 in Figure 12, and
                         the lower left graph is its reading. It is zero before the ice, when
                         the ruler is equally warm all along, and it keeps growing once the ice
                         is on: the end at the ice gets colder and colder while the far end
@@ -1190,27 +1175,27 @@
                         curve.
                     </p>
                     <p>
-                        Look again at the purple curve in the top graph of Figure 13. It
+                        Look again at the purple curve in the top graph of Figure 12. It
                         flattens as it goes: the farther the cold has traveled, the more
                         slowly it advances. That is what the theory of conduction says: the
                         square of the distance the cold has traveled grows in a straight line
                         with time. The front sensor&rsquo;s reading can test this. I exported
                         the <i>x</i> graph as CSV, squared each <i>x</i>, and plotted the
-                        result against time as Figure 14. The points stay close to a straight
-                        line, as the theory says.
+                        result against time: the blue points of Figure 13. They stay close to
+                        a straight line, as the theory says.
                     </p>
 
                     <figure class="v2-screenshot" style="max-width: 720px;">
-                        <a href="image/ie-sensors-front-squared.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-front-squared.png" width="1920" height="1120" loading="lazy" alt="A scatter plot. The horizontal axis is time, from 0 to 74 seconds; the vertical axis is x squared, from 0 to 125 square centimeters. Blue circles are the square of the reading of the front sensor on the metal ruler: they leave zero at 10 seconds and rise to 119 square centimeters at 70 seconds, close to a black fitted line. The line crosses zero at 15 seconds, with a slope of 2.09 square centimeters per second and r equal to 0.994."></a>
-                        <figcaption><strong>Figure 14:</strong> The square of the distance the 35&nbsp;&deg;C front has traveled on the metal ruler, <i>x</i>&sup2;, against time, drawn from the data exported from the top graph of Figure 13. The black line is a straight-line fit.</figcaption>
+                        <a href="image/ie-sensors-front-squared.png" target="_blank" rel="noopener noreferrer" title="Open the picture at full size"><img src="image/ie-sensors-front-squared.png" width="1920" height="1120" loading="lazy" alt="A scatter plot with five sets of points. The horizontal axis is time, from 0 to 72 seconds; the vertical axis is x squared, from 0 to 190 square centimeters. Each set is the square of the reading of one front sensor on the metal ruler, with a straight line fitted to it; at the right end of each line are the temperature its sensor is set to and the slope of the line. Blue circles with a black line, set to 35 degrees: they leave zero at 10 seconds and rise to 119 square centimeters at 70 seconds, with a slope of 2.09 square centimeters per second. Gray circles with gray lines are the other four: set to 36 degrees, rising to about 174, slope 2.96; set to 34 degrees, rising to about 79, slope 1.31; set to 33 degrees, rising to about 48, slope 0.80; set to 31 degrees, rising to about 19, slope 0.31. The colder the set temperature, the later its line leaves zero."></a>
+                        <figcaption><strong>Figure 13:</strong> The square of the distance a front has traveled on the metal ruler, <i>x</i>&sup2;, against time. The blue points are S1 of Figure 12, set to 35&nbsp;&deg;C, drawn from the data exported from the top graph of Figure 12. The gray points are four more front sensors on the same line, set to 36, 34, 33 and 31&nbsp;&deg;C. The black line and the gray lines are straight-line fits, each labeled at its right end with the set temperature and its slope.</figcaption>
                     </figure>
 
                     <p>
-                        Figure 14 answers another question as well: what metal is the ruler
+                        Figure 13 answers another question as well: what metal is the ruler
                         made of? The recording does not say. Heat spreads through different
                         metals at different speeds, and the measure of that speed is the
                         thermal diffusivity, <i>&alpha;</i>. By the formula for one-dimensional
-                        conduction, it is what sets the slope of the line in Figure 14:
+                        conduction, it is what sets the slope of the black line in Figure 13:
                     </p>
                     <p class="v2-eq"><i>x</i>&sup2; = 4<i>&eta;</i>&sup2;<i>&alpha;</i><i>t</i></p>
                     <p>
@@ -1219,10 +1204,10 @@
                         (37.2&nbsp;&deg;C), the temperature of its end at the ice,
                         <i>T</i><sub>A</sub> (24.5&nbsp;&deg;C), and the 35&nbsp;&deg;C the
                         front is set to; the first two are read off the T(r) graph of Figure
-                        13. It satisfies erf(<i>&eta;</i>) = (35 &minus; <i>T</i><sub>A</sub>)
+                        12. It satisfies erf(<i>&eta;</i>) = (35 &minus; <i>T</i><sub>A</sub>)
                         / (<i>T</i><sub>0</sub> &minus; <i>T</i><sub>A</sub>), where erf is the
                         error function, which can be looked up in a table, and that makes
-                        <i>&eta;</i> about 0.96. The black line of Figure 14 has a slope of
+                        <i>&eta;</i> about 0.96. The black line of Figure 13 has a slope of
                         2.09&nbsp;cm&sup2;/s. By the formula that equals
                         4<i>&eta;</i>&sup2;<i>&alpha;</i>, so <i>&alpha;</i> = 2.09 &divide; (4
                         &times; 0.96&sup2;) &asymp; 0.6&nbsp;cm&sup2;/s, which is about
@@ -1233,6 +1218,37 @@
                         steels between 0.4 and
                         2&nbsp;&times;&nbsp;10<sup>&minus;5</sup>&nbsp;m&sup2;/s. So the ruler
                         is most likely aluminum.
+                    </p>
+                    <p>
+                        The 35&nbsp;&deg;C was my choice. Does <i>&alpha;</i> change with
+                        another set temperature? I put four more front sensors on the same
+                        line, set to 36, 34, 33 and 31&nbsp;&deg;C: the gray points of Figure
+                        13. Each set also runs roughly along a straight line, with a slope of
+                        its own: the lower the set temperature, the more slowly the front
+                        moves. By the same formula, 36, 35 and 34&nbsp;&deg;C give an
+                        <i>&alpha;</i> of 0.53, 0.56 and 0.50&nbsp;cm&sup2;/s, all between 0.5
+                        and 0.6. 33 and 31&nbsp;&deg;C give 0.43 and 0.32&nbsp;cm&sup2;/s,
+                        which is lower. The formula assumes that the end of the ruler at the
+                        ice drops to <i>T</i><sub>A</sub> at once. In the recording it cools
+                        gradually, so the lower the set temperature, the later its front sets
+                        off: in Figure 13 the line of a colder front leaves zero later. All
+                        five values are above the upper limit for steel, 0.2&nbsp;cm&sup2;/s,
+                        so the ruler is still most likely aluminum.
+                    </p>
+                    <p>
+                        The same test on the ice of Experiment 1 comes out differently. On the
+                        line of S2 in Figure 4 I put three front sensors, set to 3, 5 and
+                        8&nbsp;&deg;C. The fronts at 3 and 5&nbsp;&deg;C retreat at the same
+                        speed and stay about half a centimeter apart; the one at 8&nbsp;&deg;C
+                        is only about a tenth slower. On the metal ruler the 36&nbsp;&deg;C
+                        front has traveled 13&nbsp;cm by the end of the recording and the
+                        33&nbsp;&deg;C front only 7&nbsp;cm. The ice has a real edge: whatever
+                        temperature the sensor is set to, it finds that edge, and the edge
+                        retreats at a nearly steady pace. The metal ruler has no edge, only a
+                        slope of temperature that keeps flattening: a different set temperature
+                        gives a front at a different place, moving at a different speed, and
+                        all of them slow down. So a few set temperatures are enough to tell
+                        whether a front sensor is following a boundary or a slope.
                     </p>
 
                     <h2 class="v2-exp" id="try">Try it yourself</h2>
