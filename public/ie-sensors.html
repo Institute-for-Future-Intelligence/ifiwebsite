@@ -124,6 +124,16 @@
         .v2-col-main figure.v2-screenshot figcaption strong { color: var(--text); }
         .v2-col-main figure.v2-screenshot figcaption a { color: var(--accent); }
 
+        /* The popup window that a click on a screenshot opens: the picture fitted to the window; a click on it switches to full size and back. */
+        .v2-popup { width: -moz-fit-content; width: fit-content; max-width: 96vw; max-height: 96vh; margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 0.9rem; background: #fff; box-shadow: 0 24px 80px rgba(15, 23, 42, 0.45); }
+        .v2-popup::backdrop { background: rgba(15, 23, 42, 0.72); }
+        html:has(.v2-popup[open]) { overflow: hidden; }
+        .v2-popup-view { max-width: 96vw; max-height: 96vh; overflow: auto; overscroll-behavior: contain; }
+        .v2-popup-view img { display: block; width: auto; height: auto; max-width: 96vw; max-height: 96vh; cursor: zoom-in; }
+        .v2-popup.v2-full .v2-popup-view img { max-width: none; max-height: none; cursor: zoom-out; }
+        .v2-popup-close { position: absolute; top: 0.8rem; right: 0.8rem; z-index: 1; width: 3.4rem; height: 3.4rem; padding: 0; border: 0; border-radius: 50%; font-size: 2.2rem; line-height: 1; color: #fff; background: rgba(15, 23, 42, 0.72); cursor: pointer; }
+        .v2-popup-close:hover { background: var(--accent); }
+
         /* A point to take away. */
         .v2-callout { margin: 1.5rem 0 1.9rem; padding: 1.35rem 1.6rem; border-left: 4px solid var(--accent); border-radius: 0 0.8rem 0.8rem 0; background: rgba(99, 102, 241, 0.07); }
         .v2-col-main .v2-callout p { margin: 0; font-size: 1.4rem; line-height: 1.5; }
@@ -1329,6 +1339,48 @@
 
 <script src="js/v2.js"></script>
 <script src="js/bootstrap.js"></script>
+
+<dialog class="v2-popup" id="picture-popup" aria-label="Enlarged picture">
+    <button type="button" class="v2-popup-close" aria-label="Close" title="Close">&times;</button>
+    <div class="v2-popup-view"><img alt=""></div>
+</dialog>
+<script>
+    // A click on a screenshot opens it in a popup window over the page. Clicks with a modifier key,
+    // and browsers without <dialog>, still follow the link to the picture.
+    (function () {
+        var popup = document.getElementById('picture-popup');
+        if (!popup.showModal) return;
+        var view = popup.querySelector('.v2-popup-view');
+        var picture = view.querySelector('img');
+
+        document.querySelectorAll('figure.v2-screenshot > a').forEach(function (link) {
+            link.title = 'Enlarge the picture';
+            link.addEventListener('click', function (e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                var thumb = link.querySelector('img');
+                picture.width = thumb.getAttribute('width');
+                picture.height = thumb.getAttribute('height');
+                picture.alt = thumb.alt;
+                picture.src = link.href;
+                popup.classList.remove('v2-full');
+                popup.showModal();
+                view.scrollTo(0, 0);
+            });
+        });
+
+        // Switch between fitted and full size, keeping the clicked point in view.
+        picture.addEventListener('click', function (e) {
+            var box = picture.getBoundingClientRect();
+            var x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+            popup.classList.toggle('v2-full');
+            view.scrollTo(x * picture.offsetWidth - view.clientWidth / 2, y * picture.offsetHeight - view.clientHeight / 2);
+        });
+
+        popup.querySelector('.v2-popup-close').addEventListener('click', function () { popup.close(); });
+        popup.addEventListener('click', function (e) { if (e.target === popup) popup.close(); });
+    })();
+</script>
 
 </body>
 </html>
