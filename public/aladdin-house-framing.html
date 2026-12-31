@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The House That Holds On — Institute for Future Intelligence</title>
-    <meta name="description" content="See the wood frame inside a house and check how it carries snow and wind in Aladdin.">
+    <meta name="description" content="See the frame inside a house, a school, or a tower and check how it carries snow and wind in Aladdin.">
 
     <style>
         @import url("css/system.base.css");
@@ -94,9 +94,9 @@
                 <div class="v2-col-main">
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
 
-                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 29, 2026</span></p>
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 30, 2026</span></p>
 
-                    <p>Look at a finished house and you see siding, shingles, and paint. None of that holds it up. Behind the finishes is a skeleton of a few hundred sticks of lumber, and every one of them has a job: rafters carry the snow, joists carry the furniture and the people, studs carry the rafters and the joists, and the whole assembly has to stay square and stay put when the wind blows. In <a href="aladdin-bridge-design.html">The Bridge That Bends</a>, we used Aladdin to look inside bridges, whose structure is on display for everyone to see. A house hides its structure, which makes it a better candidate for a tool whose purpose is to make the invisible visible. Aladdin can now take the walls off, show you the frame, and tell you how hard each piece of it is working.</p>
+                    <p>Look at a finished house and you see siding, shingles, and paint. None of that holds it up. Behind the finishes is a skeleton of hundreds of sticks of lumber, and every one of them has a job: rafters carry the snow, joists carry the furniture and the people, studs carry the rafters and the joists, and the whole assembly has to stay square and stay put when the wind blows. In <a href="aladdin-bridge-design.html">The Bridge That Bends</a>, we used Aladdin to look inside bridges, whose structure is on display for everyone to see. A house hides its structure, which makes it a better candidate for a tool whose purpose is to make the invisible visible. Aladdin can now take the walls off, show you the frame, and tell you how hard each piece of it is working.</p>
 
                     <div class="v2-screenshot-row">
                         <img src="image/aladdin-house-framing-finished.png" loading="lazy" alt="A two-story house with a garage and side wing in Aladdin, finished view">
@@ -106,24 +106,29 @@
 
                     <figure class="v2-embed">
                         <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=T-Plan%20House%20Frame" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="The wood frame of a house in Aladdin, interactive 3D model"></iframe>
-                        <figcaption>The frame of the same house, live &mdash; drag to orbit, scroll to zoom, and choose <em>View &rarr; House Framing</em> from its main menu to switch between the finished house, the frame, and the load check. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                        <figcaption>The frame of the same house, live &mdash; drag to orbit, scroll to zoom, and choose <em>View &rarr; Building Framing</em> from its main menu to switch between the finished house, the frame, and the load check. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
                     </figure>
 
                     <div class="v2-model-link">
                         <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org/?client=web&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=T-Plan%20House%20Frame">View and edit this model in Aladdin</a>
                     </div>
 
-                    <p>The rest of this article follows the loads through that house: where the frame comes from, what snow does to it, why wind is a different kind of problem, how the roof is tied to the ground, and why a house can be strong and still fold sideways.</p>
+                    <p>The rest of this article follows the loads through that house: where the frame comes from, what snow does to it, why wind is a different kind of problem, how the roof is tied to the ground, and why a house can be strong and still fold sideways. At the end, the same questions are put to a school and a skyscraper.</p>
 
                     <h2>A frame you never had to draw</h2>
 
-                    <p>Nobody draws studs in Aladdin. You design a house the way you think about one, as walls, roofs, windows, and doors, and Aladdin works out the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Framing_(construction)">framing</a> from that design. It spaces the studs along each wall, sets a header beam over every opening with extra studs at its sides, lays the floor joists, runs rafters from the walls to the ridge, and leaves gaps where a wing or a dormer cuts through. For our example house that comes to 173 rafters and just over 600 studs.</p>
+                    <p>Nobody draws studs in Aladdin. You design a house the way you think about one, as walls, roofs, windows, and doors, and Aladdin works out the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Framing_(construction)">framing</a> from that design. It spaces the studs along each wall, sets a header beam over every opening with extra studs at its sides, lays the floor joists, runs rafters from the walls to the ridge, and sets a sloping valley board wherever one roof cuts into another, so that every rafter ends on something. For our example house that comes to 173 rafters and just over 600 studs.</p>
 
-                    <p>Because the frame is derived from the design, it follows the design. Move a wall or widen a window and the sticks rearrange themselves. The lumber sizes and spacing are typical assumptions, not a record of how a particular house was built, but you can change the main ones and see what happens. Four views are available: the finished house, a see-through version, the frame alone, and the load check, which colors each piece by how much of its strength is in use. Green is relaxed, orange is close to the limit, and red is over it.</p>
+                    <figure class="v2-screenshot">
+                        <img src="image/aladdin-house-framing-valley.png" loading="lazy" alt="The wood frame where the roofs of two wings meet, seen from above">
+                        <figcaption>Where the rear wing meets the main roof. The long sloping board is the valley, and the shortened rafters of both roofs land on it. The two level beams below it hold the ceiling ties where the wall between the wings has been opened.</figcaption>
+                    </figure>
+
+                    <p>Because the frame is derived from the design, it follows the design. Move a wall or widen a window and the sticks rearrange themselves. The lumber sizes and spacing are typical assumptions, not a record of how a particular house was built, but you can change the main ones and see what happens. Three views are available: the finished house, the frame alone, and the load check, which colors each piece by how much of its strength is in use. Green is relaxed, orange is close to the limit, and red is over it.</p>
 
                     <h2>Following the snow down</h2>
 
-                    <p>A bridge has to be analyzed as one connected structure, which is why Aladdin uses the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Finite_element_method">finite element method</a> for it. An ordinary wood-framed house is simpler. It behaves much like a chain of plain beams resting on columns, and the tables builders use to choose lumber are worked out that way. Aladdin does the same. Snow lands on the roof, the rafters pass it to the walls, the headers carry it around the windows and doors, and the studs take it down. Each piece is then checked for the ways it could fail: bending, shearing, sagging too far, <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Buckling">buckling</a>, or crushing the wood it stands on. The result is a percentage, where 100% is the most the lumber is allowed to carry.</p>
+                    <p>A bridge has to be analyzed as one connected structure, which is why Aladdin uses the <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Finite_element_method">finite element method</a> for it. An ordinary wood-framed house is simpler. It behaves much like a chain of plain beams resting on columns, and the tables builders use to choose lumber are worked out that way. Aladdin starts the same way. Snow lands on the roof, the rafters pass it to the walls, the headers carry it around the windows and doors, and the studs take it down. Each piece is then checked for the ways it could fail: bending, shearing, sagging too far, <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Buckling">buckling</a>, or crushing the wood it stands on. The result is a percentage, where 100% is the most the lumber is allowed to carry.</p>
 
                     <p>Start with a moderate ground snow load of 30 pounds per square foot. With 2&times;8 rafters 24 inches apart, the hardest-working rafter in our house is at 92%. It passes, with little to spare. Now drag the snow load up to 70 pounds per square foot, as if the same house were built in much snowier country. The worst rafter goes to 175%, and 43 of the 173 are over the limit.</p>
 
@@ -139,6 +144,12 @@
                     <p>The load check also turns up something less obvious. Even under the moderate snow, 11 of the 45 headers fail, and the one over the front door is at 592%. Nothing is wrong with the roof. The tops of the ground-floor windows and doors were simply set so high that only a few inches remain between them and the floor above, and a header has to fit in that gap. A modest 2&times;8 would be enough, but there is no room for one.</p>
 
                     <p>We left the example as it is, because it shows how architecture and structure compete for the same space. Someone placing windows for light and looks has no reason to think about a beam hidden in the wall. A builder would catch it, but by then it costs something to change. In a model you can lower the windows by a few inches and run the check again.</p>
+
+                    <h2>One piece at a time, or all at once</h2>
+
+                    <p>Checking each piece alone is quick and easy to follow, but the pieces of a real house are nailed together, and they help and hinder one another. Aladdin can take that into account. Change <em>Method</em> at the top of the panel to <em>Whole frame together</em>, and it solves all the pieces of the frame at once with the finite element method, just as it does for bridges.</p>
+
+                    <p>The answers shift in both directions. Under 30 pounds per square foot of snow, the worst rafter goes from 92% to 93%, because two rafters leaning against each other also squeeze each other, and the span formulas leave that out. The worst header falls from 592% to 290%, and it is the only one of the 45 that still fails, not one of 11, because the wall plates above a header share its load. Neither set of numbers is the last word. The first tells you what a builder&rsquo;s table would say. The second tells you where the load goes when it has a choice. Comparing the two is a good way to learn why they differ.</p>
 
                     <h2>When the load points up</h2>
 
@@ -172,30 +183,54 @@
 
                     <figure class="v2-screenshot">
                         <img src="image/aladdin-house-framing-wind-ties.png" loading="lazy" alt="House Load Check in Aladdin at 140 mph with metal connectors, the ties now passing">
-                        <figcaption>The same house in the same wind, with metal connectors and closer anchor bolts. Every link from the roof to the foundation passes. Wall bracing, the fourth row, is a separate problem.</figcaption>
+                        <figcaption>The same house in the same wind, with metal connectors and closer anchor bolts. Every link from the roof to the foundation passes. The two rows still in red, wall bracing and hold-downs, are a separate problem.</figcaption>
                     </figure>
 
                     <h2>Staying square</h2>
 
-                    <p>One row in that table on the screen is still red. Wind also pushes a house sideways, and a frame of studs and plates has almost no resistance to that. Like an empty picture frame, it leans into a parallelogram. What keeps it square is the skin: sheets of plywood or similar panels nailed to the studs, which turn stretches of solid wall into <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Shear_wall">shear walls</a>. Take the panels away and leave only the gypsum board indoors, and 18 of the 20 wall sections Aladdin checks in this house fail at 115 miles per hour.</p>
+                    <p>Two rows in that table on the screen are still red, and both have the same cause. Wind also pushes a house sideways, and a frame of studs and plates has almost no resistance to that. Like an empty picture frame, it leans into a parallelogram. What keeps it square is the skin: sheets of plywood or similar panels nailed to the studs, which turn stretches of solid wall into <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Shear_wall">shear walls</a>. Take the panels away and leave only the gypsum board indoors, and 18 of the 20 wall sections Aladdin checks in this house fail at 115 miles per hour.</p>
 
                     <p>With the panels in place, 18 of the 20 pass. The two that do not are the upper and lower stories of a single wall, the far end of the rear wing, at up to 255%. That wall is narrow, and it is mostly door and windows. Windows brace nothing, so the few strips of solid wall between them have to do all the work. Metal ties and bolts do not help here. The remedy is more solid wall, or a specially engineered panel.</p>
 
+                    <p>A wall that keeps its shape can still tip over. The push at the top tries to roll each solid stretch of wall like a refrigerator shoved near its top: one end presses down and the other lifts. The shorter the stretch, the harder it lifts, and what the upper floor lifts is added to the floor below. The weight resting on the wall helps to hold it down. The rest is the job of a hold-down, a steel bracket that ties the post at the end of the wall to the foundation. Without any, 88 of the 102 wall ends in this house pull harder at 115 miles per hour than the weight on them and a single anchor bolt can hold. With a mid-size bracket, the Simpson HDU5, all but four pass, and those four are in that same narrow wall at the end of the rear wing.</p>
+
+                    <p>That does not mean most houses are about to tip over. Corners, cross walls, and the floors themselves all help to hold a real wall down, and the building code lets many small houses go without these brackets for that reason. Aladdin leaves that help out, so its answer is a cautious one. It does show where the pull is strongest: beside the big openings.</p>
+
                     <p>You might have expected the garage to be the culprit. A wide garage door is the textbook weak spot, but this garage is a single story with a light roof, and the wall beside its door is enough. Another example, the Cape Cod House with Garage, is less fortunate: its front wall has so little solid length that the check runs off the scale.</p>
+
+                    <h2>Bigger than a house</h2>
+
+                    <p>Nobody builds a high school out of 2&times;4s. When a building is too large for wood, Aladdin gives it a frame of steel or concrete instead: columns, girders, floor and roof beams, and something to stop it from swaying, which may be diagonal braces, stiff joints, or a solid core around the elevators and stairs. It chooses sizes that suit the building, then solves the whole frame together.</p>
+
+                    <p>For a school, this leads to a very practical question: could the roof hold solar panels? A typical rooftop array weighs about 3 to 6 pounds per square foot with its racks. We tried the South Burlington High School model from the built-in examples, a cluster of twelve connected wings. Its weakest roof has 3.6 pounds per square foot to spare, enough only for a light array. That single number hides a lot, though, because each wing is different. The long wing marked 2 could take 10.7. Of the roughly 7,600 square meters of roof, about 2,400 are strong enough for most arrays, and the rest are fit for light ones only.</p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/aladdin-house-framing-school.png" loading="lazy" alt="Building Load Check in Aladdin for a school, with a number on each roof and a table of what each could hold">
+                        <figcaption>The frame Aladdin worked out for the school model. The numbers on the roofs match the rows of the table. Green roofs could hold most solar arrays, and orange ones only light arrays.</figcaption>
+                    </figure>
+
+                    <p>For a tower, the question is how much it moves. In the Rockefeller Center example, the tallest tower has 66 stories and stands 257 meters high. In a strong wind, the frame Aladdin gives it leans about 46 centimeters at the top, and it takes 7.7 seconds to swing back and forth once. That sounds alarming, but it is well inside the usual limit of 1/400 of the height, which is 64 centimeters here. The school, by comparison, moves about a millimeter. A low building has to be strong. A tall one also has to be stiff.</p>
+
+                    <figure class="v2-screenshot">
+                        <img src="image/aladdin-house-framing-tower.png" loading="lazy" alt="Building Load Check in Aladdin for the towers of Rockefeller Center">
+                        <figcaption>The Rockefeller Center example as frames. The solid green shaft inside each tower is its core, which does most of the work of resisting the wind.</figcaption>
+                    </figure>
+
+                    <p>These frames are Aladdin&rsquo;s own guesses, not the ones inside the real buildings. Nobody gave it the drawings. They show how a building of that shape could stand up, and what adding panels or raising the wind would do to it. Whether a particular school&rsquo;s roof can carry an array is a question for an engineer with the plans in hand.</p>
 
                     <h2>How far to trust it</h2>
 
-                    <p>We compared these checks with published ones. The rafter spans agree with the residential code&rsquo;s span tables to within 5 centimeters in every case we tried. The wind uplift was calibrated against the code&rsquo;s own uplift table and reproduces all 160 of its entries to within 2 pounds. The sideways push matches the code&rsquo;s bracing table to within 12%.</p>
+                    <p>We compared the house checks, made one piece at a time, with published ones. The rafter spans agree with the residential code&rsquo;s span tables to within 5 centimeters in every case we tried. The wind uplift was calibrated against the code&rsquo;s own uplift table and reproduces all 160 of its entries to within 2 pounds. The sideways push matches the code&rsquo;s bracing table to within 12%.</p>
 
-                    <p>Just as important is what is left out. Aladdin does not check earthquakes, overturning, the concrete itself, the extra suction at roof edges and corners, the lift under open porches, or flying debris. Pieces it has not checked are drawn in gray, so that silence is not mistaken for approval. The lumber grade and nailing are assumptions as well. This is a tool for learning how a house stands up, not a substitute for an engineer or a building permit.</p>
+                    <p>Just as important is what is left out. Aladdin does not check earthquakes, the concrete itself, the extra suction at roof edges and corners, the lift under open porches, or flying debris. In large buildings it also leaves out the floor slabs and the connections between pieces. Pieces of a house it has not checked are drawn in gray, so that silence is not mistaken for approval. The lumber grade and nailing are assumptions as well, and in large buildings so are all the sizes. This is a tool for learning how a building stands up, not a substitute for an engineer or a building permit.</p>
 
                     <h2>Try it yourself</h2>
 
-                    <p>Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, choose <em>Learn &rarr; Examples</em> from the main menu, and pick <em>T-Plan House with Garage</em>. Then choose <em>View &rarr; House Framing &rarr; Load Check</em>. Drag the snow slider until the first rafter turns red, and find a way to turn it green again. Switch to <em>Wind</em>, raise the speed to 140 miles per hour, and repair the chain one link at a time. Then load a house you designed yourself, which is where it gets interesting.</p>
+                    <p>Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, choose <em>Learn &rarr; Examples</em> from the main menu, and pick <em>T-Plan House with Garage</em>. Then choose <em>View &rarr; Building Framing &rarr; Load Check</em>. Drag the snow slider until the first rafter turns red, and find a way to turn it green again. Switch to <em>Wind</em>, raise the speed to 140 miles per hour, and repair the chain one link at a time. Then switch the method to the whole frame and see which pieces change their minds. For something larger, open <em>South Burlington High School</em> and slide solar panels onto its roofs until the first beam turns red. Last, load a building you designed yourself, which is where it gets interesting.</p>
 
                     <h2>Conclusion</h2>
 
-                    <p>A good bridge survives by moving. A good house survives by holding on: roof to wall, wall to floor, floor to foundation, with enough solid wall to keep the whole thing square. Most of what does that work is covered up before anyone moves in, and most people never see it. Aladdin began by asking how a house uses energy. Now the same model, with nothing added to it, can also show how that house stands up.</p>
+                    <p>A good bridge survives by moving. A good house survives by holding on: roof to wall, wall to floor, floor to foundation, with enough solid wall to keep the whole thing square. Most of what does that work is covered up before anyone moves in, and most people never see it. Aladdin began by asking how a house uses energy. Now the same model, with nothing added to it, can also show how that house, or a school, or a tower, stands up.</p>
 
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
                 </div>
