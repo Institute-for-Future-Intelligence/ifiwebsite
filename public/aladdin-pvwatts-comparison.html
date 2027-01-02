@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparing the Solar Predictions by Aladdin and PVWatts — Institute for Future Intelligence</title>
+    <meta name="description" content="Comparing Aladdin's predicted yearly solar output with NREL's PVWatts calculator for 33 models of real U.S. solar farms and solar buildings.">
+
+    <style>
+        @import url("css/system.base.css");
+        @import url("css/jquery.ui.core.min.css");
+        @import url("css/jquery.ui.theme.min.css");
+        @import url("css/jquery.ui.menu.min.css");
+        @import url("css/ifi_theme.css");
+    </style>
+    <link rel="stylesheet" type="text/css" href="css/first.css">
+    <link rel="stylesheet" type="text/css" href="css/v2-theme.css">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B0RXQKFDN0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B0RXQKFDN0');
+    </script>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/transition.js"></script>
+    <script src="js/collapse.js"></script>
+    <script src="js/dropdown.js"></script>
+    <script src="js/jquery.smartmenus.js"></script>
+    <script src="js/jquery.smartmenus.bootstrap.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+      function openFullscreen(id) {
+        var elem = document.getElementById(id);
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) {
+          elem.msRequestFullscreen();
+        }
+      }
+    </script>
+
+    <style>
+        /* the default clamp(2.5rem, 6vw, 4.25rem) is too large for this long title */
+        .v2-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); }
+        .v2-col-main p { font-size: 1.5rem; line-height: 1.55; }
+        .v2-section.is-wide .v2-grid { grid-template-columns: minmax(0, 1fr); }
+        .v2-backlink { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 600; color: var(--accent); text-decoration: none; margin: 0 0 1.5rem; }
+        .v2-backlink:hover { color: var(--accent-dark); text-decoration: underline; }
+        .v2-byline { font-size: 1.05rem; color: var(--text-muted); margin: 0 0 1.5rem; }
+        .v2-byline a { color: var(--accent); }
+        .v2-byline strong { color: var(--text); font-weight: 600; }
+        .v2-model-link { background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(14, 165, 233, 0.06)); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 0.75rem; padding: 1rem 1.5rem; margin: 1rem 0 2rem; text-align: center; }
+        .v2-model-link a { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+        .v2-model-link a:hover { color: var(--accent); text-decoration: underline; }
+        .v2-model-link a::before { content: '\25B6'; font-size: 0.8rem; color: var(--accent); }
+
+        /* comparison charts */
+        .bt-chartcard { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 0.75rem; padding: 1.1rem 1.2rem 0.7rem; margin: 1rem 0 0.5rem; }
+        .bt-chartcard h3 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+        .bt-chartcard .bt-sub { margin: 0.15rem 0 0.5rem; font-size: 1.05rem; color: var(--text-muted); }
+        .bt-chartbox { overflow-x: auto; }
+        .bt-rowlabel { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0.6rem 0 0.15rem; font-weight: 600; }
+        .bt-chartbox svg { display: block; min-width: 900px; width: 100%; height: auto; }
+        .bt-chartbox svg text { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+        .bt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: center; font-size: 1.02rem; margin: 0.75rem 0 0.25rem; }
+        .bt-chip { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--text-muted); }
+        .bt-chip .bt-swatch { width: 13px; height: 13px; border-radius: 3px; flex: none; }
+        .bt-chip.bt-aladdin { color: #9a4f03; font-weight: 650; }
+        .bt-chip .bt-bandswatch { width: 13px; height: 13px; border-radius: 3px; background: rgba(35, 40, 46, 0.055); border: 1px solid rgba(15, 23, 42, 0.15); }
+        figure.bt-figure { margin: 1.5rem 0 2rem; }
+        figure.bt-figure figcaption { font-size: 1.05rem; color: var(--text-muted); margin-top: 0.5rem; }
+        .bt-tablebox { overflow-x: auto; margin: 1.25rem 0 0.5rem; }
+        table.bt-table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+        table.bt-table caption { caption-side: bottom; text-align: left; font-size: 0.95rem; color: var(--text-muted); padding-top: 0.5rem; }
+        table.bt-table th, table.bt-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid rgba(15, 23, 42, 0.1); text-align: right; white-space: nowrap; }
+        table.bt-table th { font-weight: 650; border-bottom: 2px solid rgba(15, 23, 42, 0.25); }
+        table.bt-table th:first-child, table.bt-table td:first-child, table.bt-table td.bt-desc { text-align: left; }
+        table.bt-table td.bt-desc { white-space: normal; color: var(--text-muted); }
+        table.bt-table td.bt-in { background: rgba(34, 139, 84, 0.08); color: #1d6b43; font-weight: 600; }
+        table.bt-table td.bt-out { font-weight: 600; }
+        table.bt-table td.bt-out span { font-weight: 400; font-size: 0.92em; color: var(--text-muted); }
+        table.bt-table tr.bt-subhead th { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid rgba(15, 23, 42, 0.25); padding-top: 1rem; }
+    </style>
+</head>
+
+<body class="html not-logged-in node-type-page page-v2">
+<script src="js/include.js"></script>
+<div id="wrapper">
+    <script>includeHeader();</script>
+    <main class="v2">
+        <header class="v2-hero" data-wordmark="PVWATTS">
+            <div class="v2-hero-inner">
+                <span class="v2-eyebrow">Aladdin</span>
+                <h1>Comparing the Solar Predictions by Aladdin and PVWatts</h1>
+                <p class="v2-tagline">
+                    Checking Aladdin&rsquo;s predicted yearly solar output against the U.S. national laboratory&rsquo;s PVWatts calculator, site by site
+                </p>
+            </div>
+        </header>
+        <section class="v2-section is-wide" data-reveal>
+            <div class="v2-grid">
+                <div class="v2-col-main">
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated January 2, 2027</span></p>
+
+                    <p>Ask Aladdin how much electricity a solar array will make in a year and it will give you a number: 433,652 kilowatt-hours for the canopy over Georgia Tech&rsquo;s Kendeda Building, for instance. A number like that is easy to produce and hard to trust. The array&rsquo;s owner may publish an estimate, but rarely a meter reading, and one building is one data point. So we asked a second, independent tool the same question about two of our collections of published Aladdin models, the solar farms and the buildings with solar built in, taking every one in the contiguous United States &mdash; 33 models, from a 179-kilowatt rooftop canopy in Portland to a 58-megawatt tracker field in Arizona &mdash; and compared the answers. The second tool is <strong>PVWatts</strong>. The two agree within five percent on 26 of the 33 and within about eight percent on all but two; those two differ by 10 and 12&nbsp;percent, and we traced part of that to the weather data, as described below.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Kendeda%20Building%20Solar%20Canopy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-frame" width="100%" height="600px" title="Kendeda Building Solar Canopy in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The Kendeda Building at Georgia Tech, live in Aladdin: 917 panels, 330&nbsp;kW, tilted 5&deg; south on a steel canopy. Aladdin predicts 433,652&nbsp;kWh a year; PVWatts says 436,142. <a href="javascript:openFullscreen('aladdin-frame');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <div class="v2-model-link">
+                        <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org/?client=web&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=Kendeda%20Building%20Solar%20Canopy">View and edit this model in Aladdin</a>
+                    </div>
+
+                    <h2>A second opinion from a national laboratory</h2>
+
+                    <p><a target="_blank" rel="noopener noreferrer" href="https://pvwatts.nlr.gov/">PVWatts</a> is the solar calculator maintained by the National Laboratory of the Rockies in Golden, Colorado, the U.S. national laboratory known until recently as NREL. It is a common first estimate of solar output in the United States. You give it a location, a system size, a tilt, and a direction; it looks up a typical year of weather from the <a target="_blank" rel="noopener noreferrer" href="https://nsrdb.nlr.gov/">National Solar Radiation Database</a> and returns the energy the system should deliver. It knows nothing about the particular site beyond those few numbers, which is both its limit and its value as a reference: it is simple, public, and the same for everyone.</p>
+
+                    <p>Aladdin works the other way around. Its starting point is a three-dimensional scene: every rack of panels in its real position, with the buildings, parapets, and trees around it. Sunlight is traced against that geometry through the year, so a row of panels shades the row behind it in the model exactly as it does on the ground. Panel output is reduced for cell temperature and for light striking the glass at a glancing angle, and the weather is an hourly typical year fetched for each site. The two tools share no code, and Aladdin treats each array as a real layout where PVWatts treats it as a few numbers. They are not independent in every respect, though: both use standard textbook models for panel temperature and for light from the sky, and, as the next section explains, their weather data are related for most of these sites.</p>
+
+                    <h2>How the comparison was made</h2>
+
+                    <p>The 33 models are two complete collections, not a selection: every solar farm we have published in the contiguous United States, 28 of them, laid out from aerial photographs row by row, and all 5 of our U.S. models of structures with solar built into them, four buildings and a parking garage. Other published models that carry solar panels, such as school buildings, were not part of this test. Together the 33 hold about 603&nbsp;megawatts of panels. None was adjusted after the comparison: the Aladdin numbers below are the yearly yields stored in the published models. Thirty-one were built for their own sake, weeks or days before this test. The other two, the parking garage in Colorado and the federal building in Portland, were built on the day of the test, after the first 31 had been compared, to try out a new tool for laying solar canopies, and their numbers went in as they came out. For the Portland building no source we found gives the slope of the canopy. We set it at 5&deg; from the published heights of the building, and we did so after running PVWatts at several slopes, so that choice was not made blind. Afterwards we checked it against <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:EGWWFB1.jpg">a photograph of the building from the west</a>: the canopy does fall toward the south as modeled, and our rough reading of its angle from that one photograph is 5&deg; to 7&deg;. The model was left at 5&deg;; one degree more would raise either tool&rsquo;s answer by less than one percent. Aladdin&rsquo;s solar engine has been corrected in the past after comparisons with another calculator, PVGIS; nothing in it was changed in response to PVWatts.</p>
+
+                    <p>The weather needs a careful word, because it decides how independent the two answers are. PVWatts takes its typical year from the National Solar Radiation Database, which the same laboratory produces. Aladdin takes its typical year from one of two places, whichever answers. We read the source on record for each site on the day of the test; we believe it is the one each model&rsquo;s stored yield was computed with, but the models do not record it. For 11 models it is NASA&rsquo;s <a target="_blank" rel="noopener noreferrer" href="https://power.larc.nasa.gov/">POWER</a> project, which is unrelated to the database behind PVWatts. For the other 22 it is the European Commission&rsquo;s <a target="_blank" rel="noopener noreferrer" href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en">PVGIS</a> service, whose data for North America are, as far as we can tell, built from an earlier edition of that same database; we have not been able to confirm this with the service. For those 22 sites the two typical years are different products with a common ancestor, so the comparison tests the calculation more than it tests the weather. The table lists the source on record for each model.</p>
+
+                    <p>For each model we read the location, the total panel capacity, the tilt, the direction, whether the racks are fixed or track the sun on a single axis, and whether the panels are two-sided, and passed exactly those to PVWatts (version&nbsp;8). Fixed arrays were entered as open racks and trackers as single-axis trackers, all with the &ldquo;standard&rdquo; panel type. Everything else stayed at the PVWatts defaults.</p>
+
+                    <p>One setting matters more than the rest. PVWatts was left at its default 14&nbsp;percent allowance for system losses, while Aladdin&rsquo;s models use 10&nbsp;percent, applied after its own shading and temperature calculations. The two tools do not book losses the same way, so the two figures are not strictly the same quantity, but the size of the gap is easy to state: had PVWatts been run at 10&nbsp;percent, its numbers would be about 4.7&nbsp;percent higher, and the average difference reported below would be about &minus;5.5&nbsp;percent instead of &minus;0.9&nbsp;percent. Read the results with that in mind: each tool was run the way its users normally run it, not with matched settings.</p>
+
+                    <p>It also helps to be clear about what is being tested. The capacity and tilt of each model are our own readings of the real plant from aerial photographs and published descriptions, and the slope of the Portland canopy is an estimate, as described above; PVWatts was given those same values. An error in them would affect both answers equally. This comparison therefore checks the step from sunlight to electricity, not how faithfully each model reproduces the plant on the ground.</p>
+
+                    <h2>The results, site by site</h2>
+
+                    <p>The first chart plots each model&rsquo;s yearly output per kilowatt of panels, Aladdin against PVWatts. A point on the diagonal means the two tools agree exactly; the shaded band is five percent either side. The second chart shows the same differences in order. Hover over any mark for its values.</p>
+
+                    <div class="bt-legend" id="pvLegend"></div>
+
+                    <div class="bt-chartcard">
+                        <h3>Yearly output per kilowatt: Aladdin against PVWatts</h3>
+                        <p class="bt-sub">kWh per kW of panels per year &middot; diagonal = exact agreement &middot; band = &plusmn;5%</p>
+                        <div class="bt-chartbox"><div id="pvScatter"></div></div>
+                    </div>
+
+                    <div class="bt-chartcard">
+                        <h3>Difference between Aladdin and PVWatts, by model</h3>
+                        <p class="bt-sub">Aladdin&rsquo;s yearly output relative to PVWatts &middot; positive = Aladdin predicts more</p>
+                        <div class="bt-chartbox"><div id="pvBars"></div></div>
+                    </div>
+
+                    <p style="margin-top: 1.5rem;">The headline: across all 33 models the average difference is <strong>&minus;0.9&nbsp;percent</strong>, and the average size of the difference, ignoring its sign, is 3.2&nbsp;percent. Of the 33, 15 agree within two percent and 26 within five. Thirty-one are within 7.6&nbsp;percent; the other two are 10.0 and 12.1&nbsp;percent apart. The models reach from Florida to Washington State and from 179&nbsp;kilowatts to 58&nbsp;megawatts, fixed racks and trackers, which between them span yields from about 1,000 to more than 2,100&nbsp;kWh per kilowatt. Summed over every model, Aladdin predicts 933&nbsp;GWh a year and PVWatts 953.</p>
+
+                    <p>The 11 models whose weather is unrelated to PVWatts&rsquo; are the stricter test, and they agree less closely: an average difference of +0.8&nbsp;percent and an average size of 4.7&nbsp;percent, against &minus;1.7&nbsp;percent and 2.5&nbsp;percent for the 22 models with related weather. The three largest gaps of the whole set are all among the 11. Eleven models are a small sample, but on this evidence some of the agreement elsewhere does come from the two tools reading related sunshine, and the section after the table shows the effect directly at two sites.</p>
+
+                    <div class="bt-tablebox">
+                        <table class="bt-table">
+                            <caption>Yearly AC output. Aladdin: the yield stored in each published model (hourly typical-year weather from the source shown, 10% system loss). PVWatts: version 8, NSRDB typical-year weather, 14% system losses, standard panel type, same location, capacity, tilt, direction, tracking, and bifaciality as the model. For the parking garage PVWatts was run once for the canopy and once for the wall array, and the two were added. Green cells are within 5%. Run on January 1, 2027.</caption>
+                            <thead>
+                            <tr><th>Model</th><th style="text-align:left">Array</th><th style="text-align:left">Aladdin&rsquo;s weather</th><th>Panels, kW</th><th>Aladdin, MWh</th><th>PVWatts, MWh</th><th>Difference</th><th>Aladdin, kWh/kW</th></tr>
+                            </thead>
+                            <tbody>
+<tr class="bt-subhead"><th colspan="8" style="text-align:left">Solar on buildings</th></tr>
+<tr><td><strong>Apple Park</strong>, CA</td><td class="bt-desc">Flat on the roof</td><td class="bt-desc">NASA POWER</td><td>14,311</td><td>20,591</td><td>21,285</td><td class="bt-in">&minus;3.3%</td><td>1,439</td></tr>
+<tr><td><strong>NREL Parking Garage</strong>, CO</td><td class="bt-desc">Fixed, 10° south, and a wall array at 30°</td><td class="bt-desc">NASA POWER</td><td>1,148</td><td>1,795</td><td>1,633</td><td class="bt-out">+10.0%</td><td>1,564</td></tr>
+<tr><td><strong>Kendeda Building</strong>, GA</td><td class="bt-desc">Fixed, 5° south</td><td class="bt-desc">NASA POWER</td><td>330</td><td>434</td><td>436</td><td class="bt-in">&minus;0.6%</td><td>1,314</td></tr>
+<tr><td><strong>Bullitt Center</strong>, WA</td><td class="bt-desc">Fixed, 5°</td><td class="bt-desc">NASA POWER</td><td>244</td><td>255</td><td>237</td><td class="bt-out">+7.6%</td><td>1,045</td></tr>
+<tr><td><strong>Green&ndash;Wyatt Federal Building</strong>, OR</td><td class="bt-desc">Fixed, 5° south-southwest</td><td class="bt-desc">NASA POWER</td><td>179</td><td>210</td><td>187</td><td class="bt-out">+12.1%</td><td>1,171</td></tr>
+<tr class="bt-subhead"><th colspan="8" style="text-align:left">Solar farms, fixed tilt</th></tr>
+<tr><td><strong>Demille</strong>, MI</td><td class="bt-desc">Fixed, 30°</td><td class="bt-desc">NASA POWER</td><td>35,494</td><td>43,244</td><td>45,455</td><td class="bt-in">&minus;4.9%</td><td>1,218</td></tr>
+<tr><td><strong>Fusion Center</strong>, CT</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">NASA POWER</td><td>30,897</td><td>39,583</td><td>41,285</td><td class="bt-in">&minus;4.1%</td><td>1,281</td></tr>
+<tr><td><strong>Maryland</strong>, MD</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">PVGIS</td><td>29,887</td><td>36,989</td><td>39,925</td><td class="bt-out">&minus;7.4%</td><td>1,238</td></tr>
+<tr><td><strong>Puckett</strong>, NY</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">PVGIS</td><td>28,701</td><td>35,796</td><td>34,620</td><td class="bt-in">+3.4%</td><td>1,247</td></tr>
+<tr><td><strong>Crane</strong>, IN</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">NASA POWER</td><td>24,475</td><td>32,195</td><td>32,606</td><td class="bt-in">&minus;1.3%</td><td>1,315</td></tr>
+<tr><td><strong>Fort Martin</strong>, WV</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">PVGIS</td><td>23,607</td><td>29,043</td><td>28,761</td><td class="bt-in">+1.0%</td><td>1,230</td></tr>
+<tr><td><strong>Turrill</strong>, MI</td><td class="bt-desc">Fixed, 30°</td><td class="bt-desc">NASA POWER</td><td>22,721</td><td>27,712</td><td>29,071</td><td class="bt-in">&minus;4.7%</td><td>1,220</td></tr>
+<tr><td><strong>Fort Detrick</strong>, MD</td><td class="bt-desc">Fixed, 15°</td><td class="bt-desc">NASA POWER</td><td>18,145</td><td>23,782</td><td>24,431</td><td class="bt-in">&minus;2.7%</td><td>1,311</td></tr>
+<tr><td><strong>Suwannee</strong>, FL</td><td class="bt-desc">Fixed, 20°</td><td class="bt-desc">PVGIS</td><td>14,589</td><td>21,489</td><td>21,493</td><td class="bt-in">0.0%</td><td>1,473</td></tr>
+<tr><td><strong>Wyandot</strong>, OH</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">PVGIS</td><td>11,725</td><td>15,057</td><td>15,111</td><td class="bt-in">&minus;0.4%</td><td>1,284</td></tr>
+<tr><td><strong>Space Coast</strong>, FL</td><td class="bt-desc">Fixed, 20°</td><td class="bt-desc">PVGIS</td><td>11,517</td><td>17,597</td><td>18,021</td><td class="bt-in">&minus;2.4%</td><td>1,528</td></tr>
+<tr><td><strong>Union Bridge</strong>, MD</td><td class="bt-desc">Fixed, 30°, bifacial</td><td class="bt-desc">PVGIS</td><td>10,074</td><td>13,748</td><td>14,853</td><td class="bt-out">&minus;7.4%</td><td>1,365</td></tr>
+<tr><td><strong>Springfield</strong>, MO</td><td class="bt-desc">Fixed, 20°</td><td class="bt-desc">PVGIS</td><td>6,611</td><td>9,265</td><td>9,268</td><td class="bt-in">0.0%</td><td>1,401</td></tr>
+<tr><td><strong>Haynes</strong>, NC</td><td class="bt-desc">Fixed, 20°</td><td class="bt-desc">PVGIS</td><td>5,931</td><td>8,351</td><td>8,695</td><td class="bt-in">&minus;4.0%</td><td>1,408</td></tr>
+<tr><td><strong>Montague</strong>, MA</td><td class="bt-desc">Fixed, 35° southwest</td><td class="bt-desc">PVGIS</td><td>4,823</td><td>5,691</td><td>5,744</td><td class="bt-in">&minus;0.9%</td><td>1,180</td></tr>
+<tr><td><strong>Montgomery Winsted</strong>, MN</td><td class="bt-desc">Fixed, 30°</td><td class="bt-desc">PVGIS</td><td>4,234</td><td>5,578</td><td>5,796</td><td class="bt-in">&minus;3.8%</td><td>1,317</td></tr>
+<tr><td><strong>Independence</strong>, MO</td><td class="bt-desc">Fixed, 25°</td><td class="bt-desc">NASA POWER</td><td>3,583</td><td>5,268</td><td>5,235</td><td class="bt-in">+0.6%</td><td>1,470</td></tr>
+<tr class="bt-subhead"><th colspan="8" style="text-align:left">Solar farms, single-axis trackers</th></tr>
+<tr><td><strong>Red Rock</strong>, AZ</td><td class="bt-desc">Single-axis tracker</td><td class="bt-desc">PVGIS</td><td>57,770</td><td>121,937</td><td>122,948</td><td class="bt-in">&minus;0.8%</td><td>2,111</td></tr>
+<tr><td><strong>Prairie Creek</strong>, IL</td><td class="bt-desc">Tracker, bifacial</td><td class="bt-desc">PVGIS</td><td>36,552</td><td>56,580</td><td>59,860</td><td class="bt-out">&minus;5.5%</td><td>1,548</td></tr>
+<tr><td><strong>Webberville</strong>, TX</td><td class="bt-desc">Single-axis tracker</td><td class="bt-desc">PVGIS</td><td>36,023</td><td>64,152</td><td>62,171</td><td class="bt-in">+3.2%</td><td>1,781</td></tr>
+<tr><td><strong>San Luis Valley</strong>, CO</td><td class="bt-desc">Single-axis tracker</td><td class="bt-desc">PVGIS</td><td>34,863</td><td>66,866</td><td>70,766</td><td class="bt-out">&minus;5.5%</td><td>1,918</td></tr>
+<tr><td><strong>Stony Knoll</strong>, NC</td><td class="bt-desc">Tracker, bifacial</td><td class="bt-desc">PVGIS</td><td>33,622</td><td>53,264</td><td>55,114</td><td class="bt-in">&minus;3.4%</td><td>1,584</td></tr>
+<tr><td><strong>Watlington</strong>, VA</td><td class="bt-desc">Tracker, bifacial</td><td class="bt-desc">PVGIS</td><td>25,936</td><td>42,398</td><td>42,766</td><td class="bt-in">&minus;0.9%</td><td>1,635</td></tr>
+<tr><td><strong>Norge</strong>, VA</td><td class="bt-desc">Tracker, bifacial</td><td class="bt-desc">PVGIS</td><td>23,657</td><td>38,129</td><td>38,402</td><td class="bt-in">&minus;0.7%</td><td>1,612</td></tr>
+<tr><td><strong>Dane County</strong>, WI</td><td class="bt-desc">Tracker, bifacial</td><td class="bt-desc">PVGIS</td><td>21,859</td><td>35,082</td><td>35,222</td><td class="bt-in">&minus;0.4%</td><td>1,605</td></tr>
+<tr><td><strong>Prescott</strong>, AZ</td><td class="bt-desc">Single-axis tracker</td><td class="bt-desc">PVGIS</td><td>12,025</td><td>25,075</td><td>25,540</td><td class="bt-in">&minus;1.8%</td><td>2,085</td></tr>
+<tr><td><strong>City of Gallup</strong>, NM</td><td class="bt-desc">Single-axis tracker</td><td class="bt-desc">PVGIS</td><td>9,401</td><td>19,557</td><td>19,775</td><td class="bt-in">&minus;1.1%</td><td>2,080</td></tr>
+<tr><td><strong>Lake Pleasant</strong>, AZ</td><td class="bt-desc">Tracker + fixed 25°</td><td class="bt-desc">PVGIS</td><td>7,860</td><td>16,218</td><td>16,072</td><td class="bt-in">+0.9%</td><td>2,063</td></tr>
+</tbody>
+                        </table>
+                    </div>
+
+                    <h2>Where the two part ways</h2>
+
+                    <p>Seven models differ by more than five percent, and they are worth naming. In three of them Aladdin is the higher of the two, and all three are structures with solar built in whose weather came from NASA. The Bullitt Center in Seattle is 7.6&nbsp;percent higher. It is also one of the few sites with a production figure of its own: the building generated 2,475,021&nbsp;kWh in its first ten years, <a target="_blank" rel="noopener noreferrer" href="https://urban.uw.edu/news/bullitt-center-generated-net-positive-energy-over-first-decade">according to the University of Washington</a>, about 247,500&nbsp;kWh a year, which falls between the two predictions, three percent below Aladdin and four percent above PVWatts. (The Kendeda figure quoted at the top has a similar check: <a target="_blank" rel="noopener noreferrer" href="https://livingbuilding.gatech.edu/sites/default/files/2024-08/KBISD_Brochure%20%282024%29.pdf">the building&rsquo;s 2024 brochure</a> gives approximately 440,000&nbsp;kWh a year, an estimate rather than a meter reading, and both tools land within two percent of it.) Two fixed-tilt farms in Maryland come out seven percent below PVWatts, and two tracker farms, in Colorado and Illinois, five and a half percent below.</p>
+
+                    <p>The two largest gaps belong to the two newest models, and for these we looked for the cause. At the parking garage of the laboratory that makes PVWatts, in Golden, Colorado, Aladdin is 10.0&nbsp;percent higher; at the Edith Green&ndash;Wendell Wyatt Federal Building in Portland, Oregon (Green&ndash;Wyatt in the table), 12.1&nbsp;percent. Both models took their weather from NASA POWER, so we set the two typical years side by side. NASA&rsquo;s year has 4.0&nbsp;percent more sunshine on level ground than the database behind PVWatts at Golden and 5.1&nbsp;percent more at Portland; at the Kendeda Building in Atlanta, where the two tools agree, it has 1.7&nbsp;percent less. The extra sunshine therefore explains four or five points of each gap, and the loss setting, which applies to every model, about as much again. That is not the whole story. With the loss setting and the sunshine both taken out, these two models sit one or two percent above PVWatts, the Kendeda Building between three and four percent below, and the typical model in this study five or six percent below. Several points of difference between one site and another remain unexplained, and we checked the weather at only these three.</p>
+
+                    <p>Behind the individual gaps there is also a steady one. As noted above, with the loss settings matched Aladdin would sit five or six percent below PVWatts on average, not one. We do not know how much of that is a real difference in the physics and how much is the two tools counting losses in different places, and the two buildings with figures of their own do not settle it: Aladdin as run is three percent above the Bullitt Center&rsquo;s meter and one percent below Kendeda&rsquo;s estimate.</p>
+
+                    <p>Beyond that partial account of two sites, we have not traced the individual gaps to their causes, and it would be wrong to pretend otherwise. The candidates are known: the two tools use different typical years for the same place; they count losses differently; Aladdin sees each site&rsquo;s actual row spacing and shading where PVWatts assumes a standard layout; and the two-sided panels at Union Bridge and Prairie Creek are credited for light on their backs by two different methods. What the pattern does rule out is a gross error. A mistake in the sun&rsquo;s path, in how the weather data are read, or in the panel ratings would show up as tens of percent, on every site or on a recognizable group of them. Nothing like that appears.</p>
+
+                    <h2>What this does and does not show</h2>
+
+                    <p>A comparison with another calculator is not a comparison with a meter. If Aladdin and PVWatts shared a blind spot, this test would not find it. What it does establish is narrower and still useful: a tool that models solar arrays as three-dimensional scenes, with its own code, lands within a few percent of a reference calculator widely used for first estimates, on 31 of 33 real sites and without any adjustment to fit it; on the other two, which are 10 and 12&nbsp;percent apart, sunnier weather data explains four or five points and the rest is not fully accounted for. On average it is the more cautious of the two, slightly so as run here and by five or six percent if the loss settings were matched.</p>
+
+                    <p>An independent study has made the comparison with a meter at one site. Osama Marzouk of the University of Buraimi in Oman checked Aladdin against field measurements from an operating 1.488&nbsp;MW solar power station in Buraimi and reported a deviation of 1.47&nbsp;percent in annual generation (<a target="_blank" rel="noopener noreferrer" href="https://www.mdpi.com/1996-1073/20/1/152">Marzouk, 2027, <i>Energies</i>, 20(1), 152</a>). One station does not settle the question for the sites compared here, but it is the kind of evidence that a calculator cannot supply.</p>
+
+                    <p>It is also a different kind of check from our <a href="aladdin-bestest-validation.html">BESTEST validation</a> of Aladdin&rsquo;s building energy simulation. BESTEST is a formal standard with prescribed test cases and several reference programs. This is one reference tool and a set of real installations. We think both kinds are worth doing. The natural next steps for this one are a comparison with PVGIS for models outside the United States and, wherever owners publish it, with metered production.</p>
+
+                    <h2>Try it yourself</h2>
+
+                    <p>Every model in the table is public. Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, find a solar farm or a solar building on the models map, and ask the assistant, &ldquo;What is the yearly yield of the solar panels?&rdquo; Then enter the same location, size, and tilt into <a target="_blank" rel="noopener noreferrer" href="https://pvwatts.nlr.gov/">PVWatts</a> and see how close the two come. After that, do what PVWatts cannot: move a row, plant a tree to the south, raise a parapet, and watch the yield change.</p>
+
+                    <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>includeFooter();</script>
+</div>
+<script src="js/v2.js"></script>
+<script src="js/bootstrap.js"></script>
+
+<script>
+  (function () {
+    // Aladdin: yearly yield stored in each published model. PVWatts v8 (NSRDB TMY, 14% losses), run 2027-01-01.
+    var DATA = [{"n":"NREL Parking Garage","st":"CO","k":"B","b":0,"kw":1148,"a":1795.345,"p":1632.684},{"n":"Green\u2013Wyatt Federal Building","st":"OR","k":"B","b":0,"kw":179,"a":209.537,"p":186.859},{"n":"Kendeda Building","st":"GA","k":"B","b":0,"kw":330,"a":433.652,"p":436.142},{"n":"Apple Park","st":"CA","k":"B","b":0,"kw":14311,"a":20591,"p":21284.929},{"n":"Bullitt Center","st":"WA","k":"B","b":0,"kw":244,"a":255.015,"p":237.015},{"n":"Haynes","st":"NC","k":"F","b":0,"kw":5931,"a":8351,"p":8695.005},{"n":"San Luis Valley","st":"CO","k":"T","b":0,"kw":34863,"a":66866,"p":70766},{"n":"Webberville","st":"TX","k":"T","b":0,"kw":36023,"a":64152,"p":62171},{"n":"Suwannee","st":"FL","k":"F","b":0,"kw":14589,"a":21489,"p":21492.645},{"n":"Springfield","st":"MO","k":"F","b":0,"kw":6611,"a":9265,"p":9267.983},{"n":"Maryland","st":"MD","k":"F","b":0,"kw":29887,"a":36989,"p":39925.031},{"n":"Fort Martin","st":"WV","k":"F","b":0,"kw":23607,"a":29043,"p":28760.94},{"n":"Wyandot","st":"OH","k":"F","b":0,"kw":11725,"a":15057,"p":15110.826},{"n":"Montgomery Winsted","st":"MN","k":"F","b":0,"kw":4234,"a":5578,"p":5795.904},{"n":"Montague","st":"MA","k":"F","b":0,"kw":4823,"a":5691,"p":5743.541},{"n":"Puckett","st":"NY","k":"F","b":0,"kw":28701,"a":35796,"p":34619.717},{"n":"Lake Pleasant","st":"AZ","k":"T","b":0,"kw":7860,"a":16218,"p":16071.53},{"n":"Stony Knoll","st":"NC","k":"T","b":1,"kw":33622,"a":53264,"p":55114},{"n":"City of Gallup","st":"NM","k":"T","b":0,"kw":9401,"a":19557,"p":19775},{"n":"Prescott","st":"AZ","k":"T","b":0,"kw":12025,"a":25075,"p":25540},{"n":"Space Coast","st":"FL","k":"F","b":0,"kw":11517,"a":17597,"p":18021.008},{"n":"Red Rock","st":"AZ","k":"T","b":0,"kw":57770,"a":121937,"p":122948},{"n":"Prairie Creek","st":"IL","k":"T","b":1,"kw":36552,"a":56580,"p":59860},{"n":"Dane County","st":"WI","k":"T","b":1,"kw":21859,"a":35082,"p":35222},{"n":"Norge","st":"VA","k":"T","b":1,"kw":23657,"a":38129,"p":38402},{"n":"Watlington","st":"VA","k":"T","b":1,"kw":25936,"a":42398,"p":42766},{"n":"Union Bridge","st":"MD","k":"F","b":1,"kw":10074,"a":13748,"p":14852.615},{"n":"Independence","st":"MO","k":"F","b":0,"kw":3583,"a":5268,"p":5234.928},{"n":"Fusion Center","st":"CT","k":"F","b":0,"kw":30897,"a":39583,"p":41285.005},{"n":"Turrill","st":"MI","k":"F","b":0,"kw":22721,"a":27712,"p":29070.927},{"n":"Demille","st":"MI","k":"F","b":0,"kw":35494,"a":43244,"p":45454.748},{"n":"Fort Detrick","st":"MD","k":"F","b":0,"kw":18145,"a":23782,"p":24431.357},{"n":"Crane","st":"IN","k":"F","b":0,"kw":24475,"a":32195,"p":32605.531}];
+    var KIND = { B: ['Solar on buildings', '#d97706'], F: ['Fixed-tilt farms', '#5f7ea3'], T: ['Single-axis tracker farms', '#7ba39a'] };
+    var INK = '#23282e', MUTED = '#6b7480', GRID = '#edece6', HAIRLINE = '#e3e2dc', BAND = 'rgba(35, 40, 46, 0.055)';
+    DATA.forEach(function (d) { d.ya = d.a * 1000 / d.kw; d.yp = d.p * 1000 / d.kw; d.d = (d.a / d.p - 1) * 100; });
+    function pct(v) { var t = Math.abs(v).toFixed(1); return (t === '0.0' ? '' : v > 0 ? '+' : '\u2212') + t + '%'; }
+    function tip(d) { return d.n + ', ' + d.st + ': Aladdin ' + Math.round(d.ya) + ', PVWatts ' + Math.round(d.yp) + ' kWh/kW (' + pct(d.d) + ')'; }
+
+    function legend() {
+      var html = '';
+      ['B', 'F', 'T'].forEach(function (k) { html += '<span class="bt-chip"><span class="bt-swatch" style="background:' + KIND[k][1] + '"></span>' + KIND[k][0] + '</span>'; });
+      html += '<span class="bt-chip"><span class="bt-bandswatch"></span>within 5% of PVWatts</span>';
+      document.getElementById('pvLegend').innerHTML = html;
+    }
+
+    function scatter() {
+      var W = 1056, H = 520, padL = 64, padR = 20, padT = 14, padB = 46, lo = 900, hi = 2300;
+      var pw = W - padL - padR, ph = H - padT - padB;
+      function x(v) { return padL + pw * (v - lo) / (hi - lo); }
+      function y(v) { return padT + ph * (1 - (v - lo) / (hi - lo)); }
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Scatter chart of yearly output per kilowatt, Aladdin against PVWatts">';
+      for (var v = 1000; v <= hi; v += 200) {
+        s += '<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) + '" stroke="' + GRID + '"/>';
+        s += '<line x1="' + x(v) + '" y1="' + padT + '" x2="' + x(v) + '" y2="' + (padT + ph) + '" stroke="' + GRID + '"/>';
+        s += '<text x="' + (padL - 8) + '" y="' + (y(v) + 4) + '" font-size="11" fill="' + MUTED + '" text-anchor="end">' + v + '</text>';
+        s += '<text x="' + x(v) + '" y="' + (padT + ph + 16) + '" font-size="11" fill="' + MUTED + '" text-anchor="middle">' + v + '</text>';
+      }
+      s += '<polygon points="' + [x(lo), y(lo * 1.05), x(hi / 1.05), y(hi), x(hi), y(hi), x(hi), y(hi * 0.95), x(lo / 0.95), y(lo), x(lo), y(lo)].join(' ') + '" fill="' + BAND + '"/>';
+      s += '<line x1="' + x(lo) + '" y1="' + y(lo) + '" x2="' + x(hi) + '" y2="' + y(hi) + '" stroke="' + MUTED + '" stroke-dasharray="4 4"/>';
+      s += '<text x="' + (padL + pw / 2) + '" y="' + (H - 6) + '" font-size="12" fill="' + INK + '" text-anchor="middle">PVWatts, kWh per kW per year</text>';
+      s += '<text transform="translate(15 ' + (padT + ph / 2) + ') rotate(-90)" font-size="12" fill="' + INK + '" text-anchor="middle">Aladdin, kWh per kW per year</text>';
+      DATA.forEach(function (d) {
+        s += '<circle cx="' + x(d.yp) + '" cy="' + y(d.ya) + '" r="6.5" fill="' + KIND[d.k][1] + '" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"><title>' + tip(d) + '</title></circle>';
+      });
+      [['NREL Parking Garage', -12, -4, 'end'], ['Green\u2013Wyatt Federal Building', 12, 4, 'start'], ['Bullitt Center', 12, 4, 'start'], ['Kendeda Building', -11, -9, 'end'], ['Apple Park', 12, 15, 'start'], ['Red Rock', -12, -4, 'end'], ['San Luis Valley', 12, 12, 'start'], ['Maryland', 12, 12, 'start']].forEach(function (L) {
+        var d = DATA.filter(function (q) { return q.n === L[0]; })[0];
+        s += '<text x="' + (x(d.yp) + L[1]) + '" y="' + (y(d.ya) + L[2]) + '" font-size="11" fill="' + INK + '" text-anchor="' + L[3] + '">' + d.n + '</text>';
+      });
+      s += '<line x1="' + padL + '" y1="' + (padT + ph) + '" x2="' + (W - padR) + '" y2="' + (padT + ph) + '" stroke="' + HAIRLINE + '"/></svg>';
+      document.getElementById('pvScatter').innerHTML = s;
+    }
+
+    function bars() {
+      var rows = DATA.slice().sort(function (a, b) { return b.d - a.d; });
+      var W = 1056, rowH = 19, padL = 250, padR = 70, padT = 24, padB = 8, H = padT + rows.length * rowH + padB, lim = 15;
+      var pw = W - padL - padR;
+      function x(v) { return padL + pw * (v + lim) / (2 * lim); }
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Bar chart of the difference between Aladdin and PVWatts for each model">';
+      s += '<rect x="' + x(-5) + '" y="' + padT + '" width="' + (x(5) - x(-5)) + '" height="' + (rows.length * rowH) + '" fill="' + BAND + '"/>';
+      for (var v = -lim; v <= lim; v += 5) {
+        s += '<line x1="' + x(v) + '" y1="' + padT + '" x2="' + x(v) + '" y2="' + (H - padB) + '" stroke="' + (v === 0 ? MUTED : GRID) + '"/>';
+        s += '<text x="' + x(v) + '" y="' + (padT - 8) + '" font-size="11" fill="' + MUTED + '" text-anchor="middle">' + (v === 0 ? '0' : pct(v).replace('.0', '')) + '</text>';
+      }
+      rows.forEach(function (d, i) {
+        var yy = padT + i * rowH, x0 = Math.min(x(0), x(d.d)), w = Math.max(Math.abs(x(d.d) - x(0)), 1);
+        s += '<text x="' + (padL - 10) + '" y="' + (yy + 13) + '" font-size="11.5" fill="' + INK + '" text-anchor="end">' + d.n + ', ' + d.st + '</text>';
+        s += '<rect x="' + x0 + '" y="' + (yy + 3) + '" width="' + w + '" height="' + (rowH - 6) + '" rx="1.5" fill="' + KIND[d.k][1] + '"><title>' + tip(d) + '</title></rect>';
+        s += '<text x="' + (d.d >= 0 ? x(d.d) + 6 : x(d.d) - 6) + '" y="' + (yy + 13) + '" font-size="10.5" fill="' + MUTED + '" text-anchor="' + (d.d >= 0 ? 'start' : 'end') + '">' + pct(d.d) + '</text>';
+      });
+      s += '</svg>';
+      document.getElementById('pvBars').innerHTML = s;
+    }
+
+    legend(); scatter(); bars();
+  })();
+</script>
+</body>
+</html>

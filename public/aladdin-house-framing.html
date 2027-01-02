@@ -94,7 +94,7 @@
                 <div class="v2-col-main">
                     <a class="v2-backlink" href="aladdin.html">&larr; Back to Aladdin</a>
 
-                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated December 31, 2026</span></p>
+                    <p class="v2-byline">By <strong>Charles Xie</strong> <a href="mailto:charles@intofuture.org">&#9993;</a> &middot; <span class="v2-updated">Updated January 1, 2027</span></p>
 
                     <p>Look at a finished house and you see siding, shingles, and paint. None of that holds it up. Behind the finishes is a skeleton of hundreds of sticks of lumber, and every one of them has a job: rafters carry the snow, joists carry the furniture and the people, studs carry the rafters and the joists, and the whole assembly has to stay square and stay put when the wind blows. In <a href="aladdin-bridge-design.html">The Bridge That Bends</a>, we used Aladdin to look inside bridges, whose structure is on display for everyone to see. A house hides its structure, which makes it a better candidate for a tool whose purpose is to make the invisible visible. Aladdin can now take the walls off, show you the frame, and tell you how hard each piece of it is working.</p>
 
@@ -113,7 +113,7 @@
                         <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org/?client=web&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=T-Plan%20House%20Frame">View and edit this model in Aladdin</a>
                     </div>
 
-                    <p>The rest of this article follows the loads through that house: where the frame comes from, what snow does to it, why wind is a different kind of problem, how the roof is tied to the ground, why a house can be strong and still fold sideways, and what changes when it is the ground that moves. At the end, the same questions are put to a school and a skyscraper.</p>
+                    <p>The rest of this article follows the loads through that house: where the frame comes from, what snow does to it, why wind is a different kind of problem, how the roof is tied to the ground, why a house can be strong and still fold sideways, and what changes when it is the ground that moves. Then the same questions are put to a school and a skyscraper, and at the end you can watch all three move.</p>
 
                     <h2>A frame you never had to draw</h2>
 
@@ -248,15 +248,34 @@
 
                     <p>These frames are Aladdin&rsquo;s own guesses, not the ones inside the real buildings. Nobody gave it the drawings. They show how a building of that shape could stand up, and what adding panels or raising the wind would do to it. Whether a particular school&rsquo;s roof can carry an array is a question for an engineer with the plans in hand.</p>
 
+                    <h2>Watching it move</h2>
+
+                    <p>A percentage in a table says that a wall is working hard. It does not show what the wall is doing. So the <em>Wind</em> and <em>Earthquake</em> tabs have one more switch, <em>Show movement</em>. Tick it, and the frame leans and swings the way the numbers say it does.</p>
+
+                    <figure class="v2-embed">
+                        <iframe src="https://aladdin.intofuture.org/?client=web&viewonly=true&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=T-Plan%20House%20Sway" allow="fullscreen; gyroscope; accelerometer" allowfullscreen="true" id="aladdin-sway" width="100%" height="600px" title="The frame of a house swaying in an earthquake in Aladdin, interactive 3D model"></iframe>
+                        <figcaption>The example house in an earthquake as strong as the code expects in Seattle. The movement is shown nine times larger than life and slowed down. <a href="javascript:openFullscreen('aladdin-sway');">View in full screen</a>.</figcaption>
+                    </figure>
+
+                    <div class="v2-model-link">
+                        <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org/?client=web&userid=QWecNcxhyvP6j6sBN11hBsfZDau1&title=T-Plan%20House%20Sway">View and edit this model in Aladdin</a>
+                    </div>
+
+                    <p>The real movement is far too small to see. In that earthquake, the story of our house that leans the most moves about an inch at its ceiling. In a 115 mile per hour wind it moves about a quarter of an inch. Aladdin therefore enlarges the movement, about 9 times for the earthquake and about 40 times for the wind, and the panel always says by how much. A house is also quick. Ours would swing back and forth about five times a second, which on a screen is only a blur, so Aladdin slows it down and says that too.</p>
+
+                    <p>Two things are worth watching for. The first is that the house does not move as one block. The main house, the wings, and the garage each have their own walls, and the part with the least solid wall leans the farthest. Here that is the two-story rear wing, the one whose narrow end wall failed the bracing check. Its roof moves about two inches, while the single-story garage barely stirs. The chimney and the porch go with the walls they stand against, while the fence in the garden stands still. The second is the difference between the two tabs. An earthquake rocks the house equally to both sides. A steady wind leans it one way and keeps it there, and the gusts make it sway about that lean.</p>
+
+                    <p>Large buildings move too. Turn the switch on for Rockefeller Center and the tallest tower sways at its true pace, one slow swing every 7.7 seconds, with whatever stands on its roofs riding along. Nothing needs slowing down there. The school, by contrast, shivers back and forth almost twice a second. Seen one after the other, they show why a tower and a school feel the same earthquake so differently.</p>
+
                     <h2>How far to trust it</h2>
 
                     <p>We compared the house checks, made one piece at a time, with published ones. The rafter spans agree with the residential code&rsquo;s span tables to within 5 centimeters in every case we tried. The wind uplift was calibrated against the code&rsquo;s own uplift table and reproduces all 160 of its entries to within 2 pounds. The sideways push of the wind matches the code&rsquo;s bracing table to within 12%. The earthquake check splits its push among the floors just as a published federal example does. For the two simple houses we compared, though, it asked for only 62% to 83% of the bracing in the code&rsquo;s own table, so passing here is not the same as meeting the code.</p>
 
-                    <p>Just as important is what is left out. Aladdin does not check the concrete itself, the extra suction at roof edges and corners, the lift under open porches, or flying debris. Nor does it check brick or chimneys, which often fall first in an earthquake. In large buildings it also leaves out the floor slabs and the connections between pieces, and for the tallest towers the earthquake check is only a rough guide. Pieces of a house it has not checked are drawn in gray, so that silence is not mistaken for approval. The lumber grade and nailing are assumptions as well, and in large buildings so are all the sizes. This is a tool for learning how a building stands up, not a substitute for an engineer or a building permit.</p>
+                    <p>Just as important is what is left out. Aladdin does not check the concrete itself, the extra suction at roof edges and corners, the lift under open porches, or flying debris. Nor does it check brick or chimneys, which often fall first in an earthquake. In large buildings it also leaves out the floor slabs and the connections between pieces, and for the tallest towers the earthquake check is only a rough guide. Pieces of a house it has not checked are drawn in gray, so that silence is not mistaken for approval. The lumber grade and nailing are assumptions as well, and in large buildings so are all the sizes. The movement on the screen is a picture of the same calculation, enlarged, and not a simulation of a real storm or a recorded earthquake. This is a tool for learning how a building stands up, not a substitute for an engineer or a building permit.</p>
 
                     <h2>Try it yourself</h2>
 
-                    <p>Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, choose <em>Learn &rarr; Examples</em> from the main menu, and pick <em>T-Plan House with Garage</em>. Then choose <em>View &rarr; Building Framing &rarr; Load Check</em>. Drag the snow slider until the first rafter turns red, and find a way to turn it green again. Switch to <em>Wind</em>, raise the speed to 140 miles per hour, and repair the chain one link at a time. Switch to <em>Earthquake</em>, find the city where the first wall section turns red, and see what a tile roof does to it. Then switch the method to the whole frame and see which pieces change their minds. For something larger, open <em>South Burlington High School</em> and slide solar panels onto its roofs until the first beam turns red. Last, load a building you designed yourself, which is where it gets interesting.</p>
+                    <p>Open <a target="_blank" rel="noopener noreferrer" href="https://aladdin.intofuture.org">Aladdin</a>, choose <em>Learn &rarr; Examples</em> from the main menu, and pick <em>T-Plan House with Garage</em>. Then choose <em>View &rarr; Building Framing &rarr; Load Check</em>. Drag the snow slider until the first rafter turns red, and find a way to turn it green again. Switch to <em>Wind</em>, raise the speed to 140 miles per hour, and repair the chain one link at a time. Switch to <em>Earthquake</em>, find the city where the first wall section turns red, and see what a tile roof does to it. Tick <em>Show movement</em>, then take the plywood off the walls and watch what the gypsum board alone can do. Then switch the method to the whole frame and see which pieces change their minds. For something larger, open <em>South Burlington High School</em> and slide solar panels onto its roofs until the first beam turns red. Last, load a building you designed yourself, which is where it gets interesting.</p>
 
                     <h2>Conclusion</h2>
 
